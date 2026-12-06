@@ -1,4 +1,4 @@
-# apps/bot · Bot do WhatsApp e API (Bruno)
+# apps/bot · Bot do WhatsApp e API (Victoria Caroline)
 
 WhatsApp Cloud API (Meta) + IA para questionário, tradução e transcrição.
 
@@ -9,7 +9,7 @@ WhatsApp Cloud API (Meta) + IA para questionário, tradução e transcrição.
 3. Webhook com eco (verificação `hub.verify_token` + receber + responder)
 4. Questionário: rota que recebe as respostas (texto ou áudio transcrito) e devolve o JSON de `prompts/questionario.md`
 5. Função central `processMessage(origem, conteudo)`, usada pelo webhook e pelo chat simulado (plano B)
-6. Pedido: a primeira mensagem da turista traz `#codigo` da anfitriã → cria o pedido. Ao encaminhar, salvar `wa_message_id`.
+6. Pedido: a primeira mensagem da turista traz `#codigo` da experiência (ex.: `#101`) → cria o pedido. Ao encaminhar, salvar `mensagens.wa_id_enviada`.
    A resposta marcada da anfitriã (`context.id`) indica o pedido. Sem marcação, usar o pedido mais recente
 7. Tradução nos dois sentidos, salvando original e traduzido
 8. Áudio: id da mídia → URL → download com o token → transcrição → tradução → enviar texto (legenda)

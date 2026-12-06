@@ -31,12 +31,13 @@ data/regras.json       Documentos por categoria e mensagens do checklist
 
 ## Equipe
 
-| Núcleo | Frente |
+| Integrante | Frente |
 | --- | --- |
-| Monique | Front (`apps/web`) |
-| Bruno | Back e bot (`apps/bot`, `database`) |
-| Fuques | Dados: anfitriãs, experiências, intérpretes e voluntárias (`database/seed.sql`) |
-| Giovana | Validação, regras de documentos (`data/regras.json`) e pitch |
+| Victoria Caroline | Back e bot (`apps/bot`, `database`) |
+| Monique Amorin | Front (`apps/web`) |
+| Giovana Gusmão | Validação, regras de documentos (`data/regras.json`) e pitch |
+| Vitoria Mascarenhas | A definir |
+| Iasmin Silva | A definir |
 
 ## Como começar
 

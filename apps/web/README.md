@@ -1,4 +1,4 @@
-# apps/web · Front (Núcleo Monique)
+# apps/web · Front (Monique Amorin)
 
 Next.js mobile-first (390 px), Leaflet + OpenStreetMap, Supabase pela chave pública.
 
