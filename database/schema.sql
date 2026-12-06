@@ -1,5 +1,6 @@
 -- PinkCode · schema focado (Supabase / Postgres)
--- Rodar no SQL Editor do Supabase antes do seed.sql
+-- Rodar no SQL Editor do Supabase antes do seed.sql.
+-- Pode rodar de novo sem apagar nada: só cria o que falta.
 
 create extension if not exists "pgcrypto";
 
@@ -9,7 +10,6 @@ create table if not exists anfitrias (
   codigo                text unique not null,        -- ex.: '012', vai no texto do link do WhatsApp
   nome                  text not null,
   bairro                text,
-  telefone              text,                        -- 5571999999999 (WhatsApp; nunca aparece no site)
   saber                 text not null,               -- ver data/categorias.json
   foto_url              text,
   foto_desc_pt          text,                        -- texto alternativo
@@ -24,9 +24,17 @@ create table if not exists anfitrias (
   resumo_en             text,
   resumo_es             text,
   autorizou_publicacao  boolean not null default false,
-  respostas_cadastro    jsonb,                       -- respostas brutas das 5 perguntas
   exemplo               boolean default true,
   criado_em             timestamptz default now()
+);
+
+-- Telefone e respostas brutas ficam fora da tabela pública: o site lê anfitrias com a chave pública.
+-- Sem política de leitura: só o back (service role) acessa.
+create table if not exists anfitrias_privado (
+  anfitria_id         uuid primary key references anfitrias(id) on delete cascade,
+  telefone            text unique not null,          -- só dígitos: 5571999999999 (identifica no WhatsApp)
+  respostas_cadastro  jsonb,                         -- respostas brutas das 5 perguntas
+  criado_em           timestamptz default now()
 );
 
 -- Experiências -------------------------------------------------------------
@@ -52,7 +60,8 @@ create table if not exists experiencias (
 create table if not exists pedidos (
   id               uuid primary key default gen_random_uuid(),
   experiencia_id   uuid references experiencias(id),
-  turista_tel      text,
+  turista_nome     text,
+  turista_tel      text,                             -- WhatsApp: só dígitos · chat simulado: 'demo-...'
   idioma_turista   text,                             -- pt | en | es
   pessoas          integer,
   valor_total      numeric(10,2),                    -- para o painel de impacto
@@ -66,6 +75,7 @@ create table if not exists mensagens (
   direcao          text not null,                    -- turista_para_anfitria | anfitria_para_turista
   tipo             text default 'texto',             -- texto | audio
   wa_message_id    text,                             -- id da mensagem encaminhada (mapeia a resposta marcada)
+  wa_id_recebida   text unique,                      -- id da mensagem recebida (a Meta reenvia: evita processar 2x)
   idioma_original  text,
   texto_original   text,
   texto_traduzido  text,
@@ -73,6 +83,27 @@ create table if not exists mensagens (
   criado_em        timestamptz default now()
 );
 create index if not exists idx_mensagens_wa on mensagens (wa_message_id);
+
+-- Para bancos criados com a versão anterior deste arquivo
+alter table anfitrias drop column if exists telefone;
+alter table anfitrias drop column if exists respostas_cadastro;
+alter table pedidos   add column if not exists turista_nome text;
+alter table mensagens add column if not exists wa_id_recebida text unique;
+
+-- Vitrine (T1, T2): mulher + experiência publicada, numa linha só ------------
+create or replace view vitrine with (security_invoker = true) as
+select
+  a.id as anfitria_id, a.codigo, a.nome, a.bairro, a.saber,
+  a.foto_url, a.foto_desc_pt, a.foto_desc_en, a.foto_desc_es,
+  a.historia_audio_url, a.historia_pt, a.historia_en, a.historia_es,
+  a.resumo_pt, a.resumo_en, a.resumo_es,
+  e.id as experiencia_id, e.onde,
+  e.titulo_pt, e.titulo_en, e.titulo_es,
+  e.descricao_pt, e.descricao_en, e.descricao_es,
+  e.duracao_min, e.preco_pessoa, e.max_pessoas, e.local_desc
+from anfitrias a
+join experiencias e on e.anfitria_id = a.id
+where a.autorizou_publicacao and e.publicada;
 
 -- Painel de impacto (P1) ---------------------------------------------------
 create or replace view impacto as
@@ -83,10 +114,17 @@ select
 
 -- Acesso (RLS) -------------------------------------------------------------
 -- Leitura pública só do que a turista vê. Escrita pelo service role (rotas de API).
-alter table anfitrias    enable row level security;
-alter table experiencias enable row level security;
-alter table pedidos      enable row level security;
-alter table mensagens    enable row level security;
+alter table anfitrias         enable row level security;
+alter table anfitrias_privado enable row level security;
+alter table experiencias      enable row level security;
+alter table pedidos           enable row level security;
+alter table mensagens         enable row level security;
 
+drop policy if exists "leitura publica" on anfitrias;
+drop policy if exists "leitura publica" on experiencias;
 create policy "leitura publica" on anfitrias    for select using (autorizou_publicacao);
 create policy "leitura publica" on experiencias for select using (publicada);
+
+-- Storage: áudios das histórias (públicos, tocam na página dela) ------------
+insert into storage.buckets (id, name, public) values ('historias', 'historias', true)
+on conflict (id) do nothing;

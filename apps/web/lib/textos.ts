@@ -21,28 +21,12 @@ export const TEXTOS = {
     es: (anfitria: string) =>
       `✅ Tu mensaje fue enviado a ${anfitria}. Su respuesta llegará aquí, traducida al español.`,
   },
-  pedidoAceito: {
-    pt: (anfitria: string, titulo: string) =>
-      `🎉 ${anfitria} aceitou seu pedido: "${titulo}". Combinem aqui o dia e o local.`,
-    en: (anfitria: string, titulo: string) =>
-      `🎉 ${anfitria} accepted your request: "${titulo}". Agree on the day and place here.`,
-    es: (anfitria: string, titulo: string) =>
-      `🎉 ${anfitria} aceptó tu pedido: "${titulo}". Acuerden aquí el día y el lugar.`,
-  },
-  pedidoRecusado: {
-    pt: (anfitria: string, titulo: string) =>
-      `${anfitria} não poderá atender o pedido "${titulo}" desta vez. Veja outras experiências no site.`,
-    en: (anfitria: string, titulo: string) =>
-      `${anfitria} can't take the request "${titulo}" this time. See other experiences on the website.`,
-    es: (anfitria: string, titulo: string) =>
-      `${anfitria} no podrá atender el pedido "${titulo}" esta vez. Mira otras experiencias en el sitio.`,
-  },
   // Para quem escreve sem código e sem conversa aberta (não sabemos o idioma ainda)
   semPedido: (site: string) =>
     [
-      "🇧🇷 Olá! Para falar com uma anfitriã, abra a experiência no site e toque em \"Quero essa experiência\".",
-      "🇬🇧 Hi! To talk to a host, open the experience on our website and tap \"I want this experience\".",
-      "🇪🇸 ¡Hola! Para hablar con una anfitriona, abre la experiencia en el sitio y toca \"Quiero esta experiencia\".",
+      "🇧🇷 Olá! Para falar com uma das mulheres, abra a página dela no site e toque em \"Quero viver essa experiência\".",
+      "🇬🇧 Hi! To talk to one of our hosts, open her page on our website and tap \"I want this experience\".",
+      "🇪🇸 ¡Hola! Para hablar con una de ellas, abre su página en el sitio y toca \"Quiero vivir esta experiencia\".",
       site,
     ]
       .filter(Boolean)

@@ -1,26 +1,26 @@
 # apps/bot · Bot do WhatsApp e API (Victoria Caroline)
 
-WhatsApp Cloud API (Meta) + IA para questionário, tradução e transcrição.
+WhatsApp Cloud API (Meta) + IA para o cadastro, a tradução e a transcrição.
+O código mora em `apps/web` (rotas `app/api`, lógica `lib/`); aqui ficam o guia e o prompt.
 
-## Tarefas, nesta ordem
+- `PASSO_A_PASSO.md`: o que configurar (Supabase, OpenAI, Meta, Vercel) e como testar cada etapa.
+- `prompts/questionario.md`: prompt do cadastro (copiado em `apps/web/lib/ia.ts`; mudou um, mude o outro).
 
-1. Banco: rodar `database/schema.sql` + `seed.sql` no Supabase e passar URL e chave pública para o front
-2. Meta: app Business + WhatsApp + número de teste + até 5 destinatários. Token permanente (o temporário expira em 24h)
-3. Webhook com eco (verificação `hub.verify_token` + receber + responder)
-4. Questionário: rota que recebe as respostas (texto ou áudio transcrito) e devolve o JSON de `prompts/questionario.md`
-5. Função central `processMessage(origem, conteudo)`, usada pelo webhook e pelo chat simulado (plano B)
-6. Pedido: a primeira mensagem da turista traz `#codigo` da experiência (ex.: `#101`) → cria o pedido. Ao encaminhar, salvar `mensagens.wa_id_enviada`.
-   A resposta marcada da anfitriã (`context.id`) indica o pedido. Sem marcação, usar o pedido mais recente
-7. Tradução nos dois sentidos, salvando original e traduzido
-8. Áudio: id da mídia → URL → download com o token → transcrição → tradução → enviar texto (legenda)
-9. Checklist de documentos (`data/regras.json`) e "Preciso de ajuda" → `pedidos_ajuda`
+## O que o back faz
 
-## Atalho da demo
-
-Login da anfitriã: escolher o perfil pelo telefone, sem código por SMS (roadmap).
+1. Cadastro: 5 respostas (texto ou áudio transcrito) → resumo, história e experiência sugerida.
+2. Publicar: salva a mulher e a experiência traduzidas (EN, ES) e o áudio da história (bucket `historias`).
+3. Pedido: a primeira mensagem da turista traz `#codigo` **da mulher** (ex.: `#012`) → abre o pedido com a
+   experiência publicada dela. Ao encaminhar, guarda `mensagens.wa_message_id`.
+4. Resposta da anfitriã: a mensagem marcada (`context.id`) indica o pedido; sem marcação, o pedido aberto
+   mais recente dela.
+5. Tradução nos dois sentidos, salvando original e traduzido. Áudio: baixa da Meta → transcreve → traduz →
+   envia texto (a transcrição vira legenda).
+6. Plano B: `/api/chat`, mesma lógica, sem WhatsApp.
 
 ## Atenção
 
 - Mensagem iniciada pela empresa fora da janela de 24h exige template aprovado.
-  Na demo, o celular da anfitriã precisa ter mandado mensagem no mesmo dia.
-- O botão do site abre sempre o número da plataforma.
+  Na demo, os dois celulares precisam ter mandado mensagem no mesmo dia.
+- O botão do site abre sempre o número da plataforma. O telefone dela fica em `anfitrias_privado`,
+  que o front não lê.

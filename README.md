@@ -53,7 +53,7 @@ Marque com `x` o que for concluído (`- [x]`) e faça commit. Alinhamento rápid
 ### Banco de dados e back (Victoria Caroline)
 - [ ] Criar projeto no Supabase (região São Paulo)
 - [ ] Rodar `database/schema.sql` e `database/seed.sql`
-- [ ] Criar o bucket público `historias` no Storage
+- [ ] Conferir o bucket público `historias` no Storage (o `schema.sql` já cria)
 - [ ] Passar URL e chave pública (anon) para o front
 - [ ] Rota `/api/transcrever` (áudio do navegador → texto)
 - [ ] Rota `/api/cadastro` (5 respostas → resumo, história e experiência)

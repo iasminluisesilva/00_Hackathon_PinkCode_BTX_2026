@@ -1,21 +1,65 @@
 // Tipos das linhas do banco usadas pelo front e pelo back (database/schema.sql)
 export type Idioma = "pt" | "en" | "es";
 export const IDIOMAS: Idioma[] = ["pt", "en", "es"];
-export type Porta = "vem_ate_voce" | "va_ate_elas" | "ambas";
-export type CategoriaDoc = "aula_oficina" | "comida_venda" | "venda_evento";
-export type StatusPedido = "novo" | "aceito" | "recusado" | "realizado" | "cancelado";
+
+// data/categorias.json
+export const SABERES = ["culinaria", "samba", "capoeira", "trancas", "artesanato", "historias"] as const;
+export type Saber = (typeof SABERES)[number];
+export const ONDE = ["vai_ate_voce", "no_espaco_dela"] as const;
+export type Onde = (typeof ONDE)[number];
+
+export type StatusPedido = "novo" | "aceito" | "recusado" | "realizado";
 export type Canal = "whatsapp" | "simulado";
 
-export const TEMAS = [
-  "culinaria",
-  "samba_danca",
-  "capoeira",
-  "trancas_beleza",
-  "artesanato",
-  "historia_afro",
-  "futebol",
-] as const;
-export type Tema = (typeof TEMAS)[number];
+// Saída da IA no cadastro (apps/bot/prompts/questionario.md), conferida pela mulher na A2
+export type ResultadoCadastro = {
+  nome: string;
+  bairro: string;
+  saber: Saber;
+  resumo: string;
+  historia: string;
+  experiencia: {
+    titulo: string;
+    descricao: string;
+    onde: Onde;
+    duracao_min: number;
+    max_pessoas: number | null;
+    preco_sugerido_pessoa: number;
+  };
+  exemplo?: boolean; // true quando a IA não está configurada e a resposta é fixa
+};
+
+// Linha da view vitrine (T1, T2)
+export type ItemVitrine = {
+  anfitria_id: string;
+  codigo: string;
+  nome: string;
+  bairro: string | null;
+  saber: Saber;
+  foto_url: string | null;
+  foto_desc_pt: string | null;
+  foto_desc_en: string | null;
+  foto_desc_es: string | null;
+  historia_audio_url: string | null;
+  historia_pt: string | null;
+  historia_en: string | null;
+  historia_es: string | null;
+  resumo_pt: string | null;
+  resumo_en: string | null;
+  resumo_es: string | null;
+  experiencia_id: string;
+  onde: Onde;
+  titulo_pt: string;
+  titulo_en: string | null;
+  titulo_es: string | null;
+  descricao_pt: string | null;
+  descricao_en: string | null;
+  descricao_es: string | null;
+  duracao_min: number | null;
+  preco_pessoa: number | null;
+  max_pessoas: number | null;
+  local_desc: string | null;
+};
 
 export type Mensagem = {
   id: string;
@@ -23,49 +67,21 @@ export type Mensagem = {
   direcao: "turista_para_anfitria" | "anfitria_para_turista";
   tipo: "texto" | "audio";
   idioma_original: string | null;
-  idioma_destino: string | null;
   texto_original: string | null;
   texto_traduzido: string | null;
   transcricao: string | null;
-  audio_path: string | null;
   criado_em: string;
 };
 
 export type Pedido = {
   id: string;
   experiencia_id: string;
-  anfitria_id: string;
-  canal: Canal;
   turista_nome: string | null;
   idioma_turista: Idioma;
-  data_desejada: string | null;
   pessoas: number | null;
-  local_cliente: string | null;
-  com_interprete: boolean;
   status: StatusPedido;
-  valor_total: number | null;
   criado_em: string;
-  experiencia?: { codigo: string; titulo_pt: string; titulo_en: string | null; titulo_es: string | null };
-  anfitria?: { nome: string };
-};
-
-// Sugestão da IA no questionário (apps/bot/prompts/questionario.md)
-export type Sugestao = {
-  tema: Tema;
-  categoria_doc: CategoriaDoc;
-  porta: Porta;
-  titulo: string;
-  descricao: string;
-  duracao_min: number;
-  pessoas: string;
-  min_pessoas: number;
-  max_pessoas: number | null;
-  preco_sugerido_pessoa: number;
-};
-
-export type ResultadoQuestionario = {
-  resumo: string;
-  sugerir_interprete: boolean;
-  sugestoes: Sugestao[];
-  exemplo?: boolean; // true quando a IA não está configurada e a resposta é fixa
+  canal: Canal; // calculado: turista com telefone de verdade = whatsapp
+  experiencia: { titulo_pt: string; titulo_en: string | null; titulo_es: string | null; anfitria_id: string };
+  anfitria: { codigo: string; nome: string };
 };

@@ -1,24 +1,31 @@
 import { randomUUID } from "node:crypto";
 import { connection, type NextRequest } from "next/server";
 import { ErroApi, exigir, lerJson, tratar } from "@/lib/api";
-import { carregarConversa, pedidoPorId, processarMensagem, type Papel } from "@/lib/conversa";
-import type { Canal } from "@/lib/tipos";
+import { carregarConversa, pedidoAbertoDaTurista, processarMensagem, type Papel } from "@/lib/conversa";
 
 export const maxDuration = 60;
 
-// Plano B (T5) e resposta pelo app (A5), com a mesma lógica do WhatsApp.
+// Plano B (T3): chat simulado com a mesma lógica do WhatsApp. Nada sai para o WhatsApp.
 //
 // GET  /api/chat?pedido_id=...   → { pedido, mensagens }
+// GET  /api/chat?turista=demo-sofia → conversa aberta dessa turista simulada (a do seed abre a T3 com conteúdo)
 // POST /api/chat                 JSON ou FormData:
-//   turista começando:  { papel: "turista", texto: "Hola! ...", codigo: "101", nome?: "Sofía" }
+//   turista começando:  { papel: "turista", codigo: "012", nome?: "Sofía", texto: "¡Hola! ..." }
 //   continuando:        { papel: "turista" | "anfitria", pedido_id, texto }
 //   áudio:              FormData com "audio" (Blob) + os mesmos campos
-// Pedido simulado não sai para o WhatsApp. Pedido real (canal whatsapp) respondido pela A5 sai.
 
 export async function GET(req: NextRequest) {
   await connection();
   return tratar(async () => {
-    const id = exigir(req.nextUrl.searchParams.get("pedido_id"), "Mande pedido_id");
+    const p = req.nextUrl.searchParams;
+    const turista = p.get("turista");
+    // Só ids do simulado ("demo-..."): telefone de verdade nunca entra por aqui
+    if (!p.get("pedido_id") && turista?.startsWith("demo-")) {
+      const pedido = await pedidoAbertoDaTurista(turista);
+      if (!pedido) throw new ErroApi(404, "Nenhuma conversa aberta para essa turista");
+      return Response.json(await carregarConversa(pedido.id));
+    }
+    const id = exigir(p.get("pedido_id"), "Mande pedido_id (ou turista=demo-...)");
     return Response.json(await carregarConversa(id));
   });
 }
@@ -42,20 +49,13 @@ export async function POST(req: Request) {
 
     const papel = campos.papel as Papel;
     if (papel !== "turista" && papel !== "anfitria") throw new ErroApi(400, "papel deve ser 'turista' ou 'anfitria'");
-
-    let canal: Canal = "simulado";
-    let de = campos.de;
-    if (campos.pedido_id) {
-      const pedido = await pedidoPorId(campos.pedido_id);
-      if (!pedido) throw new ErroApi(404, "Pedido não encontrado");
-      canal = pedido.canal;
-    } else {
-      if (papel === "anfitria") throw new ErroApi(400, "A anfitriã responde dentro de um pedido: mande pedido_id");
-      de ??= `demo-${randomUUID().slice(0, 8)}`;
+    if (!campos.pedido_id && papel === "anfitria") {
+      throw new ErroApi(400, "A anfitriã responde dentro de um pedido: mande pedido_id");
     }
+    // Turista do simulado ganha um id "demo-..." (nunca um telefone): assim nada vai para o WhatsApp
+    const de = campos.pedido_id ? undefined : `demo-${randomUUID().slice(0, 8)}`;
 
     const saida = await processarMensagem({
-      canal,
       papel,
       de,
       pedidoId: campos.pedido_id,
@@ -65,6 +65,6 @@ export async function POST(req: Request) {
       audio,
     });
     if (saida.status !== "ok") return Response.json(saida, { status: 422 });
-    return Response.json({ ...saida, de });
+    return Response.json(saida);
   });
 }

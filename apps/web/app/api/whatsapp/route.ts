@@ -55,7 +55,7 @@ export async function POST(req: Request) {
 
 async function tratarMensagem(msg: MensagemMeta, nome?: string) {
   try {
-    const base = { canal: "whatsapp" as const, de: msg.from, nome, waId: msg.id, contextId: msg.context?.id };
+    const base = { de: msg.from, nome, waId: msg.id, contextId: msg.context?.id };
     const texto = msg.text?.body ?? msg.button?.text ?? msg.interactive?.button_reply?.title ?? msg.interactive?.list_reply?.title;
 
     if (texto) {
