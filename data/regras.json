@@ -1,0 +1,44 @@
+{
+  "_aviso": "Base preliminar para a demo. Validar cada item com a fonte oficial antes de usar fora do hackathon. Não exibir valores ou medidas sem fonte.",
+  "rodape_obrigatorio": "Confira sempre a fonte oficial.",
+  "perguntas": [
+    { "id": "tem_mei", "texto": "Você tem MEI (CNPJ de microempreendedora) ativo?" },
+    { "id": "tem_boas_praticas", "texto": "Você tem o certificado do curso de Boas Práticas de Manipulação de Alimentos?" },
+    { "id": "tem_licenca", "texto": "Você tem licença ou autorização da Prefeitura para vender no seu ponto?" },
+    { "id": "reside_salvador", "texto": "Você mora em Salvador?" }
+  ],
+  "itens": {
+    "tem_mei": { "titulo": "MEI ativo com ocupação compatível", "ajuda": "abrir_mei", "link": "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor" },
+    "tem_boas_praticas": { "titulo": "Curso de Boas Práticas de Manipulação de Alimentos", "ajuda": null, "link": "https://servicos.salvador.ba.gov.br" },
+    "tem_licenca": { "titulo": "Licença ou autorização da Prefeitura para o ponto", "ajuda": "contratos", "link": "https://ordempublica.salvador.ba.gov.br" },
+    "reside_salvador": { "titulo": "Comprovante de residência em Salvador (conta pontos em editais)", "ajuda": null, "link": null }
+  },
+  "categorias": {
+    "aula_oficina": {
+      "nome": "Aula ou oficina (culinária, trança, capoeira, artesanato, história)",
+      "itens": ["tem_mei"],
+      "dica": "Aula é prestação de serviço. Para emitir nota a hotéis, o MEI precisa de uma ocupação compatível: peça ajuda a uma contadora voluntária."
+    },
+    "comida_venda": {
+      "nome": "Comida vendida em ponto fixo (baiana de acarajé, ambulante)",
+      "itens": ["tem_mei", "tem_boas_praticas", "tem_licenca", "reside_salvador"],
+      "dica": "Para vender em festas e eventos é preciso credenciamento próprio por edital, com curso obrigatório."
+    },
+    "venda_evento": {
+      "nome": "Venda em eventos (Carnaval, São João, Copa)",
+      "itens": ["tem_mei", "tem_boas_praticas", "reside_salvador"],
+      "dica": "Cada evento tem edital e prazo próprios. Em dia de jogo da Copa, o entorno da Arena Fonte Nova tem área de restrição comercial."
+    },
+    "passeio_guiado": {
+      "nome": "Passeio guiado",
+      "itens": [],
+      "dica": "Guiar turistas é profissão regulamentada e exige guia credenciada no Cadastur. A plataforma oferece experiências e oficinas, não passeios guiados."
+    }
+  },
+  "mensagens": {
+    "checklist": "Oi, {nome}! Para a sua experiência \"{experiencia}\", veja como estão seus documentos:\n\n{itens}\n\n{dica}\n\nPrecisa de ajuda? Toque em \"Preciso de ajuda\" e uma voluntária fala com você.\n\nConfira sempre a fonte oficial.",
+    "item_ok": "✔ {titulo}",
+    "item_falta": "✘ {titulo}",
+    "alerta_copa": "Atenção, {nome}! Em dia de jogo da Copa, o entorno da Arena Fonte Nova tem área de restrição comercial. Vender ali depende de autorização especial.\n\nConfira sempre a fonte oficial."
+  }
+}

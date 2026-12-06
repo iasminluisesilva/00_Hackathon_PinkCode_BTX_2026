@@ -1,0 +1,16 @@
+{
+  "temas": [
+    { "id": "culinaria", "pt": "Culinária", "en": "Food", "es": "Cocina", "exemplos": ["aula de moqueca", "almoço baiano com história", "acarajé com história"] },
+    { "id": "samba_danca", "pt": "Samba e dança", "en": "Samba and dance", "es": "Samba y danza", "exemplos": ["roda de samba", "aula de samba de roda", "dança afro"] },
+    { "id": "capoeira", "pt": "Capoeira", "en": "Capoeira", "es": "Capoeira", "exemplos": ["aula de capoeira", "roda com mestra", "oficina de berimbau"] },
+    { "id": "trancas_beleza", "pt": "Tranças e beleza", "en": "Braids and beauty", "es": "Trenzas y belleza", "exemplos": ["oficina de trança", "turbante e amarração", "trança no hotel"] },
+    { "id": "artesanato", "pt": "Artesanato", "en": "Crafts", "es": "Artesanía", "exemplos": ["oficina de fuxico", "bordado", "biojoias"] },
+    { "id": "historia_afro", "pt": "História afro-baiana", "en": "Afro-Bahian history", "es": "Historia afrobahiana", "exemplos": ["conversa sobre o Pelourinho", "histórias da comunidade", "ofício das baianas"] },
+    { "id": "futebol", "pt": "Futebol", "en": "Football", "es": "Fútbol", "exemplos": ["pelada com ex-jogadoras", "clínica de futebol", "história do futebol feminino na Bahia"] }
+  ],
+  "portas": {
+    "vem_ate_voce": { "pt": "Elas vêm até você", "en": "They come to you", "es": "Ellas van a ti" },
+    "va_ate_elas": { "pt": "Vá até elas", "en": "Go to them", "es": "Ve hacia ellas" },
+    "ambas": { "pt": "As duas", "en": "Both", "es": "Ambas" }
+  }
+}
