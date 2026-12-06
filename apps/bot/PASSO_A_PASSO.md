@@ -5,12 +5,11 @@ usando as rotas de API do Next (`app/api/...`). Um só deploy na Vercel, uma só
 
 ```
 apps/web/app/api/
-  questionario/route.ts     POST  respostas → sugestões (IA)
   transcrever/route.ts      POST  áudio do navegador → texto
-  experiencias/route.ts     POST  publicar experiência
+  cadastro/route.ts         POST  5 respostas → resumo, história e experiência sugerida (IA)
+  publicar/route.ts         POST  salva anfitriã + experiência traduzidas (EN, ES) e o áudio da história
   whatsapp/route.ts         GET   verificação da Meta · POST mensagens recebidas
   chat/route.ts             POST  chat simulado (plano B)
-  checklist/route.ts        GET   checklist de documentos da anfitriã
 apps/web/lib/
   supabase.ts  ia.ts  whatsapp.ts  conversa.ts
 ```
@@ -49,11 +48,13 @@ export const db = createClient(
 );
 ```
 
+6. Storage → criar o bucket público **`historias`** (áudios das histórias).
+
 ✅ **Teste:** no Supabase, Table Editor → `experiencias` mostra 3 linhas.
 
 ---
 
-## Passo 2 · IA: questionário, transcrição e tradução (14h40–16h)
+## Passo 2 · IA: cadastro, transcrição e tradução (até 17h30)
 
 `npm install openai`
 
@@ -103,13 +104,13 @@ export async function transcrever(audio: Blob, nome = "audio.ogg") {
 }
 ```
 
-`app/api/questionario/route.ts`:
+`app/api/cadastro/route.ts`:
 
 ```ts
 import { sugerirExperiencias } from "@/lib/ia";
 export async function POST(req: Request) {
-  const { respostas } = await req.json(); // string com as 7 respostas
-  return Response.json(await sugerirExperiencias(respostas));
+  const { respostas } = await req.json(); // string com as 5 respostas (já transcritas)
+  return Response.json(await sugerirExperiencias(respostas)); // resumo, história, experiência
 }
 ```
 
@@ -124,15 +125,17 @@ export async function POST(req: Request) {
 }
 ```
 
-`app/api/experiencias/route.ts`: recebe a sugestão escolhida + ajustes, traduz título e descrição para EN e ES
-com `traduzir()` e faz `insert` em `experiencias`.
+`app/api/publicar/route.ts`: recebe o JSON confirmado pela mulher + o áudio da pergunta 3 (FormData).
+1. Sobe o áudio no bucket `historias` do Storage e guarda a URL pública em `historia_audio_url`.
+2. Traduz `resumo`, `historia`, `titulo` e `descricao` para EN e ES com `traduzir()`.
+3. Faz `insert` em `anfitrias` (com `autorizou_publicacao = true`) e em `experiencias`.
 
-✅ **Teste:** `curl -X POST localhost:3000/api/questionario -H "Content-Type: application/json" -d '{"respostas":"Cozinho moqueca desde menina com minha avó, nunca vendi, posso ir na casa das pessoas, atendo até 10, só falo português, fins de semana"}'`
-→ volta JSON com 2 ou 3 sugestões.
+✅ **Teste:** `curl -X POST localhost:3000/api/cadastro -H "Content-Type: application/json" -d '{"respostas":"Sou a Cida, do Curuzu. Sei cozinhar moqueca e vatapá. Aprendi com minha avó, que vendia quitute para criar os filhos. Posso ir na casa das pessoas. Umas 3 horas, até 10 pessoas."}'`
+→ volta JSON com resumo, história e experiência.
 
 ---
 
-## Passo 3 · WhatsApp na Meta (16h–16h40)
+## Passo 3 · WhatsApp na Meta (18h–18h40)
 
 1. developers.facebook.com → **Criar app** → tipo **Empresa (Business)**.
 2. Adicionar o produto **WhatsApp** → **Configuração da API**.
@@ -158,7 +161,7 @@ export async function enviarTexto(para: string, texto: string): Promise<string> 
     body: JSON.stringify({ messaging_product: "whatsapp", to: para, type: "text", text: { body: texto } }),
   });
   const j = await r.json();
-  return j.messages?.[0]?.id; // guardar em mensagens.wa_id_enviada para mapear a resposta
+  return j.messages?.[0]?.id; // wa_message_id, guardar para mapear a resposta
 }
 
 export async function baixarMidia(mediaId: string): Promise<Blob> {
@@ -191,45 +194,41 @@ export async function POST(req: Request) {
 
 ---
 
-## Passo 4 · Conversa traduzida (16h40–18h30)
+## Passo 4 · Conversa traduzida (noite de domingo)
 
 Troque o eco pela lógica em `lib/conversa.ts`, usada pelo webhook **e** pelo chat simulado:
 
 ```ts
-// origem: telefone de quem mandou · conteudo: { texto?, audioId?, contextId?, waId? }
+// origem: telefone de quem mandou · conteudo: { texto?, audioId?, contextId? }
 export async function processarMensagem(origem, conteudo, enviar = enviarTexto) {
-  // 0. waId já está em mensagens.wa_id_recebida? → a Meta reenviou, ignorar
   // 1. Se for áudio: baixarMidia(audioId) → transcrever() → texto (guardar como transcricao)
-  // 2. É uma anfitriã? (telefone está em anfitrias_privado)
+  // 2. É uma anfitriã? (telefone está em anfitrias)
   //    SIM → achar o pedido:
-  //          a) contextId (ela marcou a mensagem) → mensagens.wa_id_enviada → pedido
-  //          b) senão, o pedido mais recente dela (pedidos.anfitria_id) com status novo/aceito
+  //          a) contextId (ela marcou a mensagem) → mensagens.wa_message_id → pedido
+  //          b) senão, o pedido mais recente dela com status novo/aceito
   //        traduzir(texto, pedido.idioma_turista) → enviar(pedido.turista_tel, traducao)
   //    NÃO → é turista:
-  //          a) texto tem "#101"? → experiencias.codigo → criar pedido
-  //             (idioma_turista = idioma detectado; anfitria_id o trigger preenche)
+  //          a) texto tem "#codigo"? → achar a experiência/anfitriã → criar pedido
+  //             (idioma_turista = idioma detectado)
   //          b) senão, usar o pedido aberto mais recente dessa turista
-  //        traduzir(texto, "pt") → enviar(anfitrias_privado.telefone,
+  //        traduzir(texto, "pt") → enviar(anfitria.telefone,
   //          `Pedido de ${nome} para "${titulo}":\n${traducao}\n\n(Responda marcando esta mensagem)`)
-  //        guardar o id retornado em mensagens.wa_id_enviada
-  // 3. Salvar tudo em mensagens (original, traduzido, transcricao, direcao, wa_id_recebida)
+  //        guardar o id retornado em mensagens.wa_message_id
+  // 3. Salvar tudo em mensagens (original, traduzido, transcricao, direcao)
 }
 ```
 
-No webhook: `contextId = msg.context?.id`, `audioId = msg.audio?.id`, `waId = msg.id`.
-
-⚠️ **9º dígito:** em números do Brasil, a Meta às vezes manda o `from` sem o 9 (557199999999 em vez de
-5571999999999). Ao procurar o telefone, teste as duas formas.
+No webhook: `contextId = msg.context?.id`, `audioId = msg.audio?.id`.
 
 ⚠️ **Janela de 24h:** a Meta só deixa a plataforma mandar texto livre para quem falou com ela nas últimas 24h.
 Antes da demo, os dois celulares (turista e anfitriã) mandam "oi" para o número.
 
-✅ **Teste:** turista manda "Hola! Quiero la clase #101 para 6 personas" → a anfitriã recebe em português →
+✅ **Teste:** turista manda "Hola! Quiero la clase #012 para 6 personas" → a anfitriã recebe em português →
 ela responde por áudio marcando a mensagem → a turista recebe o texto em espanhol.
 
 ---
 
-## Passo 5 · Plano B: chat simulado (18h30–19h)
+## Passo 5 · Plano B: chat simulado (noite de domingo)
 
 `app/api/chat/route.ts` chama `processarMensagem` com uma função `enviar` que **só grava no banco**
 (em vez de mandar pelo WhatsApp). A tela T5 da Monique lê a tabela `mensagens` daquele pedido.
@@ -237,21 +236,13 @@ Mesma lógica, sem depender da Meta.
 
 ---
 
-## Passo 6 · Checklist de documentos (P1, segunda de manhã)
-
-`app/api/checklist/route.ts`: recebe `anfitria_id` + `categoria_doc`, lê `regularizacao` e
-`data/regras.json`, devolve a lista de itens com ✔/✘, links e a dica. "Preciso de ajuda" faz `insert`
-em `pedidos_ajuda` e devolve as voluntárias da área.
-
----
-
 ## Checkpoints
 
 | Hora | Pronto |
 | --- | --- |
-| 14h40 | Supabase com dados + chaves com a Monique |
-| 16h | `/api/questionario` respondendo |
-| 16h40 | Eco no WhatsApp funcionando |
-| 18h30 | Conversa traduzida com áudio |
-| 19h | Plano B (chat simulado) |
+| 16h30 | Supabase com dados + bucket `historias` + chaves com a Monique |
+| 17h30 | `/api/transcrever` e `/api/cadastro` respondendo |
+| 18h | `/api/publicar` salvando história e experiência traduzidas |
+| 18h40 | Eco no WhatsApp funcionando |
+| Noite | Conversa traduzida com áudio + plano B (chat simulado) |
 | Seg, 9h | Gerar token novo da Meta + mandar "oi" dos dois celulares |

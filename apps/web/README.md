@@ -1,39 +1,25 @@
 # apps/web · Front (Monique Amorin)
 
-Next.js mobile-first (390 px), Leaflet + OpenStreetMap, Supabase pela chave pública.
+Next.js mobile-first (390 px), Supabase pela chave pública. Telas detalhadas em `TELAS.md`.
 
 ```bash
 cd apps/web
 npx create-next-app@latest . --ts --tailwind --app --eslint
-npm install @supabase/supabase-js leaflet react-leaflet
+npm install @supabase/supabase-js
 ```
 
 ## Telas
 
-### Turista
-
 | # | Tela | Prioridade |
 | --- | --- | --- |
-| T1 | Início: seletor PT/EN/ES, acessibilidade, botões "Elas vêm até você" e "Vá até elas", chips de tema, link "Sou anfitriã" | P0 |
-| T2 | Para o seu hotel: lista de cards com filtros | P0 |
-| T3 | Vá até elas: mapa + botão Mapa / Lista, resumo ao tocar no pin, "Como chegar" | P0 |
-| T4 | Ficha da experiência: história, duração, preço, idiomas, local, selos, 🔊 Ouvir, botão fixo "Quero essa experiência" | P0 |
-| T5 | Chat simulado (plano B): tradução + "ver original", áudio com transcrição | P0 |
-| T6 | Catálogo do hotel com QR code | P1 |
+| A1 | Conte sua história: 5 perguntas, uma por tela, 🎙 gravar áudio ou digitar, autorização antes da pergunta 3 | P0 |
+| A2 | Sugestão e publicação: resumo, história, experiência sugerida, ajustes, prévia das traduções | P0 |
+| T1 | Vitrine: seletor PT/EN/ES, cards das mulheres, filtro por saber | P0 |
+| T2 | Página dela: história na voz dela com legenda, 🔊 Ouvir, experiência, botão fixo "Quero viver essa experiência" | P0 |
+| T3 | Chat simulado (plano B): tradução + "ver original", áudio com transcrição | P0 |
+| P1 | Impacto: renda gerada, histórias registradas, mulheres ativas | P1 |
 
-### Anfitriã
-
-| # | Tela | Prioridade |
-| --- | --- | --- |
-| A1 | Entrar: celular (na demo, escolher perfil) | P0 |
-| A2 | Questionário: uma pergunta por tela, 🎙 gravar áudio ou digitar, barra de progresso | P0 |
-| A3 | Sugestões: 2 ou 3 cards, ajustar preço e duração, Publicar | P0 |
-| A4 | Minhas experiências | P0 |
-| A5 | Pedidos: conversa traduzida, Aceitar / Recusar | P0 |
-| A6 | Documentos: checklist ✔/✘ + "Preciso de ajuda" | P1 |
-| A7 | Ganhos e avaliações | P1 |
-
-Se apertar, cortar: T6 → A7 → A6 → A4. A2, A3, T4 e T5 não saem.
+Se apertar, cortar P1. A1, A2, T2 e T3 não saem.
 
 ## Botão do WhatsApp
 
@@ -46,4 +32,4 @@ https://wa.me/${NEXT_PUBLIC_WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hi! I wa
 - Contraste mínimo de 4,5:1, texto de 16 px, botões de 44 px
 - `aria-label` em ícones, foco visível, navegação por teclado
 - `lang` atualizado ao trocar o idioma; `alt` com `foto_desc_*`
-- Lista alternativa ao mapa; VLibras (https://vlibras.gov.br); botão Ouvir com `speechSynthesis`
+- Legenda da história (`historia_*`) junto do player; botão Ouvir com `speechSynthesis`; VLibras (https://vlibras.gov.br)

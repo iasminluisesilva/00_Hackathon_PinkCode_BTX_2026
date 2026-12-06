@@ -1,16 +1,14 @@
 {
-  "temas": [
-    { "id": "culinaria", "pt": "Culinária", "en": "Food", "es": "Cocina", "exemplos": ["aula de moqueca", "almoço baiano com história", "acarajé com história"] },
-    { "id": "samba_danca", "pt": "Samba e dança", "en": "Samba and dance", "es": "Samba y danza", "exemplos": ["roda de samba", "aula de samba de roda", "dança afro"] },
-    { "id": "capoeira", "pt": "Capoeira", "en": "Capoeira", "es": "Capoeira", "exemplos": ["aula de capoeira", "roda com mestra", "oficina de berimbau"] },
-    { "id": "trancas_beleza", "pt": "Tranças e beleza", "en": "Braids and beauty", "es": "Trenzas y belleza", "exemplos": ["oficina de trança", "turbante e amarração", "trança no hotel"] },
-    { "id": "artesanato", "pt": "Artesanato", "en": "Crafts", "es": "Artesanía", "exemplos": ["oficina de fuxico", "bordado", "biojoias"] },
-    { "id": "historia_afro", "pt": "História afro-baiana", "en": "Afro-Bahian history", "es": "Historia afrobahiana", "exemplos": ["conversa sobre o Pelourinho", "histórias da comunidade", "ofício das baianas"] },
-    { "id": "futebol", "pt": "Futebol", "en": "Football", "es": "Fútbol", "exemplos": ["pelada com ex-jogadoras", "clínica de futebol", "história do futebol feminino na Bahia"] }
+  "saberes": [
+    { "id": "culinaria", "pt": "Culinária", "en": "Food", "es": "Cocina", "exemplos": ["moqueca", "acarajé", "quitutes", "cozinha de terreiro"] },
+    { "id": "samba", "pt": "Samba de roda", "en": "Samba de roda", "es": "Samba de roda", "exemplos": ["roda de samba", "cantigas", "dança"] },
+    { "id": "capoeira", "pt": "Capoeira", "en": "Capoeira", "es": "Capoeira", "exemplos": ["roda", "berimbau", "história da capoeira"] },
+    { "id": "trancas", "pt": "Tranças e turbantes", "en": "Braids and head wraps", "es": "Trenzas y turbantes", "exemplos": ["tranças", "amarração de turbante"] },
+    { "id": "artesanato", "pt": "Artesanato", "en": "Crafts", "es": "Artesanía", "exemplos": ["bordado", "fuxico", "biojoias"] },
+    { "id": "historias", "pt": "Histórias e memória", "en": "Stories and memory", "es": "Historias y memoria", "exemplos": ["histórias do bairro", "cantigas", "memória das mais velhas"] }
   ],
-  "portas": {
-    "vem_ate_voce": { "pt": "Elas vêm até você", "en": "They come to you", "es": "Ellas van a ti" },
-    "va_ate_elas": { "pt": "Vá até elas", "en": "Go to them", "es": "Ve hacia ellas" },
-    "ambas": { "pt": "As duas", "en": "Both", "es": "Ambas" }
+  "onde": {
+    "vai_ate_voce": { "pt": "Vai até você", "en": "Comes to you", "es": "Va a ti" },
+    "no_espaco_dela": { "pt": "No espaço dela", "en": "At her place", "es": "En su espacio" }
   }
 }

@@ -1,61 +1,124 @@
 # PinkCode · Hackathon BTX26: Elas em Campo
 
-Experiências culturais com mulheres baianas: o saber delas vira renda.
-
 **Desafio 4:** Economia Criativa, Turismo Comunitário, Afroturismo, Qualificação e Empreendedorismo Feminino.
 
-## O produto
+## O problema
 
-Uma plataforma para viver Salvador pelas mãos das mulheres que guardam a cultura afro-baiana. Duas portas:
+A cultura afro-baiana é guardada e transmitida por mulheres negras que continuam invisíveis e mal remuneradas.
+Quando esse saber não gera reconhecimento nem renda, ele deixa de ser passado adiante, e a história morre com elas.
+A Copa do Mundo Feminina de 2027 vai trazer o mundo para Salvador: a cultura delas vira cartão-postal, mas o dinheiro e o reconhecimento não chegam até elas.
 
-| Porta | Para quem | O que encontra |
-| --- | --- | --- |
-| **Elas vêm até você** | Hóspedes de hotel, hostel e Airbnb, grupos de torcedoras | Aula de comida baiana, roda de samba, oficina de trança, capoeira, história afro-baiana |
-| **Vá até elas** | Quem quer sair e conhecer a cidade | Mapa com baianas de acarajé, vendedoras, ateliês, rodas e oficinas em local fixo |
+## A solução
 
-- **Anfitriã:** responde a um questionário (por áudio ou texto), recebe sugestões do que pode oferecer, publica a experiência, recebe pedidos já traduzidos e um checklist de documentos com apoio de voluntárias pro bono. Tem o próprio app e também pode usar só o WhatsApp.
-- **Turista:** encontra a experiência no idioma dela (PT, EN, ES) e conversa pelo WhatsApp com tradução e transcrição de áudio. Pode pedir uma intérprete.
-- **Copa 2027:** público, data e tema. A categoria **Futebol** reúne experiências com mulheres do futebol baiano.
-- **Acessível desde a base:** leitor de tela, lista alternativa ao mapa, botão Ouvir, legendas e Libras (VLibras).
+Mulheres negras registram, **na própria voz**, a história do saber que carregam, e esse saber vira uma **experiência paga** para turistas, sem barreira de idioma.
+
+1. **Ela conta:** cadastro por áudio com 5 perguntas. A IA transcreve, traduz e sugere a experiência. Ela publica.
+2. **A turista escuta:** na página de cada mulher, a história na voz dela (com legenda e tradução), a experiência e o botão "Quero viver essa experiência".
+3. **Elas conversam:** WhatsApp com tradução e transcrição de áudio.
+
+**Como medimos:** renda gerada para as mulheres e histórias registradas.
 
 ## Estrutura
 
 ```
-apps/web               Front (Next.js, mobile-first): app da turista e app da anfitriã
-apps/bot               Bot do WhatsApp (Meta Cloud API): questionário, tradução, transcrição
-apps/bot/prompts       Prompt do questionário com IA
-database               schema.sql e seed.sql para o Supabase (Postgres)
-data/categorias.json   Temas e categorias de experiência
-data/regras.json       Documentos por categoria e mensagens do checklist
+apps/web               Front + rotas de API (Next.js, mobile-first)
+apps/web/TELAS.md      As 6 telas do MVP
+apps/bot               Guia do back e do WhatsApp (PASSO_A_PASSO.md)
+apps/bot/prompts       Prompt do cadastro ("Conte sua história")
+database               schema.sql e seed.sql (Supabase)
+data/categorias.json   Saberes em PT, EN e ES
+docs                   Fundamentação e requisitos
 ```
 
 ## Equipe
 
 | Integrante | Frente |
 | --- | --- |
-| Victoria Caroline | Back e bot (`apps/bot`, `database`) |
-| Monique Amorin | Front (`apps/web`) |
-| Giovana Gusmão | Validação, regras de documentos (`data/regras.json`) e pitch |
+| Victoria Caroline | Back e banco de dados |
+| Monique Amorin | Front |
+| Giovana Gusmão | Validação com mentores e pitch |
 | Vitoria Mascarenhas | A definir |
 | Iasmin Silva | A definir |
 
-## Como começar
+## Acompanhamento até o pitch
 
-1. Crie um projeto no [Supabase](https://supabase.com) e rode `database/schema.sql` e depois `database/seed.sql` no SQL Editor.
-2. Copie `.env.example` para `.env` e preencha as chaves.
-3. Front: `apps/web/README.md`. Bot: `apps/bot/README.md`.
+Marque com `x` o que for concluído (`- [x]`) e faça commit. Alinhamento rápido às **19h** e **segunda às 9h**.
 
-## Prioridades
+### Já feito
+- [x] Canvas enviado no formulário oficial
+- [x] Repositório criado
+- [x] Validação com mentores: escopo reduzido e foco no problema
+- [x] Problema definido: invisibilidade e falta de renda de mulheres negras guardiãs da cultura afro-baiana
 
-- **P0 (domingo, 19h):** questionário + sugestões, lista e mapa com as duas portas, ficha da experiência trilíngue, app da anfitriã (experiências e pedidos), WhatsApp traduzido, plano B (chat simulado).
-- **P1:** checklist de documentos + pro bono, intérprete, catálogo para hotéis, ganhos e avaliações.
-- **P2:** compartilhar localização, Ligue 180 e Sala Lilás, alertas de edital.
-- **Congelamento:** segunda, 10h.
+### Banco de dados e back (Victoria Caroline)
+- [ ] Criar projeto no Supabase (região São Paulo)
+- [ ] Rodar `database/schema.sql` e `database/seed.sql`
+- [ ] Criar o bucket público `historias` no Storage
+- [ ] Passar URL e chave pública (anon) para o front
+- [ ] Rota `/api/transcrever` (áudio do navegador → texto)
+- [ ] Rota `/api/cadastro` (5 respostas → resumo, história e experiência)
+- [ ] Rota `/api/publicar` (salva tudo traduzido + áudio da história)
+- [ ] App na Meta + número de teste + destinatários
+- [ ] Webhook na Vercel com eco
+- [ ] Conversa traduzida (código cria o pedido, resposta marcada volta para a turista)
+- [ ] Áudio transcrito e traduzido nos dois sentidos
+- [ ] Plano B: `/api/chat`
+- [ ] *(P1)* View `impacto` ligada à tela de impacto
+
+### Front (Monique Amorin)
+- [ ] Figma: T1, T2, A1, A2
+- [ ] Projeto publicado na Vercel
+- [ ] A1 Cadastro "Conte sua história" (gravar áudio)
+- [ ] A2 Sugestão e publicação
+- [ ] T1 Vitrine
+- [ ] T2 Página dela (áudio da história com legenda + botão do WhatsApp)
+- [ ] T3 Chat simulado (plano B)
+- [ ] Ligar ao Supabase e às rotas de API
+- [ ] Acessibilidade: legenda, botão Ouvir, contraste, texto alternativo
+- [ ] *(P1)* Tela de impacto
+
+### Conteúdo
+- [ ] 8 a 10 mulheres fictícias com nome, bairro, saber e **história em primeira pessoa**
+- [ ] Uma experiência para cada (título, descrição, duração, preço, "vai até você" ou "no espaço dela")
+- [ ] Gravar a história da Dona Cida com a voz de alguém da equipe (marcada como exemplo)
+- [ ] Traduções EN e ES revisadas e textos alternativos
+- [ ] Ilustrações ou imagens com licença
+
+### Pitch (Giovana Gusmão)
+- [ ] Definir quem apresenta
+- [ ] Roteiro de 3 minutos com a abertura "Existe uma cultura viva..."
+- [ ] Dados: rendimento das mulheres negras, 79% das empreendedoras baianas são negras, Copa em Salvador
+- [ ] Estrutura dos slides (no máximo 6)
+- [ ] Oficina "Pitch em campo" (segunda, 10h)
+- [ ] **Slides enviados até segunda, 16h**
+- [ ] Ensaiar pelo menos 5 vezes com cronômetro
+- [ ] Respostas para a banca divididas (técnica, negócio, impacto)
+
+### Demo (segunda de manhã)
+- [ ] Gerar token novo da Meta
+- [ ] Celulares da turista e da anfitriã mandam "oi" para o número
+- [ ] Rodar a demo completa 2 vezes sem erro
+- [ ] Gravar vídeo da demo como plano B
+- [ ] Funcionalidades congeladas às 10h
+- [ ] Camisa oficial no Demoday (17h30)
+
+### Prazos
+| Quando | Marco |
+| --- | --- |
+| Dom, 19h | Cadastro, vitrine e página dela funcionando |
+| Dom, noite | Conversa traduzida + plano B |
+| Seg, 10h | Congelar funcionalidades |
+| **Seg, 16h** | **Slides enviados** |
+| Seg, 17h30 | Demoday |
+
+## Fora do escopo
+
+Pro bono, checklist de documentos, intérpretes, catálogo de hotéis, ganhos e avaliações, mapa, alertas de edital e pagamento pela plataforma.
+(`data/regras.json` fica guardado para o roadmap.)
 
 ## Regras do time
 
+- A história é dela: a IA organiza, mas não inventa nem exagera. Publicar só com autorização.
+- Dados fictícios marcados com `exemplo = true`. Nunca fotos de pessoas reais sem autorização.
+- O botão do WhatsApp abre sempre o número da plataforma, nunca o dela.
 - Nada de logo, mascote ou nome FIFA no produto (Lei 15.421/2026).
-- Dados de anfitriãs são fictícios (`exemplo = true`). Fotos: ilustrações ou banco de imagens com licença, nunca pessoas reais sem autorização.
-- O botão do WhatsApp abre sempre o número da plataforma, nunca o da anfitriã.
-- Mensagens de documentos terminam com "Confira sempre a fonte oficial." + link.
-- Passeio guiado é profissão regulamentada (Cadastur): o app oferece experiências e oficinas.
