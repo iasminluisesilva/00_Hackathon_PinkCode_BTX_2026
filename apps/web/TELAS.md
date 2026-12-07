@@ -1,99 +1,231 @@
-# Telas do app · Monique Amorin
+# Telas e fluxo de navegação · PinkCode
 
-PinkCode · Hackathon BTX26: Elas em Campo · versão focada de 06/12, 16h
+Hackathon BTX26: Elas em Campo · versão de 06/12, 22h · referência: Airbnb Experiências
 
-**Problema:** a cultura afro-baiana é guardada por mulheres negras que continuam invisíveis e mal remuneradas.
-Quando o saber não gera reconhecimento nem renda, ele deixa de ser transmitido.
+**Problema:** a cultura afro-baiana é guardada por mulheres negras que continuam invisíveis, mal remuneradas e que muitas vezes
+não se reconhecem como empreendedoras. Sem reconhecimento nem renda, o saber deixa de ser passado adiante.
 
-**Solução:** elas registram, na própria voz, a história do saber que carregam, e esse saber vira uma experiência paga para turistas, sem barreira de idioma.
+**Dois lados do app**
+- **Turista:** procura experiências (lista ou mapa), filtra (inclusive por acessibilidade), conhece a história da mulher e chama no WhatsApp.
+- **Guardiã do saber:** conta a história por áudio, recebe a experiência pronta para vender, publica e acompanha pedidos e renda.
 
-A demo tem 3 momentos: **ela conta** (A1, A2) → **a turista escuta** (T1, T2) → **elas conversam** (WhatsApp / T3).
-
-## Prazos
-
-| Horário | Entrega |
-| --- | --- |
-| Dom, 16h30 | Figma de T1, T2, A1 e A2 |
-| Dom, 17h | Projeto publicado na Vercel |
-| Dom, 19h | T1, T2, A1 e A2 funcionando com dados falsos |
-| Dom, noite | Ligar ao Supabase e às rotas do back + T3 |
-| Seg, 10h | P1 (impacto), polimento e teste de acessibilidade. Depois disso, nada novo |
+Prioridade: **P0** = demo não existe sem · **P1** = fazer se o P0 estiver pronto · **P2** = só se sobrar tempo.
+Congelar funcionalidades segunda às 10h.
 
 ---
 
-## Lado da mulher
+## Fluxo da turista
 
-### A1 · Cadastro: "Conte sua história" (P0)
+```
+[T0 Boas-vindas] → [T1 Explorar: lista] ⇄ [T3 Mapa]
+                        ↕
+                   [T2 Filtros]
+                        ↓ toca no card
+                   [T4 Experiência] → [T5 Pedido rápido] → WhatsApp (ou T6 Conversa, plano B)
+Barra inferior: Explorar · Salvas · Conversas
+```
 
-- Uma pergunta por tela, barra de progresso (1 de 5).
-- Botão grande **🎙 Gravar** e a opção "Prefiro escrever".
-- Perguntas:
-  1. Qual é o seu nome e de onde você é?
-  2. O que você sabe fazer que veio da sua família, da sua comunidade ou da sua fé?
-  3. **Conte a história desse saber: com quem você aprendeu e o que ele significa para você.** (esta gravação vai para a página dela)
-  4. Você prefere receber as pessoas no seu espaço ou ir até elas?
-  5. Quanto tempo leva e quantas pessoas você consegue receber?
-- Antes de gravar a pergunta 3: **autorização** para publicar a voz e a história.
-- Tela final: "Estamos preparando a sua página..."
+### T0 · Boas-vindas (P2)
+Só na primeira vez.
+- Logo PinkCode + frase: "Viva a cultura afro-baiana com quem a guarda"
+- Idioma: PT / EN / ES (troca o `lang` da página)
+- Dois botões: **Quero viver uma experiência** → T1 · **Sou guardiã de um saber** → E0
 
-### A2 · Sugestão e publicação (P0) · momento uau da demo
+### T1 · Explorar (lista) (P0)
+O que ela vê:
+- Topo: busca "O que você quer viver?", seletor de idioma
+- Chips de saber, com rolagem lateral: Todos · Culinária · Samba de roda · Capoeira · Tranças e turbantes · Artesanato · Histórias
+- Linha de ações: botão **Filtros** (com número de filtros ativos) · alternador **Lista / Mapa**
+- Atalho de acessibilidade logo abaixo: chip "♿ Acessível" (liga o filtro de acessibilidade mais usado)
+- Cards (um por experiência):
+  - Foto ou ilustração (com `alt`) + ♡ salvar
+  - Título da experiência
+  - Nome dela · bairro
+  - Duração · até X pessoas
+  - **R$ X por pessoa**
+  - Selos: "Vai até você" ou "No espaço dela" + ícones de acessibilidade (com texto, não só ícone)
+  - Botão pequeno ▶ "Ouvir a história" (toca um trecho)
+- Estado vazio: "Nenhuma experiência com esses filtros. Limpar filtros"
 
-- Frase de resumo gerada pela IA: "Você aprendeu a fazer acarajé com sua avó no Curuzu."
-- **Card da experiência sugerida:** título, duração, nº de pessoas, preço sugerido, etiqueta "vai até você" ou "no espaço dela".
-- Ela pode ajustar título, preço e duração.
-- Prévia da história: transcrição + tradução para inglês e espanhol.
-- Botão **Publicar** → "Sua história e sua experiência estão no ar em português, inglês e espanhol!"
+O que ela pode fazer: buscar, filtrar, trocar para o mapa, salvar, ouvir um trecho, abrir a experiência.
+
+### T2 · Filtros (P0, painel que sobe de baixo)
+- **Onde:** Vai até você (hotel, hostel, Airbnb) · No espaço dela · Tanto faz
+- **Saber:** os mesmos chips da T1
+- **Acessibilidade** (marcar quantos quiser):
+  - Acesso sem degraus (cadeirante)
+  - Banheiro adaptado
+  - Atendimento para surdos (por texto ou Libras)
+  - Descrição em áudio (cegos e baixa visão)
+  - Ambiente calmo e grupo pequeno (autismo, TDAH, sensibilidade a barulho)
+- **Preço por pessoa:** até R$ 50 · R$ 50 a 100 · acima de R$ 100
+- **Duração:** até 1h · 1h a 3h · mais de 3h
+- **Tamanho do grupo:** número de pessoas (só mostra experiências que comportam)
+- Rodapé fixo: **Limpar** · **Mostrar X experiências**
+
+### T3 · Mapa (P1)
+- Mesmos chips de saber e botão Filtros da T1
+- Pins por saber (cor + ícone, e o nome do saber no card: nunca só cor)
+- Tocar no pin → card resumido embaixo (foto, título, preço, selos) → tocar abre T4
+- Aviso fixo: "X experiências vão até você e não aparecem no mapa · Ver lista"
+- Botão **Lista** para voltar (a lista é a alternativa acessível ao mapa)
+- Só aparecem no mapa as experiências "No espaço dela" (usam `lat` e `lng`)
+
+### T4 · Experiência (P0) · a tela mais importante
+De cima para baixo:
+1. Foto ou ilustração grande, ← voltar, ♡ salvar, compartilhar
+2. Título · saber · bairro
+3. Linha de resumo: duração · até X pessoas · "Vai até você" ou "No espaço dela"
+4. **Conheça [nome]**: foto dela, "Guardiã do saber: aprendeu com a avó", e o **player da história na voz dela**
+   - Legenda no idioma da turista, embaixo do player, sempre visível
+   - Botão "Ver transcrição completa"
+5. **O que você vai viver:** 3 ou 4 passos curtos
+6. **Onde:** mapa pequeno com o bairro (no espaço dela) ou "Ela vai até você: hotel, hostel ou Airbnb em Salvador"
+7. **Acessibilidade:** lista com ✓ do que a experiência oferece e "Fale com ela se precisar de outra adaptação"
+8. **Idiomas:** "Ela fala português. A conversa é traduzida automaticamente para o seu idioma."
+9. **Bom saber:** o que levar, como cancelar (combinar com ela)
+10. Barra fixa embaixo: **R$ X por pessoa** + botão **Quero viver essa experiência**
+- Botão 🔊 **Ouvir** no topo: lê a página em voz alta
+
+### T5 · Pedido rápido (P1, painel que sobe de baixo)
+Antes de abrir o WhatsApp:
+- Seu nome
+- Data que você prefere
+- Quantas pessoas
+- Alguma necessidade de acessibilidade? (texto livre, opcional)
+- Botão **Continuar no WhatsApp** → abre o número da plataforma com a mensagem pronta:
+  `Hi! I want: Cozinha de avó (#012) · 4 people · Dec 12 · wheelchair user`
+- Sem T5 (se não der tempo): o botão da T4 abre o WhatsApp direto, só com título e código
+
+### T6 · Conversas · chat simulado (P0, plano B)
+- Lista de conversas (na demo, uma)
+- Mensagens no idioma da turista; tocar em "ver original" mostra o português
+- Áudio com a transcrição embaixo (legenda)
+- Campo de texto + botão de gravar
+
+### T7 · Salvas (P2)
+- Cards salvos com ♡ (guardados no próprio navegador, sem login)
 
 ---
 
-## Lado da turista
+## Fluxo da guardiã do saber
 
-### T1 · Vitrine (P0)
+```
+[E0 Entrar] → [E1 Boas-vindas + autorização] → [E2 Conte sua história] → [E3 Sua experiência] → [E4 Publicada!]
+                                                                                                      ↓
+                                                  [E5 Meu painel] ⇄ [E6 Pedidos e conversa] · [E7 Minhas experiências] · [E8 Perfil]
+Barra inferior (depois de publicar): Início · Pedidos · Experiências · Perfil
+```
 
-- Topo: logo, seletor **PT / EN / ES**, botão de acessibilidade.
-- Frase de abertura: "Conheça Salvador pelas mulheres que guardam a sua cultura."
-- **Card de cada mulher:** foto ou ilustração, nome, bairro, o saber (ex.: "Acarajé", "Tranças", "Samba de roda"), uma frase da história dela, preço e etiqueta "vai até você" ou "no espaço dela".
-- Filtro simples por saber.
-- Tocar no card → T2.
+Regras para todas as telas dela: letra grande, uma ação por tela, tudo também por áudio, pergunta lida em voz alta (🔊), linguagem simples.
 
-### T2 · Página dela (P0) · o coração do produto
+### E0 · Entrar (P1)
+- Número do WhatsApp → código (na demo: escolher o perfil "Dona Cida" ou "Nova guardiã")
 
-- Foto ou ilustração grande, nome e bairro.
-- **"A história dela"**: player de áudio com a **voz dela** + legenda (transcrição) no idioma escolhido.
-- Botão **🔊 Ouvir** (leitura da página para quem não enxerga).
-- **A experiência:** o que acontece, duração, nº de pessoas, preço, onde (etiqueta).
-- **Botão fixo embaixo: "Quero viver essa experiência"** → abre o WhatsApp da plataforma:
-  `https://wa.me/<NUMERO_PLATAFORMA>?text=Hi! I want: <titulo> (#<codigo>)`
+### E1 · Boas-vindas (P0)
+- Título: **"O que você sabe fazer tem valor. É um negócio."**
+- Como funciona, em 3 passos com ícone: Você conta sua história → A gente monta sua experiência → Turistas do mundo todo te encontram
+- Autorização (obrigatória para seguir):
+  "Autorizo publicar a minha voz e a minha história na minha página. Posso apagar quando quiser."
+- Botão **Começar**
 
-### T3 · Chat simulado: plano B (P0)
+### E2 · Conte sua história (P0)
+Uma pergunta por tela, barra de progresso (1 de 6):
+1. Qual é o seu nome e de onde você é?
+2. O que você sabe fazer que veio da sua família, da sua comunidade ou da sua fé?
+3. **Conte a história desse saber:** com quem você aprendeu e o que ele significa para você. (vai para a sua página)
+4. Você prefere receber as pessoas no seu espaço ou ir até elas?
+5. Quanto tempo leva e quantas pessoas você consegue receber?
+6. Você se considera empreendedora? Sim · Mais ou menos · Ainda não (botões; serve para medir o impacto)
 
-- Parecido com o WhatsApp.
-- Cada mensagem mostra a **tradução**, com o link "ver original".
-- Áudio com a **transcrição embaixo** (legenda).
+Em cada tela: botão grande 🎙 **Gravar** (vira ⏹ Parar), ▶ ouvir de novo, 🔁 regravar, ou ⌨ digitar. Botões Voltar e Próxima.
+Depois da 6: tela de espera "Estamos montando a sua experiência..." (chama `/api/cadastro`).
 
-### P1 · Impacto
+### E3 · Sua experiência (P0)
+- Topo: **"Isso que você sabe fazer é um negócio"**
+- Prévia do card como a turista vai ver
+- Campos editáveis: título · descrição · onde (vai até você / no meu espaço) · duração · máximo de pessoas
+- **Preço por pessoa** com explicação em uma linha:
+  "Sugestão: R$ 120. Ingredientes (R$ 30) + seu tempo de 3h (R$ 75) + reserva (R$ 15)."
+- Se for no espaço dela: bairro ou ponto de encontro (vira o pin do mapa)
+- **Acessibilidade do seu espaço:** os mesmos 5 itens do filtro da turista (marcar o que tem)
+- Foto (opcional) e ▶ ouvir a sua história como vai ficar
+- Prévia das traduções (EN e ES), recolhida
+- Botão **Publicar** (chama `/api/publicar`)
 
-- Três números grandes: **renda gerada para as mulheres**, **histórias registradas**, **mulheres ativas**.
-- Lista das últimas histórias publicadas.
+### E4 · Publicada! (P1)
+- "Sua história está no ar, [nome]!"
+- Botão **Ver minha página** (abre a T4 dela) · **Compartilhar no WhatsApp** · **Ir para o meu painel**
+
+### E5 · Meu painel (P1)
+- "Olá, [nome]"
+- 3 números grandes: **renda do mês** · **pedidos novos** · **experiências no ar**
+- Últimos pedidos (nome da turista, data, pessoas, status)
+- Atalho: Ver minha página
+
+### E6 · Pedidos e conversa (P1)
+- Lista de pedidos por status: Novos · Aceitos · Realizados
+- Abrir pedido: dados (data, pessoas, necessidades de acessibilidade) + conversa **já em português**; áudio com transcrição
+- Botões **Aceitar** / **Recusar** e, depois, **Marcar como realizada** (com o valor recebido, que entra na renda e no impacto)
+
+### E7 · Minhas experiências (P2)
+- Lista com editar, pausar e **+ Nova experiência** (refaz as perguntas 2 a 5)
+
+### E8 · Perfil (P2)
+- Foto, nome, bairro · **regravar minha história** · ver minha página · apagar minha história
+- Depois da primeira experiência realizada: repete a pergunta "Você se considera empreendedora?"
+
+### P1 · Impacto (P1, tela pública para a banca)
+- Renda gerada para as mulheres · histórias registradas · mulheres ativas · % que passaram a se ver como empreendedoras
 
 ---
+
+## Ordem de construção (até segunda, 10h)
+
+1. **P0:** T1 + T2 (com acessibilidade) → T4 → E1 → E2 → E3 → T6
+2. **P1:** T3 Mapa → T5 → E4 → E5 → E6 → Impacto
+3. **P2:** T0, T7, E7, E8
+
+Se apertar: o mapa (T3) e o painel (E5, E6) saem. T1, T2, T4, E2, E3 e T6 não saem.
 
 ## Componentes
 
-- Botão principal e botão fixo inferior
-- Card da mulher
-- Player de áudio com legenda
-- Etiqueta ("vai até você", "no espaço dela", saber)
-- Barra de progresso do cadastro
-- Bolha de chat (texto, tradução, áudio com transcrição)
+`CardExperiencia` · `ChipsSaber` · `PainelFiltros` · `SeloAcessibilidade` (ícone + texto) · `PlayerHistoria` (áudio + legenda) ·
+`BotaoGravar` · `BarraProgresso` · `BarraReserva` (preço + botão fixo) · `BarraInferior` · `SeletorIdioma` · `BotaoOuvir`
 
-## Regras para todas as telas
+## Acessibilidade base (todas as telas)
 
-- **Mobile primeiro**, 390 px de largura.
-- Contraste mínimo de 4,5:1, texto de 16 px, botões de 44 × 44 px.
-- Todo áudio com legenda. Toda foto com texto alternativo. Todo ícone com rótulo.
-- Atributo `lang` atualizado ao trocar o idioma.
-- Ilustrações ou imagens com licença; nunca fotos de pessoas reais sem autorização.
-- Nada de logo, mascote ou nome da FIFA.
+Contraste 4,5:1 · texto 16 px · alvos de 44 px · `alt` nos 3 idiomas · `lang` atualizado · foco visível e teclado ·
+ícone sempre com texto · legenda em todo áudio · lista como alternativa ao mapa · respeitar "reduzir movimento" · VLibras (P1)
 
-**Se apertar:** cortar o P1 (impacto). **A1, A2, T2 e T3 não saem.**
+## Para o back (campos novos)
+
+Rodar no SQL Editor depois do `schema.sql` atual:
+
+```sql
+alter table experiencias add column if not exists lat double precision;
+alter table experiencias add column if not exists lng double precision;
+alter table experiencias add column if not exists acessibilidade text[] not null default '{}';
+  -- valores: sem_degraus | banheiro_adaptado | surdos | audiodescricao | ambiente_calmo
+alter table experiencias add column if not exists passos_pt text[];
+alter table pedidos add column if not exists data_desejada date;
+alter table pedidos add column if not exists necessidades text;
+alter table anfitrias add column if not exists se_ve_empreendedora text;  -- sim | mais_ou_menos | ainda_nao
+
+create or replace view vitrine with (security_invoker = true) as
+select
+  a.id as anfitria_id, a.codigo, a.nome, a.bairro, a.saber,
+  a.foto_url, a.foto_desc_pt, a.foto_desc_en, a.foto_desc_es,
+  a.historia_audio_url, a.historia_pt, a.historia_en, a.historia_es,
+  a.resumo_pt, a.resumo_en, a.resumo_es,
+  e.id as experiencia_id, e.onde,
+  e.titulo_pt, e.titulo_en, e.titulo_es,
+  e.descricao_pt, e.descricao_en, e.descricao_es,
+  e.duracao_min, e.preco_pessoa, e.max_pessoas, e.local_desc,
+  e.lat, e.lng, e.acessibilidade, e.passos_pt
+from anfitrias a
+join experiencias e on e.anfitria_id = a.id
+where a.autorizou_publicacao and e.publicada;
+```
+
+Filtro de acessibilidade no front: `.contains("acessibilidade", ["sem_degraus"])` na view `vitrine`.

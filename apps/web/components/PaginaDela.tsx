@@ -168,14 +168,14 @@ function Dado({
   destaque?: boolean;
 }) {
   return (
-    <div className={`flex flex-col gap-1 rounded-2xl px-4 py-3 ${destaque ? "bg-ambar" : "bg-areia"}`}>
+    <div className="flex flex-col gap-1 rounded-2xl bg-areia px-4 py-3">
       <dt className="flex items-center gap-1.5 text-base font-medium text-tinta">
         <Icone className="size-4" aria-hidden />
         {rotulo}
       </dt>
-      <dd className={`font-extrabold leading-snug text-tinta ${destaque ? "text-xl" : ""}`}>
+      <dd className={`font-extrabold text-tinta ${destaque ? "text-2xl leading-tight" : "leading-snug"}`}>
         {valor}
-        {detalhe && <span className="block text-base font-medium">{detalhe}</span>}
+        {detalhe && <span className="block text-base font-medium text-tinta-suave">{detalhe}</span>}
       </dd>
     </div>
   );

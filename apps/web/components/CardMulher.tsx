@@ -46,22 +46,28 @@ export function CardMulher({ item }: { item: ItemVitrine }) {
 
         {resumo && <p className="text-tinta-suave">&ldquo;{resumo}&rdquo;</p>}
 
-        <div className="mt-auto flex items-end justify-between gap-3 border-t border-tinta/10 pt-4">
-          <div className="min-w-0">
-            <p className="line-clamp-2 font-bold leading-snug text-tinta">{titulo}</p>
+        {/* Rodapé: a experiência em cima; embaixo, duração à esquerda e preço em texto à direita */}
+        <div className="mt-auto flex flex-col gap-2 border-t border-tinta/10 pt-4">
+          <p className="line-clamp-2 font-bold leading-snug text-tinta">{titulo}</p>
+          <div className="flex items-end justify-between gap-3">
             {item.duracao_min ? (
               <p className="flex items-center gap-1 text-base text-tinta-suave">
                 <Clock className="size-4" aria-hidden />
                 {formatarDuracao(item.duracao_min)}
               </p>
-            ) : null}
+            ) : (
+              <span />
+            )}
+            {/* "por pessoa" fica embaixo, no tamanho mínimo do projeto (16 px), para o valor mandar */}
+            {item.preco_pessoa != null && (
+              <p className="shrink-0 text-right">
+                <span className="block text-[1.75rem] font-extrabold leading-none text-tinta">
+                  {formatarPreco(item.preco_pessoa, lang)}
+                </span>{" "}
+                <span className="mt-1 block text-base leading-tight text-tinta-suave">{t.porPessoa}</span>
+              </p>
+            )}
           </div>
-          {item.preco_pessoa != null && (
-            <p className="shrink-0 rounded-xl bg-ambar px-3 py-1 text-right text-tinta">
-              <span className="block text-xl font-extrabold leading-tight">{formatarPreco(item.preco_pessoa, lang)}</span>
-              <span className="text-base font-bold">{t.porPessoa}</span>
-            </p>
-          )}
         </div>
       </div>
     </article>

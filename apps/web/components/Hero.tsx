@@ -1,16 +1,17 @@
 "use client";
 
 import { ArrowDown, Headphones, MessageCircle, Mic } from "lucide-react";
-import { Faixa, Padrao, Rabisco, Sol } from "./Padroes";
+import { Faixa, Gasto, Padrao, Rabisco, Sol } from "./Padroes";
 import { usePreferencias } from "./Preferencias";
 import { Retrato } from "./Retrato";
 
-// Abertura da vitrine (T1): bloco urucum com pintas, título em pincel e uma colagem de retratos
+// Abertura da vitrine (T1): urucum desbotado com pintas e textura gasta, título em pincel e uma colagem de retratos
 export function Hero() {
   const { t } = usePreferencias();
   return (
-    <section className="escuro relative overflow-hidden bg-urucum text-creme">
-      <Padrao variante="pintas" cor="#8e1d03" escala={1.6} />
+    <section className="escuro relative overflow-hidden bg-urucum-gasto text-creme">
+      <Padrao variante="pintas" cor="#934330" escala={1.6} />
+      <Gasto />
       <div className="relative mx-auto grid max-w-6xl gap-10 px-4 pb-14 pt-10 sm:px-6 sm:pt-14 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:pb-20">
         <div className="flex flex-col gap-6">
           <p className="w-fit rounded-full bg-ambar px-4 py-1.5 text-base font-extrabold text-tinta">

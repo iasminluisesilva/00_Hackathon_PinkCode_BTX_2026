@@ -64,11 +64,34 @@ export function Padrao({
   );
 }
 
-// Faixa de triângulos coloridos, como as bordas de tecido das referências
+// Pintura gasta: manchas claras grandes (cor desbotada pelo sol) e um grão fino por cima.
+// Fica sobre a cor e os padrões do bloco; não muda o contraste do texto de forma relevante.
+export function Gasto({ className = "" }: { className?: string }) {
+  const id = useId().replace(/:/g, "");
+  return (
+    <svg aria-hidden className={`pointer-events-none absolute inset-0 h-full w-full ${className}`}>
+      <defs>
+        <filter id={`${id}-m`} x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="3" seed="7" />
+          <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 0.96  0 0 0 0 0.9  2.2 0 0 0 -1.05" />
+        </filter>
+        <filter id={`${id}-g`} x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="3" stitchTiles="stitch" />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+      </defs>
+      <rect width="100%" height="100%" filter={`url(#${id}-m)`} opacity="0.1" />
+      <rect width="100%" height="100%" filter={`url(#${id}-g)`} opacity="0.22" style={{ mixBlendMode: "multiply" }} />
+    </svg>
+  );
+}
+
+// Faixa de triângulos coloridos, como as bordas de tecido das referências.
+// "relative" a põe na frente dos padrões e da textura do bloco (que são absolutos).
 export function Faixa({ className = "" }: { className?: string }) {
   const id = useId().replace(/:/g, "");
   return (
-    <svg aria-hidden className={`block h-7 w-full ${className}`}>
+    <svg aria-hidden className={`relative block h-7 w-full ${className}`}>
       <defs>
         <pattern id={id} width="64" height="28" patternUnits="userSpaceOnUse">
           <rect width="64" height="28" fill="#0d1b22" />

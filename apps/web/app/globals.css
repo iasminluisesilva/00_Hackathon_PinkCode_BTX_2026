@@ -20,6 +20,8 @@
   --color-urucum: #a12104;
   --color-urucum-escuro: #7e1903;
   --color-urucum-claro: #f8d9cc;
+  /* Urucum desbotado, só no fundo do hero: menos grito, mais parede pintada */
+  --color-urucum-gasto: #9e4a35;
   --color-mata: #094c21;
   --color-mata-escura: #063516;
   --color-mata-clara: #d4e5ce;
