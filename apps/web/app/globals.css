@@ -4,16 +4,17 @@
  * Tokens do Conectaê · paleta coolors.co/f1d1a4-094c21-de8f05-a12104-0d1b22
  * Referências: arte afro-contemporânea, padrões geométricos, cor chapada, cara de feito à mão.
  *
+ * Fundo neutro (areia = papel, creme = cartão); a cor fica nos blocos, padrões e ilustrações.
  * Contraste conferido (WCAG AA, texto normal ≥ 4,5:1):
- *   tinta/areia 12:1 · tinta/creme 16:1 · tinta/âmbar 6,7:1 · urucum/areia 5,3:1
- *   creme/urucum 7:1 · creme/mata 9,3:1 · areia/mata 7:1 · âmbar/tinta 6,7:1
+ *   tinta/areia 15,6:1 · tinta/creme 17:1 · tinta/âmbar 6,7:1 · urucum/areia 6,8:1
+ *   creme/urucum 7,5:1 · creme/mata 9,9:1 · areia/mata 9:1 · âmbar/tinta 6,7:1
  * O âmbar NÃO é cor de texto em fundo claro (1,8:1) nem no urucum (2,9:1):
  * use em fundos, formas e destaques com texto tinta por cima.
  */
 @theme {
-  --color-areia: #f1d1a4;
-  --color-areia-escura: #e6bc82;
-  --color-creme: #fff4e0;
+  --color-areia: #f4f1ec;
+  --color-areia-escura: #e7e2da;
+  --color-creme: #fffcf7;
   --color-tinta: #0d1b22;
   --color-tinta-suave: #4a3b2c;
   --color-urucum: #a12104;
@@ -115,7 +116,7 @@
     width: 100%;
     border: 1.5px solid var(--color-linha);
     border-radius: 0.875rem;
-    background: #fffaf1;
+    background: #ffffff;
     padding: 0.75rem 1rem;
     font-size: 1.125rem;
     color: var(--color-tinta);

@@ -1,7 +1,8 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import { ErroApi } from "./api";
-import { transcrever, traduzir } from "./ia";
+import { transcrever } from "./ia";
+import { traduzir } from "./traducao";
 import { checar, checarLinha, db } from "./supabase";
 import { telefoneValido, variantesTelefone } from "./telefone";
 import { NOME_IDIOMA_PT, TEXTOS, idiomaSuportado } from "./textos";
@@ -218,7 +219,7 @@ export async function processarMensagem(e: Entrada): Promise<Saida> {
       await enviar(e.de ?? null, TEXTOS.anfitriaSemPedido);
       return { status: "sem_pedido", motivo: "anfitriã sem pedido aberto" };
     }
-    tradu = await traduzir(texto, pedido.idioma_turista);
+    tradu = await traduzir(texto, pedido.idioma_turista, "pt");
     destino = pedido.turista_tel;
     corpo = `💬 *${pedido.anfitria.nome}*:\n${icone}${tradu.traducao}` +
       original(texto, tradu.idioma_original, pedido.idioma_turista);

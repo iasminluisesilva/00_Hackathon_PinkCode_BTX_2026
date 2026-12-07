@@ -1,6 +1,6 @@
 # apps/bot · Bot do WhatsApp e API (Victoria Caroline)
 
-WhatsApp Cloud API (Meta) + IA para o cadastro, a tradução e a transcrição.
+WhatsApp Cloud API (Meta) + DeepL para a tradução + IA (OpenAI) para o cadastro e a transcrição.
 O código mora em `apps/web` (rotas `app/api`, lógica `lib/`); aqui ficam o guia e o prompt.
 
 - `PASSO_A_PASSO.md`: o que configurar (Supabase, OpenAI, Meta, Vercel) e como testar cada etapa.

@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { ErroApi, tratar } from "@/lib/api";
 import type { Resposta } from "@/lib/cadastro";
-import { traduzirFicha } from "@/lib/ia";
+import { traduzirFicha } from "@/lib/traducao";
 import { checar, checarLinha, db } from "@/lib/supabase";
 import { soDigitos, telefoneValido } from "@/lib/telefone";
 import { ONDE, SABERES, type Onde, type ResultadoCadastro, type Saber } from "@/lib/tipos";

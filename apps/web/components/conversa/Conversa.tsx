@@ -515,7 +515,7 @@ function Tela({
       </header>
 
       <div className="relative min-h-0 flex-1 bg-areia">
-        <Padrao variante="pontos" cor="#e6bc82" />
+        <Padrao variante="pontos" cor="#e7e2da" />
         <ol
           ref={lista}
           role="log"
@@ -754,7 +754,7 @@ function Compositor({
             value={nomeTurista}
             onChange={(e) => setNomeTurista(e.target.value)}
             autoComplete="given-name"
-            className="min-h-11 w-full min-w-0 rounded-xl border-[1.5px] border-linha bg-[#fffaf1] focus:border-tinta px-3"
+            className="min-h-11 w-full min-w-0 rounded-xl border-[1.5px] border-linha bg-white focus:border-tinta px-3"
           />
         </div>
       )}
@@ -794,7 +794,7 @@ function Compositor({
               )
                 mandar(e);
             }}
-            className="max-h-32 min-h-12 flex-1 resize-none rounded-2xl border-[1.5px] border-linha bg-[#fffaf1] focus:border-tinta px-4 py-2.5 leading-snug placeholder:text-tinta-suave disabled:opacity-60"
+            className="max-h-32 min-h-12 flex-1 resize-none rounded-2xl border-[1.5px] border-linha bg-white focus:border-tinta px-4 py-2.5 leading-snug placeholder:text-tinta-suave disabled:opacity-60"
           />
         )}
         <button

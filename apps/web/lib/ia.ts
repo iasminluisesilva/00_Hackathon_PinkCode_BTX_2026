@@ -106,13 +106,12 @@ export async function sugerirCadastro(respostas: string): Promise<ResultadoCadas
   };
 }
 
-// Tradução -----------------------------------------------------------------------
+// Tradução pela OpenAI: plano B do DeepL (lib/traducao.ts decide qual usar) ----------------
 const NOMES: Record<Idioma, string> = { pt: "português do Brasil", en: "inglês", es: "espanhol" };
 
 export type Traducao = { idioma_original: string; traducao: string };
 
-export async function traduzir(texto: string, para: Idioma): Promise<Traducao> {
-  if (!iaConfigurada()) return { idioma_original: "outro", traducao: texto };
+export async function traduzirComIa(texto: string, para: Idioma): Promise<Traducao> {
   const r = await pedirJson<Traducao>(
     `Você traduz mensagens de WhatsApp entre turistas e mulheres de Salvador.
 Detecte o idioma do texto e traduza para ${NOMES[para]}, de forma natural e calorosa.
@@ -124,26 +123,18 @@ Responda só JSON: {"idioma_original":"pt|en|es|outro","traducao":"..."}`,
   return { idioma_original: r.idioma_original ?? "outro", traducao: r.traducao || texto };
 }
 
-// Traduz os campos da página para inglês e espanhol de uma vez (fica salvo no banco)
-export async function traduzirFicha<K extends string>(
-  campos: { [k in K]?: string | null },
-): Promise<Record<"en" | "es", Record<K, string | null>>> {
-  const preenchidos = Object.fromEntries(
-    Object.entries(campos).filter(([, v]) => typeof v === "string" && v.trim()),
-  ) as Record<K, string>;
-  const vazio = Object.fromEntries(Object.keys(campos).map((k) => [k, null])) as Record<K, string | null>;
-
-  if (!iaConfigurada() || Object.keys(preenchidos).length === 0) {
-    return { en: { ...vazio, ...preenchidos }, es: { ...vazio, ...preenchidos } };
-  }
-  const r = await pedirJson<{ en: Record<K, string>; es: Record<K, string> }>(
+// Os campos da página (já sem os vazios) para inglês e espanhol, de uma vez
+export async function traduzirFichaComIa(
+  campos: Record<string, string>,
+): Promise<Record<"en" | "es", Record<string, string>>> {
+  const r = await pedirJson<{ en?: Record<string, string>; es?: Record<string, string> }>(
     `Traduza os valores do JSON do português para inglês e espanhol, para turistas.
 A história é contada pela própria mulher: mantenha a primeira pessoa, o tom e as palavras dela.
 Mantenha nomes de pratos, lugares e termos da cultura afro-baiana (moqueca, acarajé, Curuzu, terreiro).
 Responda só JSON: {"en": {mesmas chaves}, "es": {mesmas chaves}}`,
-    JSON.stringify(preenchidos),
+    JSON.stringify(campos),
   );
-  return { en: { ...vazio, ...r.en }, es: { ...vazio, ...r.es } };
+  return { en: r.en ?? {}, es: r.es ?? {} };
 }
 
 // Transcrição de áudio --------------------------------------------------------------

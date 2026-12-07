@@ -99,7 +99,7 @@ export function PlayerHistoria({ audioUrl, texto, t, langTexto }: Props) {
             aria-label={t.tocar}
             aria-valuetext={`${mmss(tempo)} / ${mmss(duracao)}`}
             className="h-3 w-full cursor-pointer appearance-none rounded-full accent-ambar"
-            style={{ background: `linear-gradient(to right, #de8f05 ${progresso * 100}%, #fff4e0 ${progresso * 100}%)` }}
+            style={{ background: `linear-gradient(to right, #de8f05 ${progresso * 100}%, #fffcf7 ${progresso * 100}%)` }}
           />
           <div className="flex justify-between text-base font-bold tabular-nums text-areia">
             <span>{mmss(tempo)}</span>

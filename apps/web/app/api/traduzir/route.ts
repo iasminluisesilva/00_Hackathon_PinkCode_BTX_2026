@@ -1,6 +1,6 @@
 import { ErroApi, lerJson, tratar } from "@/lib/api";
 import { traducaoDeExemplo } from "@/lib/demo";
-import { iaConfigurada, traduzirFicha } from "@/lib/ia";
+import { traducaoConfigurada, traduzirFicha } from "@/lib/traducao";
 
 export const maxDuration = 60;
 
@@ -10,7 +10,8 @@ type Campo = (typeof CAMPOS)[number];
 // A2 · Prévia: os textos da página em inglês e espanhol, para ela conferir antes de publicar.
 // Corpo JSON: { resumo, historia, titulo, descricao } em português
 // Resposta: { en: { mesmos campos }, es: { mesmos campos }, exemplo: boolean }
-// Sem OPENAI_API_KEY (exemplo: true), só os textos de exemplo vêm traduzidos; o resto repete o português.
+// Usa o DeepL (DEEPL_API_KEY) ou, sem ele, a OpenAI. Sem nenhuma chave (exemplo: true), só os textos de
+// exemplo vêm traduzidos; o resto repete o português.
 export async function POST(req: Request) {
   return tratar(async () => {
     const corpo = await lerJson<Partial<Record<Campo, unknown>>>(req);
@@ -23,7 +24,7 @@ export async function POST(req: Request) {
     if (!pt.historia.trim() && !pt.titulo.trim())
       throw new ErroApi(400, "Mande ao menos a história ou o título");
 
-    if (!iaConfigurada()) {
+    if (!traducaoConfigurada()) {
       const em = (lang: "en" | "es") =>
         Object.fromEntries(
           CAMPOS.map((c) => [

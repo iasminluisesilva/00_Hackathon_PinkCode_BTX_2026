@@ -16,8 +16,9 @@ passa por estas rotas.
 | T3 | `GET /api/chat?pedido_id=...` ou `?turista=demo-sofia` | Conversa do chat simulado |
 | — | `GET/POST /api/whatsapp` | Webhook da Meta (não é chamada pelo front) |
 
-Sem `OPENAI_API_KEY`, `/api/cadastro` devolve a Dona Cida de exemplo (`exemplo: true`) e as traduções
-repetem o português: dá para montar as telas antes de ter a chave.
+Tradução: DeepL (`DEEPL_API_KEY`); sem ele, a OpenAI. Cadastro e transcrição: OpenAI (`OPENAI_API_KEY`).
+Sem chave da OpenAI, `/api/cadastro` devolve a Dona Cida de exemplo (`exemplo: true`); sem nenhuma chave de
+tradução, as traduções repetem o português. Dá para montar as telas antes de ter as chaves.
 
 ## A1 · Perguntas e áudio
 
@@ -68,7 +69,9 @@ const previa = await fetch("/api/traduzir", {
 // → { en: { resumo, historia, titulo, descricao }, es: { ... }, exemplo: boolean }
 ```
 
-- Sem `OPENAI_API_KEY` (`exemplo: true`), só os textos de exemplo (Dona Cida) vêm traduzidos; o resto repete o português.
+- Sem `DEEPL_API_KEY` nem `OPENAI_API_KEY` (`exemplo: true`), só os textos de exemplo (Dona Cida) vêm traduzidos;
+  o resto repete o português.
+- `502` se o tradutor falhar (ex.: cota do mês acabou): melhor avisar do que publicar português no lugar do inglês.
 - Mande o resultado no Publicar como `traducoes: { fonte, en, es }` (`fonte` = os textos em PT que foram traduzidos).
   Se `fonte` for igual ao que está sendo publicado, a rota usa essa tradução (é a que ela viu); se ela mudou algo
   depois, traduz de novo.

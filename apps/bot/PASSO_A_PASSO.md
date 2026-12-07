@@ -2,7 +2,7 @@
 
 Tudo dentro do mesmo projeto Next.js da Monique (`apps/web`), nas rotas de API do Next. Um só deploy na
 Vercel, uma só URL, sem servidor separado. **O código já está pronto**; o que falta são as contas e chaves
-(Supabase, OpenAI, Meta) e testar cada etapa.
+(Supabase, DeepL, OpenAI, Meta) e testar cada etapa.
 
 ```
 apps/web/app/api/
@@ -31,6 +31,7 @@ Como a Monique chama cada rota: `apps/web/API.md`. Banco: `database/README.md`.
 NEXT_PUBLIC_SUPABASE_URL=...
 NEXT_PUBLIC_SUPABASE_ANON_KEY=...
 SUPABASE_SERVICE_ROLE_KEY=...      # só no servidor: nunca no front, no chat ou no grupo
+DEEPL_API_KEY=...                  # tradução (passo 2)
 OPENAI_API_KEY=...
 ```
 
@@ -41,7 +42,28 @@ OPENAI_API_KEY=...
 
 ---
 
-## Passo 2 · IA: cadastro, transcrição e tradução
+## Passo 2 · Tradução (DeepL) e IA (cadastro e transcrição)
+
+**Tradução: DeepL** (`lib/traducao.ts`). Plano grátis **Developer**: crédito único de 1 milhão de caracteres (não renova), sobra para o hack
+(uma página publicada gasta uns 2 mil; uma mensagem, uns 100).
+
+1. deepl.com/pro-api → aba **API** → plano **Developer** → "Criar uma conta gratuita".
+2. No fim do cadastro (ou em Conta → **Chaves de API**), copie a chave para `DEEPL_API_KEY` no `.env.local`
+   e na Vercel.
+
+O que ele traduz: a página dela (resumo, história, título, descrição) para inglês americano e espanhol
+latino-americano, e o chat nos dois sentidos, detectando o idioma da turista. Se o DeepL falhar (cota, rede),
+usa a OpenAI, se tiver chave; no chat, sem nenhuma, a mensagem chega no original.
+
+✅ **Teste:**
+
+```bash
+curl -X POST localhost:3000/api/traduzir -H "Content-Type: application/json" -d '{"titulo":"Samba de roda no quintal","historia":"Aprendi a sambar com minha mãe, no terreiro."}'
+```
+
+→ `en` e `es` traduzidos e `"exemplo": false`.
+
+**IA: cadastro e transcrição (OpenAI).** O DeepL não faz essas duas.
 
 Já implementado em `lib/ia.ts`, com o prompt de `apps/bot/prompts/questionario.md`.
 Modelos padrão: `gpt-4.1-mini` (texto) e `gpt-4o-mini-transcribe` (áudio). Dá para trocar no `.env.local`
