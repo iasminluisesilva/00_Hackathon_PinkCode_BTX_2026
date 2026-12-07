@@ -44,8 +44,9 @@ Se a turista veio pelo QR de um hostel parceiro, R$ 12 dos R$ 36 vão para o hos
 
 ## Reserva da turista (substitui a T5)
 
-O botão **Quero viver essa experiência** (T4) abre a reserva em 4 passos. A turista **só paga depois que tudo estiver confirmado**,
-então não existe reembolso por falta de intérprete.
+O botão **Quero viver essa experiência** (T4) abre a reserva em 4 passos. A turista **não paga nada ao pedir**. Quando tudo
+estiver confirmado, paga só a taxa de 15%, que é o sinal da reserva; a guardiã e a intérprete ela paga direto, no dia
+(`docs/PARCEIROS.md`). Então não existe reembolso por falta de intérprete, e a plataforma não segura o dinheiro delas.
 
 ### R1 · Detalhes
 - Data e horário que prefere
@@ -68,8 +69,11 @@ Aviso embaixo: "Intérprete precisa de 48h de antecedência. Se ninguém estiver
   - Intérprete de inglês (2h): R$ 80
   - Taxa de serviço (15%): R$ 36
   - **Total: R$ 276**
-- Texto: "A Tia Mariazinha recebe R$ 160 e a intérprete R$ 80."
-- Texto: "Você só paga depois que ela aceitar."
+- Texto: "A Tia Mariazinha recebe R$ 160 e a intérprete, R$ 80: 100% do preço de cada uma."
+- Texto: "Você não paga nada agora. Quando a Tia Mariazinha confirmar, você paga só a taxa (R$ 36), que garante a reserva.
+  O resto você paga direto a elas, no dia."
+- Se veio pelo QR de um parceiro (link `?p=`): "R$ 12 desta taxa vão para quem indicou o Conectaê: Hostel Ladeira. Você
+  não paga nada a mais."
 - Botão **Enviar pedido**
 
 ### R4 · Acompanhar o pedido
@@ -77,15 +81,16 @@ Linha do tempo com o status atual em destaque:
 1. Pedido enviado
 2. Aguardando a guardiã aceitar
 3. Procurando intérprete (só se pediu) → "Júlia vai com vocês" (foto, idiomas, selo de verificada)
-4. **Confirmado: pagar** → botão **Pagar com Pix (demonstração)**
-5. Pago · "Valor guardado até a experiência acontecer"
-6. Realizado · "Valor liberado para a guardiã e para a intérprete"
+4. **Confirmado: pagar a taxa** → botão **Pagar a taxa com Pix (demonstração)**
+5. Taxa paga · "Reserva garantida. A experiência você paga direto a ela no dia"
+6. Realizado · "A guardiã e a intérprete receberam no dia"
 
 Botões: **Conversar com ela** (abre a T6, no app) · **Cancelar pedido**
 
 ### R5 · Pagamento (demonstração)
 - QR code de exemplo, com faixa "Demonstração: nenhum pagamento real"
-- Divisão do valor, em barras: guardiã · intérprete · plataforma
+- Quem recebe o quê: a guardiã e a intérprete, 100% do preço, direto no dia; a taxa (o Pix) fica com a plataforma, que
+  repassa 5% ao parceiro que indicou, se houver
 - Botão **Já paguei** → volta para R4 com status "Pago"
 
 ### Se ninguém aceitar a vaga de intérprete até 48h antes
@@ -105,16 +110,18 @@ recusado · cancelado · sem_interprete (volta para "confirmado" sem a taxa, se 
 - **novo:** turista enviou
 - **aceito:** guardiã aceitou (se não pediu intérprete, pula para **confirmado**)
 - **procurando_interprete:** a vaga está no mural
-- **confirmado:** tudo certo, a turista pode pagar
-- **pago:** valor retido
-- **realizado:** guardiã marcou como realizada; o valor é liberado e entra no painel de impacto
+- **confirmado:** tudo certo, a turista pode pagar a taxa
+- **pago:** taxa (sinal) paga; a experiência ela paga direto à guardiã, no dia
+- **realizado:** guardiã marcou como realizada; o valor dela entra no painel de impacto e, se a turista veio por um
+  parceiro, a comissão dele (5%) entra no relatório do mês
 
 ---
 
 ## Ajustes no lado da guardiã (E6 Pedidos)
 
 - No pedido: data, pessoas, necessidades de acessibilidade e **"Com intérprete de inglês: procurando"** ou **"Júlia vai com vocês"**
-- Ela vê **só o valor dela**: "Você recebe R$ 160"
+- Ela vê **só o valor dela**: "Você recebe R$ 160, 100% do seu preço. A taxa do Conectaê é paga pela turista"
+- Se a turista veio por um parceiro: "Hostel Ladeira indicou o Conectaê para a Emily. Isso não muda nada no que você recebe"
 - Botões: **Aceitar** · **Recusar** · depois **Marcar como realizada**
 - Aceitar é o que abre a vaga para as intérpretes
 
@@ -208,7 +215,7 @@ Rotas novas (back):
 - `POST /api/pedidos` · cria o pedido com o valor calculado no servidor (`calcularValor`)
 - `POST /api/pedidos/[id]/aceitar` · guardiã aceita; se tiver intérprete, cria a vaga
 - `POST /api/vagas/[id]/aceitar` · intérprete aceita; só funciona se a vaga ainda estiver `aberta` (evita duas aceitarem)
-- `POST /api/pedidos/[id]/pagar` · demonstração: muda para `pago`
+- `POST /api/pedidos/[id]/pagar` · demonstração: a turista paga a taxa e o pedido muda para `pago`
 - `POST /api/pedidos/[id]/realizado` · guardiã marca; soma no impacto (guardiã + intérprete)
 
 Seed: 2 intérpretes de exemplo (Júlia, inglês e espanhol, estudante de Letras; Rita, Libras certificada), marcadas como exemplo.
@@ -228,5 +235,5 @@ Seed: 2 intérpretes de exemplo (Júlia, inglês e espanhol, estudante de Letras
 ## Para o pitch
 
 > "A Tia Mariazinha só fala português, e não precisa falar mais nada. A história e o roteiro chegam traduzidos, o app traduz a conversa
-> e, se a turista quiser, uma intérprete da comunidade, inclusive de Libras, vai junto. A turista paga pelo app, o valor fica guardado
-> até a experiência acontecer e é dividido automaticamente. Uma oficina de trança, duas mulheres ganhando."
+> e, se a turista quiser, uma intérprete da comunidade, inclusive de Libras, vai junto. A turista paga 15% de taxa para garantir a
+> reserva e paga as duas direto, no dia: 100% do preço de cada uma. Uma oficina de trança, duas mulheres ganhando."

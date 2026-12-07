@@ -19,10 +19,13 @@ O resto é histórico. Os PDFs das fases antigas ficam fora do repositório, na 
 - Cardápio trilíngue e leitura de cardápio por foto
 - Regularização: perguntas de MEI e licença, checklist, alertas de edital, selo "Credenciada"
 - Pedidos coletivos e rede de cooperação entre empreendedoras
-- Rede pro bono, intérpretes, catálogo para hotéis com QR code, categoria Futebol
+- Rede pro bono, categoria Futebol
 - Selo Mulheres Seguras, Ligue 180, compartilhar localização
 - Questionário de 7 perguntas com 2 ou 3 experiências sugeridas
 - Persona antiga: Dona Cida baiana de acarajé no Rio Vermelho. **Hoje ela é cozinheira do Curuzu.**
+
+Intérpretes e hotéis com QR code chegaram a sair e **voltaram em 07/12**, com regras novas: ver
+`apps/web/RESERVA_E_INTERPRETES.md` e `docs/PARCEIROS.md`.
 
 ## O que mudou da fase 5 para a 6
 
@@ -35,20 +38,16 @@ O resto é histórico. Os PDFs das fases antigas ficam fora do repositório, na 
 | Guardiã | Só cadastro | Cadastro + painel, pedidos, experiências e perfil |
 | Acessibilidade | Do site | Do site + filtro de experiências acessíveis |
 | Conversa | Pelo WhatsApp da plataforma (chat simulado só como plano B) | Só no app, desde 07/12: a turista em `/conversa`, a guardiã responde pelo painel |
+| Dinheiro | Comissão sobre a experiência, de 10% a 20%, descontada do que a mulher recebe | Ela recebe 100% do preço dela; quem compra paga 15% de taxa, que é o sinal da reserva (07/12) |
+| Hotéis, hostels e Airbnb | "Catálogo para hotéis" fora do escopo; na modelagem, mensalidade ou comissão a definir | Divulgar com QR é grátis e rende 5% das reservas (saem dos 15%); contratar um evento paga os 15%. No site: link `?p=` e `/parceiros` (07/12) |
+| Intérpretes | Fora do escopo | Dentro: inglês, espanhol e Libras, 100% da hora para ela |
 
 ## 07/12: a conversa ficou só no app
 
 A turista faz o pedido e conversa dentro do Conectaê; a guardiã lê e responde pelo painel. A tradução continua
 igual (texto e áudio). O WhatsApp da plataforma saiu: o código ficou guardado, desligado.
 
-**O que ainda fala de WhatsApp e precisa de ajuste à mão nos PDFs:**
-
-| PDF | Onde | Trocar por |
-| --- | --- | --- |
-| Business Model Canvas | Custos: "Nuvem, IA e WhatsApp (por uso)" · Canais: "WhatsApp" · Recursos: "App e bot de WhatsApp" | "Nuvem e IA (por uso)" · "Chat do app" · "App com chat traduzido" |
-| Modelagem de Negócio | pp. 5 a 8, 11, 12, 15 e 18, incluindo o custo de R$ 0,035 por mensagem (p. 6) e a fonte AiSensy (p. 18) | Conversa no app; tirar o custo por mensagem e a fonte |
-| Fundamentação | pp. 4 a 7 | Conversa no app |
-| Requisitos | pp. 1 a 3 | Já está desatualizado (as telas valem por `apps/web/TELAS.md`) |
+Os PDFs que ainda falam de WhatsApp estão em "O que ajustar à mão nos PDFs", abaixo.
 
 **Para o pitch:**
 
@@ -59,6 +58,28 @@ igual (texto e áudio). O WhatsApp da plataforma saiu: o código ficou guardado,
 
 **O WhatsApp continua em outros lugares** (não é a conversa): login da guardiã com código pelo número, botão
 "Compartilhar no WhatsApp", aviso de trabalho para intérpretes e o check-in dos hotéis em `PARCEIROS.md`.
+
+## 07/12: a regra do dinheiro e os parceiros
+
+**15% de quem compra, 5% para o hotel que indicou, 100% para ela.** A guardiã (e a intérprete) recebem 100% do
+preço. Quem compra, turista ou empresa, paga 15% de taxa sobre experiência + intérprete; a taxa é o sinal, pago
+quando ela confirma, e o resto vai direto para ela no dia. Se a turista veio pelo QR de um hotel, hostel ou Airbnb
+parceiro, 5% saem da taxa para ele (a plataforma fica com 10%). Divulgar é grátis; quem contrata evento é cliente.
+Regras completas em `docs/PARCEIROS.md`; o que já está no site em `apps/web/HOTEIS_B2B.md`.
+
+Saiu: o link `?hotel=`, o painel do hotel e a assinatura mensal do hotel (versão das 8h do `HOTEIS_B2B.md`).
+
+## O que ajustar à mão nos PDFs
+
+| PDF | Onde | Trocar por |
+| --- | --- | --- |
+| Business Model Canvas | Custos: "Nuvem, IA e WhatsApp (por uso)" · Canais: "WhatsApp" · Recursos: "App e bot de WhatsApp" | "Nuvem e IA (por uso)" · "Chat do app" · "App com chat traduzido" |
+| Business Model Canvas | Receita: "Comissão por experiência" | "Taxa de 15% paga por quem compra (5% para o parceiro que indicou)" e "Eventos contratados por hotéis e escolas" |
+| Modelagem de Negócio | WhatsApp: pp. 5 a 8, 11, 12, 15 e 18, incluindo o custo de R$ 0,035 por mensagem (p. 6) e a fonte AiSensy (p. 18) | Conversa no app; tirar o custo por mensagem e a fonte |
+| Modelagem de Negócio | Comissão: p. 6 ("faixa inicial proposta: 10% a 20%"; hotel com "mensalidade fixa ou comissão"), p. 7 ("a plataforma retém um percentual", "quanto a mulher receberá líquido"), p. 8 ("a mulher recebe o valor líquido"), p. 9 (fórmula da receita) e p. 15 | Ela recebe 100%; taxa de 15% paga por quem compra; 5% para o parceiro que indicou; hotel não paga para divulgar |
+| Modelagem de Negócio | p. 6: "intérpretes, catálogo para hotéis" como etapas futuras | Já estão no site (07/12) |
+| Fundamentação | WhatsApp: pp. 4 a 7 · Receita: "Comissão por experiência realizada" (p. 6) · p. 8: "Intérpretes, catálogo para hotéis" como futuro | Conversa no app · a regra dos 15%, 5% e 100% · já estão no site |
+| Requisitos | pp. 1 a 3 (WhatsApp) e p. 2 ("Intérpretes, catálogo para hotéis" fora do escopo) | Já está desatualizado (as telas valem por `apps/web/TELAS.md`) |
 
 ## Números: conferir antes de pôr no slide
 

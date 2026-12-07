@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Gravacao } from "@/components/cadastro/useGravador";
 import { limparRascunho, registrarConversa, useRascunho } from "@/lib/conversas-locais";
+import { parceiroSalvo } from "@/lib/parceiro-local";
 import type { Idioma, ItemVitrine, Mensagem, Pedido, Saber } from "@/lib/tipos";
 
 // Lógica da conversa do app, sem visual: carrega, pergunta por novidades a cada 2 s e
@@ -155,6 +156,9 @@ export function useConversa(
           if (rascunho.necessidades) base.necessidades = rascunho.necessidades;
           if (rascunho.interprete) base.interprete = rascunho.interprete;
         }
+        // Hotel, hostel ou Airbnb que indicou (link ?p= dos últimos 30 dias): fica gravado no pedido
+        const parceiro = parceiroSalvo();
+        if (parceiro) base.parceiro = parceiro.slug;
       }
       let r: Response;
       if (p.audio) {

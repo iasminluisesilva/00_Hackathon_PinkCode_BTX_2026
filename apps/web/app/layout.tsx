@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Permanent_Marker } from "next/font/google";
 import { Movimento } from "@/components/Movimento";
+import { CapturaParceiro } from "@/components/Parceiro";
 import { PreferenciasProvider } from "@/components/Preferencias";
 import "./globals.css";
 
@@ -36,6 +37,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <PreferenciasProvider>
           <Movimento>{children}</Movimento>
         </PreferenciasProvider>
+        {/* Link do QR de hotel, hostel ou Airbnb parceiro (?p=...), docs/PARCEIROS.md */}
+        <CapturaParceiro />
       </body>
     </html>
   );

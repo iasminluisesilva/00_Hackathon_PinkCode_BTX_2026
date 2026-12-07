@@ -121,16 +121,23 @@ Empresa só paga com nota fiscal ou recibo. Por isso o canal de empresas é o **
 Com volume, o pagamento pode passar inteiro por um intermediador com divisão automática: a guardiã, a intérprete e o
 parceiro recebem a parte de cada um direto, e a plataforma fica com a dela.
 
-## O que muda no produto (depois do Demoday)
+## O que muda no produto
+
+**Já no site (07/12):** o link do parceiro (`/?p=hostel-ladeira`, guardado por 30 dias no aparelho e gravado no
+pedido com os 5%), a faixa na vitrine, a parte do parceiro e o sinal no resumo da reserva, o "100% do seu preço" no
+painel da guardiã e a página `/parceiros` (no rodapé). Os 3 parceiros da demo são fictícios. Detalhes em
+`apps/web/HOTEIS_B2B.md`; no banco, `database/migracao_parceiros.sql`.
+
+**Depois do Demoday:**
 
 | Peça | O que faz |
 | --- | --- |
-| Link e QR do parceiro | `?p=slug` guardado por 30 dias no aparelho e gravado no pedido; cartaz em 3 idiomas para imprimir |
+| Cartaz do parceiro | Display e cartaz com o QR em 3 idiomas para imprimir |
 | `/empresas` | "Leve uma guardiã para o seu espaço": formatos, pedido de orçamento (tipo de lugar, data, pessoas, idioma do público) |
 | Guardiã, tela E3 | "Aceito fazer eventos em hotéis e escolas" + preço por evento |
 | Guardiã, pedidos | Pedido de evento com o nome do estabelecimento; checklist do MEI no primeiro |
 | Relatório do parceiro | Leituras, reservas, renda gerada e comissão do mês (`comissaoParceiro` em `lib/precos.ts`) |
-| Banco | Tabela `parceiros` (nome, tipo, bairro, contato); `pedidos.parceiro_id` e `pedidos.tipo` (turista ou evento); `experiencias.aceita_eventos` e `preco_evento` |
+| Banco | Tabela `parceiros` (nome, tipo, bairro, contato) no lugar de `lib/parceiros.ts`; `pedidos.tipo` (turista ou evento); `experiencias.aceita_eventos` e `preco_evento` |
 
 ## Piloto de 90 dias
 
@@ -160,5 +167,6 @@ mulher por canal e quantas se formalizaram para atender empresas.
 
 - Um slide: **"Divulgar é grátis. Contratar gera renda que se repete."**, com os dois caminhos e o exemplo da Tia Bete.
 - A regra em uma linha: **"15% de quem compra, 5% para o hotel que indicou, 100% para ela."**
-- Um QR impresso na mesa da banca: a avaliadora aponta o celular e a vitrine abre no idioma dela.
+- Um QR impresso na mesa da banca, com o link `/?p=hostel-ladeira`: a avaliadora aponta o celular e a vitrine abre no
+  idioma dela, com a faixa do hostel. Na reserva, ela vê os R$ 8 que iriam para ele.
 - A frase: "Para vender para hotel, ela precisa de nota. É aí que a formalização deixa de ser burocracia e vira contrato."

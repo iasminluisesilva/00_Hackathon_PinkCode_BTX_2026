@@ -1,6 +1,7 @@
 import "server-only";
 import { VITRINE_DEMO } from "./demo";
 import { vagasDosPedidos, type InterpreteDoPedido } from "./interpretes";
+import { parceiroPorSlug } from "./parceiros";
 import { idiomaInterprete, type IdiomaInterprete } from "./precos";
 import { checar, db, supabaseConfigurado } from "./supabase";
 import { idiomaSuportado } from "./textos";
@@ -66,6 +67,7 @@ export type PedidoGuardia = {
   interprete_idioma: IdiomaInterprete | null;
   valor_experiencia: number | null; // o que ela recebe: 100% do preço dela × pessoas
   interprete: InterpreteDoPedido | null; // a vaga: procurando (aberta) ou quem vai (preenchida)
+  parceiro: string | null; // nome do hotel, hostel ou Airbnb que indicou (migracao_parceiros.sql)
 };
 
 export type DadosGuardia = {
@@ -139,6 +141,7 @@ function paraPedido(l: Linha, exps: Map<string, ExperienciaGuardia>): PedidoGuar
     interprete_idioma: idiomaInterprete(l.interprete_idioma),
     valor_experiencia: numero(l.valor_experiencia),
     interprete: null,
+    parceiro: parceiroPorSlug(l.parceiro)?.nome ?? null,
   };
 }
 

@@ -192,7 +192,13 @@ export function PedidoDetalhe({
   // Ela vê só o valor dela: 100% do preço dela × pessoas (a intérprete e a taxa são pagas à parte)
   const recebe = sugestao;
   if (status === "realizado" && valor !== null) dados.push(["Valor recebido", reais(valor)]);
-  else if (status !== "recusado" && recebe !== null) dados.push(["Você recebe", reais(recebe)]);
+  else if (status !== "recusado" && recebe !== null) {
+    dados.push(["Você recebe", `${reais(recebe)}, 100% do seu preço. A taxa do Conectaê é paga pela turista.`]);
+  }
+  // Veio pelo QR de um hotel, hostel ou Airbnb (docs/PARCEIROS.md): a comissão dele sai da taxa, não dela
+  if (pedido.parceiro) {
+    dados.push(["Indicação", `${pedido.parceiro} indicou o Conectaê para ${nome}. Isso não muda nada no que você recebe.`]);
+  }
 
   const leitura = [
     `Pedido de ${nome}. Situação: ${STATUS_PEDIDO[status].rotulo}.`,

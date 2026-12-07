@@ -14,6 +14,7 @@ Supabase → **SQL Editor** → cole o arquivo inteiro → **Run**, nesta ordem:
 | 4 | `migracao_telas.sql` | Mapa, acessibilidade, passos, pedido rápido e pergunta 6 (telas de 06/12, 22h) | sim (07/12, 6h50) |
 | 5 | `povoamento.sql` | Mais 7 mulheres fictícias, 16 pedidos realizados e 3 conversas (documento "Povoamento do banco") | sim (07/12, pela API) |
 | 6 | `migracao_interpretes.sql` | Intérpretes (Júlia e Rita de exemplo), vagas e valor dividido no pedido (`apps/web/RESERVA_E_INTERPRETES.md`). Testado num Postgres local, duas vezes seguidas | **não** |
+| 7 | `migracao_parceiros.sql` | Parceiro que indicou (link `?p=` do QR) e a comissão dele (5%) no pedido (`docs/PARCEIROS.md`). Não depende do 6. Testado num Postgres local, duas vezes seguidas | **não** |
 
 Depois confira em **Table Editor**: `anfitrias` com 10 linhas e `experiencias` com 10. Em **Storage**
 aparece o bucket `historias`.
@@ -71,7 +72,7 @@ erDiagram
 | `anfitrias` | Perfil público: nome, bairro, saber, foto, **áudio e texto da história** em PT/EN/ES | T1, T4 |
 | `anfitrias_privado` | Telefone dela (opcional, contato da equipe) e respostas brutas do cadastro. Só o back lê | nenhuma (só o back) |
 | `experiencias` | O que a turista contrata: título, descrição, onde, duração, preço, acessibilidade | T1–T4, E3, E7 |
-| `pedidos` | Uma turista pedindo uma experiência. `turista_tel = demo-...`: a turista do chat do app, sem telefone | T5, T6, E6 |
+| `pedidos` | Uma turista pedindo uma experiência. `turista_tel = demo-...`: a turista do chat do app, sem telefone. Com o 6: valor dela (100%), da intérprete e a taxa de 15%; com o 7: o parceiro que indicou e os 5% dele | T5, T6, E6 |
 | `mensagens` | Conversa: original, tradução, transcrição do áudio (as colunas `wa_*` são do WhatsApp, desligado) | T6, E6 |
 | `vitrine` (view) | Mulher + experiência publicada, numa linha só | T1–T4 |
 | `impacto` (view) | Histórias registradas, mulheres ativas, renda gerada (+ % de empreendedoras depois da migração) | `/impacto` |

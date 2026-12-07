@@ -72,11 +72,17 @@ const pt = {
   valor: "Valor",
   linhaExperiencia: (preco: string, pessoas: string) => `Experiência (${preco} × ${pessoas})`,
   linhaInterprete: (rotulo: string, horas: number) => `${rotulo} (${horas}h)`,
-  taxa: "Taxa de serviço",
+  taxa: (pct: string) => `Taxa de serviço (${pct})`,
   total: "Total",
   quemRecebe: (nome: string, dela: string, interprete?: string) =>
-    interprete ? `${nome} recebe ${dela} e a intérprete, ${interprete}.` : `${nome} recebe ${dela}.`,
-  pagaDepois: "Você não paga nada agora: só depois que tudo estiver confirmado.",
+    interprete
+      ? `${nome} recebe ${dela} e a intérprete, ${interprete}: 100% do preço de cada uma.`
+      : `${nome} recebe ${dela}: 100% do preço dela.`,
+  // A taxa é o sinal da reserva (docs/PARCEIROS.md): paga ao confirmar; a guardiã e a intérprete, no dia
+  sinal: (nome: string, taxa: string, comInterprete: boolean) =>
+    `Você não paga nada agora. Quando ${nome} confirmar, você paga só a taxa (${taxa}), que garante a reserva. O resto você paga direto ${comInterprete ? "a elas" : "a ela"}, no dia.`,
+  parceiroRecebe: (valor: string, parceiro: string) =>
+    `${valor} desta taxa vão para quem indicou o Conectaê: ${parceiro}. Você não paga nada a mais.`,
 
   // T6 · Conversas
   conversasSub: "Suas conversas com as guardiãs ficam guardadas neste aparelho.",
@@ -158,11 +164,16 @@ export const TEXTOS: Record<Idioma, TextosExperiencia> = {
     valor: "Price",
     linhaExperiencia: (preco: string, pessoas: string) => `Experience (${preco} × ${pessoas})`,
     linhaInterprete: (rotulo: string, horas: number) => `${rotulo} (${horas}h)`,
-    taxa: "Service fee",
+    taxa: (pct: string) => `Service fee (${pct})`,
     total: "Total",
     quemRecebe: (nome: string, dela: string, interprete?: string) =>
-      interprete ? `${nome} receives ${dela} and the interpreter, ${interprete}.` : `${nome} receives ${dela}.`,
-    pagaDepois: "You pay nothing now: only once everything is confirmed.",
+      interprete
+        ? `${nome} receives ${dela} and the interpreter, ${interprete}: 100% of each one's price.`
+        : `${nome} receives ${dela}: 100% of her price.`,
+    sinal: (nome: string, taxa: string, comInterprete: boolean) =>
+      `You pay nothing now. Once ${nome} confirms, you pay only the fee (${taxa}) to secure your booking. The rest you pay directly to ${comInterprete ? "them" : "her"} on the day.`,
+    parceiroRecebe: (valor: string, parceiro: string) =>
+      `${valor} of this fee goes to the place that recommended Conectaê: ${parceiro}. You pay nothing extra.`,
 
     conversasSub: "Your chats with the hosts are kept on this device.",
     conversasVazio: "When you message a host, the chat will show up here.",
@@ -237,11 +248,16 @@ export const TEXTOS: Record<Idioma, TextosExperiencia> = {
     valor: "Precio",
     linhaExperiencia: (preco: string, pessoas: string) => `Experiencia (${preco} × ${pessoas})`,
     linhaInterprete: (rotulo: string, horas: number) => `${rotulo} (${horas} h)`,
-    taxa: "Tarifa de servicio",
+    taxa: (pct: string) => `Tarifa de servicio (${pct})`,
     total: "Total",
     quemRecebe: (nome: string, dela: string, interprete?: string) =>
-      interprete ? `${nome} recibe ${dela} y la intérprete, ${interprete}.` : `${nome} recibe ${dela}.`,
-    pagaDepois: "No pagas nada ahora: solo cuando todo esté confirmado.",
+      interprete
+        ? `${nome} recibe ${dela} y la intérprete, ${interprete}: el 100% del precio de cada una.`
+        : `${nome} recibe ${dela}: el 100% de su precio.`,
+    sinal: (nome: string, taxa: string, comInterprete: boolean) =>
+      `No pagas nada ahora. Cuando ${nome} confirme, pagas solo la tarifa (${taxa}), que asegura la reserva. El resto se lo pagas directamente ${comInterprete ? "a ellas" : "a ella"}, el día de la experiencia.`,
+    parceiroRecebe: (valor: string, parceiro: string) =>
+      `${valor} de esta tarifa va para quien recomendó Conectaê: ${parceiro}. No pagas nada más.`,
 
     conversasSub: "Tus conversaciones con las anfitrionas se guardan en este dispositivo.",
     conversasVazio: "Cuando le escribas a una anfitriona, la conversación aparecerá aquí.",

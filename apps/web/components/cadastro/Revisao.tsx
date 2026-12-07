@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Check, House, LoaderCircle, MapPin, Pencil, Wallet } from "lucide-react";
 import { horasCurtas, partesDoPreco, sugestaoPara, type Resposta } from "@/lib/cadastro";
 import { formatarPreco, nomeAcessibilidade, UI, type Textos } from "@/lib/i18n";
+import { TAXA_SERVICO } from "@/lib/precos";
 import {
   ACESSIBILIDADE,
   type Acessibilidade,
@@ -202,6 +203,7 @@ export function Revisao({
     exp.max_pessoas ? `Até ${exp.max_pessoas} pessoas.` : "",
     exp.preco_sugerido_pessoa ? `Preço: ${reais(exp.preco_sugerido_pessoa)} por pessoa.` : "",
     linhaSugestao(sugerido, exp.duracao_min, sugestao.saber),
+    "Você recebe 100% desse preço. A taxa do Conectaê é paga por quem reserva.",
     "Confira, mude o que quiser e, no fim da página, toque em Publicar.",
   ]
     .filter(Boolean)
@@ -438,6 +440,11 @@ export function Revisao({
               {linhaSugestao(sugerido, exp.duracao_min, sugestao.saber)}
             </p>
             {rende && <p className="pl-7 text-tinta-suave">{rende}</p>}
+            {/* Regra do dinheiro (docs/PARCEIROS.md): ela recebe tudo; a taxa é de quem compra */}
+            <p className="pl-7 text-tinta-suave">
+              Você recebe 100% desse preço. A taxa do Conectaê ({Math.round(TAXA_SERVICO * 100)}%) é paga por quem
+              reserva, nunca por você.
+            </p>
           </div>
           {exp.preco_sugerido_pessoa !== sugerido && (
             <button

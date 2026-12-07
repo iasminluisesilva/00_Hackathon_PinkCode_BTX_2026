@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronRight, HeartHandshake, Languages, Mic, type LucideIcon } from "lucide-react";
+import { BedDouble, ChevronRight, HeartHandshake, Languages, Mic, type LucideIcon } from "lucide-react";
 import { Logo } from "./Cabecalho";
 import { Padrao } from "./Padroes";
 import { usePreferencias } from "./Preferencias";
@@ -38,21 +38,27 @@ export function ChamadaAnfitria() {
 
 // Fim da página com cara de app, e não rodapé de site: em vez da faixa escura com links sublinhados,
 // uma lista agrupada (como a de ajustes de um app) com ícone, nome, uma linha de explicação e a seta.
-// Embaixo, só a assinatura pequena. No computador, a lista vira três colunas.
+// Embaixo, só a assinatura pequena. No computador, a lista vira duas colunas.
 export function Rodape() {
   const { t } = usePreferencias();
   const itens: { href: string; rotulo: string; texto: string; icone: LucideIcon }[] = [
     { href: "/impacto", rotulo: t.impacto, texto: t.impactoAtalho, icone: HeartHandshake },
-    // As áreas da guardiã e da intérprete são só em português (a linha de explicação avisa)
+    // As áreas da guardiã, da intérprete e dos parceiros são só em português (a linha de explicação avisa)
     { href: "/guardia", rotulo: t.souAnfitria, texto: t.guardiaAtalho, icone: Mic },
     { href: "/interprete", rotulo: t.souInterprete, texto: t.interpreteAtalho, icone: Languages },
+    { href: "/parceiros", rotulo: t.souParceiro, texto: t.parceiroAtalho, icone: BedDouble },
   ];
   return (
     <footer className="mx-auto w-full max-w-6xl px-4 pb-10 sm:px-6">
       <nav aria-label={t.mais}>
-        <ul className="cartao divide-y divide-tinta/10 overflow-hidden lg:grid lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+        <ul className="cartao grid overflow-hidden lg:grid-cols-2">
           {itens.map(({ href, rotulo, texto, icone: Icone }) => (
-            <li key={href}>
+            // Linha entre os itens: no celular, em cima de cada um menos o 1º; no computador (2 × 2), em cima
+            // da 2ª fileira e à esquerda da 2ª coluna
+            <li
+              key={href}
+              className="border-tinta/10 [&:not(:first-child)]:border-t lg:[&:nth-child(2)]:border-t-0 lg:[&:nth-child(even)]:border-l"
+            >
               <Link
                 href={href}
                 className="group flex min-h-16 items-center gap-4 px-5 py-4 transition-colors hover:bg-tinta/[0.04]"

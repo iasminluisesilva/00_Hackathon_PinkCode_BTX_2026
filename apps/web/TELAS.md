@@ -46,6 +46,8 @@ O que ela vê:
   - Selos: "Vai até você" ou "No espaço dela" + ícones de acessibilidade (com texto, não só ícone)
   - Botão pequeno ▶ "Ouvir a história" (toca um trecho)
 - Estado vazio: "Nenhuma experiência com esses filtros. Limpar filtros"
+- Quem chegou pelo QR de um hotel, hostel ou Airbnb parceiro (`/?p=hostel-ladeira`): faixa no topo, "Hostel Ladeira indicou o
+  Conectaê para você…" (`HOTEIS_B2B.md`)
 
 O que ela pode fazer: buscar, filtrar, trocar para o mapa, salvar, ouvir um trecho, abrir a experiência.
 
@@ -96,6 +98,10 @@ Antes de abrir a conversa:
 - Botão **Continuar para a conversa** → abre a T6 com a mensagem pronta:
   `Hi! I want: Cozinha de avó (#012) · 4 people · Dec 12 · wheelchair user`
 - Desde 07/12 a conversa fica só no app (antes, o botão abria o WhatsApp da plataforma)
+- Desde 07/12 também: como vão conversar (tradução pelo app ou intérprete) e o **valor** (`RESERVA_E_INTERPRETES.md`, R2 e R3):
+  experiência + intérprete + **taxa de serviço (15%)**; "ela recebe 100% do preço dela"; "quando ela confirmar, você paga só a
+  taxa, que garante a reserva; o resto, direto a ela no dia". Se a turista veio pelo QR de um parceiro: "R$ 8 desta taxa vão
+  para quem indicou o Conectaê" (`HOTEIS_B2B.md`)
 
 ### T6 · Conversas · chat no app (P0)
 - Lista de conversas (na demo, uma)
@@ -151,6 +157,7 @@ Depois da 6: tela de espera "Estamos montando a sua experiência..." (chama `/ap
 - Campos editáveis: título · descrição · onde (vai até você / no meu espaço) · duração · máximo de pessoas
 - **Preço por pessoa** com explicação em uma linha:
   "Sugestão: R$ 120. Ingredientes (R$ 30) + seu tempo de 3h (R$ 75) + reserva (R$ 15)."
+  e embaixo: "Você recebe 100% desse preço. A taxa do Conectaê (15%) é paga por quem reserva, nunca por você."
 - Se for no espaço dela: bairro ou ponto de encontro (vira o pin do mapa)
 - **Acessibilidade do seu espaço:** os mesmos 5 itens do filtro da turista (marcar o que tem)
 - Foto (opcional) e ▶ ouvir a sua história como vai ficar
@@ -181,6 +188,12 @@ Depois da 6: tela de espera "Estamos montando a sua experiência..." (chama `/ap
 
 ### P1 · Impacto (P1, tela pública para a banca)
 - Renda gerada para as mulheres · histórias registradas · mulheres ativas · % que passaram a se ver como empreendedoras
+
+### P2 · Parceiros (`/parceiros`, desde 07/12, só em português)
+- Para hotel, hostel e anfitrião de Airbnb; link no rodapé: **Tenho hotel, hostel ou Airbnb**
+- "15% de quem compra, 5% para quem indicou, 100% para ela" · **Divulgar é grátis** (QR, 5% das reservas) · **Contratar gera
+  renda que se repete** (evento no espaço dele, paga os 15%) · tabela "Quem recebe o quê" · exemplo com a Neide · as regras
+- Botão **Abrir como hóspede do Hostel Ladeira** (parceiro de exemplo). Regras em `docs/PARCEIROS.md`; site em `HOTEIS_B2B.md`
 
 ---
 

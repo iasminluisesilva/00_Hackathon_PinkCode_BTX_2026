@@ -54,6 +54,8 @@ do painel de impacto para o poder público e patrocínio. Regras dos parceiros e
 - [ ] Decidir sobre a chave da OpenAI: sem ela, o cadastro devolve sempre a Dona Cida de exemplo e o áudio não vira texto
 - [ ] Juntar a branch `feat/animacoes-e-pitch` na `main`
 - [x] Conversa só no app, sem WhatsApp (decidido 07/12): a turista conversa em `/conversa`, a guardiã responde pelo painel e o `/pitch` mostra os dois lados
+- [x] Regra do dinheiro e parceiros no site (07/12): a reserva mostra a taxa de 15% como sinal e os 100% dela; o link `/?p=hostel-ladeira` do QR mostra a faixa do parceiro e a parte dele (5%); página `/parceiros` no rodapé (`apps/web/HOTEIS_B2B.md`)
+- [ ] Rodar `database/migracao_parceiros.sql` no Supabase: sem ela, o pedido é gravado sem o parceiro que indicou
 
 **Pitch**
 - [ ] Definir quem apresenta
@@ -76,7 +78,7 @@ Os documentos se contradizem nestes pontos. Vale a equipe bater o martelo antes 
 1. **Nome:** o site e o logo dizem Conectaê; a fundamentação e os requisitos ainda dizem PinkCode. Proposta: Conectaê é o produto, PinkCode é a equipe.
 2. ~~**Comissão**~~ **decidido:** 15% pagos por quem compra; 5% deles para o parceiro que indicou. A modelagem em PDF ainda fala em 10% a 20%.
 3. **"Grátis para a mulher"** contra o "destaque patrocinado" pago por ela (modelagem, ideia futura).
-4. ~~**Hotéis**~~ **decidido:** divulgar com QR é grátis; hotéis, hostels, escolas e Airbnb contratam as guardiãs para eventos. Plano em `docs/PARCEIROS.md` (depois do Demoday no produto, hoje no pitch).
+4. ~~**Hotéis**~~ **decidido:** divulgar com QR é grátis; hotéis, hostels, escolas e Airbnb contratam as guardiãs para eventos. Plano em `docs/PARCEIROS.md`. No site desde 07/12: link do QR com a faixa e a parte do parceiro na reserva, e a página `/parceiros`. Pedido de evento, cartaz e relatório ficam para depois do Demoday.
 5. **Números:** conferir antes de pôr no slide. Ver `docs/HISTORICO.md`.
 
 ## Estrutura
@@ -104,8 +106,9 @@ docs                     Fundamentação, requisitos, Canvas, modelagem de negó
 
 ## Fora do escopo
 
-Pagamento pela plataforma, alertas de edital, rede pro bono, rotas e mobilidade, avaliações. Parceiros (hotéis,
-hostels, escolas e Airbnb) e checklist do MEI estão planejados em `docs/PARCEIROS.md`, mas ainda não estão no site. O que foi abandonado em cada versão da ideia está em `docs/HISTORICO.md`.
+Pagamento pela plataforma (o app calcula a taxa e a comissão, mas não cobra), alertas de edital, rede pro bono, rotas
+e mobilidade, avaliações. Dos parceiros (`docs/PARCEIROS.md`), o site tem o link do QR e a página `/parceiros`; o pedido
+de evento, o relatório do parceiro e o checklist do MEI ainda não estão no site. O que foi abandonado em cada versão da ideia está em `docs/HISTORICO.md`.
 
 ## Regras do time
 

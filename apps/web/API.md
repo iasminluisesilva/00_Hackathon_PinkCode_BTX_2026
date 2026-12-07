@@ -166,6 +166,10 @@ const r = await fetch("/api/chat", {
 }).then((r) => r.json());
 // opcionais na 1ª mensagem (pedido rápido da T5): pessoas: 4, data_desejada: "2026-12-12",
 // necessidades: "uso cadeira de rodas"   (data e necessidades só são salvas depois da migração)
+// interprete: "en" | "es" | "libras"     (valor calculado no servidor: lib/precos.ts, migracao_interpretes.sql)
+// parceiro: "hostel-ladeira"             (link ?p= do QR, lib/parceiros.ts; slug desconhecido é ignorado)
+//   → grava pedidos.parceiro e pedidos.comissao_parceiro = 5% de experiência + intérprete (migracao_parceiros.sql).
+//     O site manda sozinho: useConversa lê o parceiro guardado no aparelho (30 dias).
 // → { status: "ok", pedido, mensagem, novoPedido: true }
 //   pedido: { id, turista_nome, idioma_turista, pessoas, status, canal: "simulado" (= chat do app),
 //             experiencia: { titulo_pt, ... }, anfitria: { codigo, nome } }   (sem telefone)

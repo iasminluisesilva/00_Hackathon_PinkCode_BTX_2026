@@ -32,6 +32,8 @@ Abre em http://localhost:3000. Com o `.env.local` vazio o site já funciona com 
 | `/guardia/experiencias` | E7 minhas experiências | guardiã |
 | `/guardia/perfil` | E8 perfil | guardiã |
 | `/impacto` | Números de impacto (para a banca) | todos |
+| `/parceiros` | Para hotel, hostel e Airbnb: QR grátis com 5%, eventos, quem recebe o quê (`HOTEIS_B2B.md`) | parceiros |
+| `/?p=hostel-ladeira` | A vitrine aberta pelo QR de um parceiro de exemplo: faixa no topo e a parte dele na reserva | turista |
 | `/pitch` | A mesma conversa em dois celulares lado a lado, para apresentar | pitch |
 
 ## Onde fica o quê

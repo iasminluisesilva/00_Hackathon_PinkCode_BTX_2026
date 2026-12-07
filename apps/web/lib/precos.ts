@@ -2,8 +2,8 @@
 // Serve no navegador (resumo do pedido, R3) e no servidor (o valor gravado no pedido é sempre
 // recalculado aqui, nunca o que veio do navegador).
 //
-// VALORES DE EXEMPLO, PARA A DEMO: a taxa de serviço e a hora de intérprete reais são definidas
-// no piloto, com elas.
+// A taxa de 15% (paga por quem compra) e os 5% do parceiro estão decididos (docs/PARCEIROS.md).
+// A hora de intérprete é VALOR DE EXEMPLO, PARA A DEMO: a real é definida no piloto, com elas.
 
 export const IDIOMAS_INTERPRETE = ["en", "es", "libras"] as const;
 export type IdiomaInterprete = (typeof IDIOMAS_INTERPRETE)[number];

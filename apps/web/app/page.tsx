@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { Cabecalho } from "@/components/Cabecalho";
 import { Explorar, ExplorarEsqueleto } from "@/components/explorar/Explorar";
 import { NavTurista } from "@/components/NavTurista";
+import { FaixaParceiro } from "@/components/Parceiro";
 import { ComoFunciona, Hero } from "@/components/Hero";
 import { ChamadaAnfitria, Rodape } from "@/components/Rodape";
 import { listarVitrine } from "@/lib/vitrine";
@@ -12,6 +13,7 @@ export default function Home() {
     <>
       <Cabecalho />
       <main id="conteudo" className="flex-1">
+        <FaixaParceiro />
         <Hero />
         <div id="vitrine" className="mx-auto flex max-w-6xl scroll-mt-20 flex-col gap-16 px-4 pb-10 pt-14 sm:px-6">
           <Suspense fallback={<ExplorarEsqueleto />}>

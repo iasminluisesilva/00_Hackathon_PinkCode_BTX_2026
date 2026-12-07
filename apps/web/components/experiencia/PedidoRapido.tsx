@@ -7,7 +7,15 @@ import { Folha } from "@/components/Folha";
 import { usePreferencias } from "@/components/Preferencias";
 import { guardarRascunho } from "@/lib/conversas-locais";
 import { campo, formatarPreco } from "@/lib/i18n";
-import { ANTECEDENCIA_HORAS, IDIOMAS_INTERPRETE, calcularValor, type IdiomaInterprete } from "@/lib/precos";
+import { useParceiro } from "@/lib/parceiro-local";
+import {
+  ANTECEDENCIA_HORAS,
+  IDIOMAS_INTERPRETE,
+  TAXA_SERVICO,
+  calcularValor,
+  comissaoParceiro,
+  type IdiomaInterprete,
+} from "@/lib/precos";
 import type { ItemVitrine } from "@/lib/tipos";
 import { formatarData, hojeISO, montarMensagem } from "./mensagem";
 import { TEXTOS } from "./textos";
@@ -49,6 +57,8 @@ export function PedidoRapido({
   const valor = item.preco_pessoa != null ? calcularValor(item.preco_pessoa, pessoas, item.duracao_min, interprete) : null;
   const precoInterprete = (i: IdiomaInterprete) => calcularValor(0, pessoas, item.duracao_min, i).valorInterprete;
   const r$ = (v: number) => formatarPreco(v, lang);
+  // Parceiro que indicou (link ?p= do QR): 5% saem da taxa, sem custo a mais para a turista
+  const parceiro = useParceiro();
   // Intérprete precisa de 48h: a data mínima passa a ser depois de amanhã
   const minimoInterprete = hojeISO(Math.ceil(ANTECEDENCIA_HORAS / 24));
   const ids = {
@@ -261,13 +271,16 @@ export function PedidoRapido({
               {interprete && (
                 <LinhaValor rotulo={T.linhaInterprete(T.interpreteDe[interprete], valor.horas)} valor={r$(valor.valorInterprete)} />
               )}
-              <LinhaValor rotulo={T.taxa} valor={r$(valor.taxa)} />
+              <LinhaValor rotulo={T.taxa(`${Math.round(TAXA_SERVICO * 100)}%`)} valor={r$(valor.taxa)} />
               <LinhaValor rotulo={T.total} valor={r$(valor.total)} destaque />
             </dl>
             <p className="text-base text-tinta">
               {T.quemRecebe(item.nome, r$(valor.experiencia), interprete ? r$(valor.valorInterprete) : undefined)}
             </p>
-            <p className="text-base font-bold text-mata">{T.pagaDepois}</p>
+            {parceiro && (
+              <p className="text-base text-tinta">{T.parceiroRecebe(r$(comissaoParceiro(valor)), parceiro.nome)}</p>
+            )}
+            <p className="text-base font-bold text-mata">{T.sinal(item.nome, r$(valor.taxa), Boolean(interprete))}</p>
           </section>
         )}
 

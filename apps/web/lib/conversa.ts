@@ -8,7 +8,7 @@ import { telefoneValido, variantesTelefone } from "./telefone";
 import { NOME_IDIOMA_PT, TEXTOS, idiomaSuportado } from "./textos";
 import type { Canal, Idioma, Mensagem, Pedido } from "./tipos";
 import { baixarMidia, enviarTexto, whatsappConfigurado } from "./whatsapp";
-import { calcularValor, type IdiomaInterprete } from "./precos";
+import { calcularValor, comissaoParceiro, type IdiomaInterprete } from "./precos";
 
 // Lógica única da conversa traduzida. Desde 07/12 a conversa acontece no app (/api/chat): a turista
 // ganha um id "demo-..." e nada sai para o WhatsApp. O webhook do WhatsApp (/api/whatsapp) ainda chama
@@ -31,6 +31,7 @@ export type Entrada = {
   dataDesejada?: string; // YYYY-MM-DD
   necessidades?: string; // necessidade de acessibilidade, texto livre
   interprete?: IdiomaInterprete; // R2: intérprete (o valor é calculado aqui, nunca vem do navegador)
+  parceiro?: string; // slug do hotel, hostel ou Airbnb que indicou (lib/parceiros.ts, já validado)
 };
 
 // Coluna que ainda não existe no banco (database/migracao_telas.sql não rodou): PostgREST e Postgres
@@ -148,13 +149,24 @@ async function abrirPedido(e: Entrada, codigo: string, idioma: Idioma, texto: st
       taxa_servico: valor.taxa,
     }),
   };
-  // Se o banco ainda não tiver as colunas novas, grava sem elas (primeiro sem as da intérprete, depois sem nenhuma)
-  let r = await db().from("pedidos").insert({ ...linha, ...extras, ...doValor }).select("id").single();
-  if (r.error && Object.keys(doValor).length && COLUNA_INEXISTENTE.includes(r.error.code)) {
-    r = await db().from("pedidos").insert({ ...linha, ...extras }).select("id").single();
-  }
-  if (r.error && Object.keys(extras).length && COLUNA_INEXISTENTE.includes(r.error.code)) {
-    r = await db().from("pedidos").insert(linha).select("id").single();
+  // Parceiro que indicou (docs/PARCEIROS.md, migracao_parceiros.sql): 5% de experiência + intérprete, tirados
+  // da taxa de 15%. Fica anotado desde o pedido, mas só é pago se a experiência se realizar.
+  const doParceiro = {
+    ...(e.parceiro && { parceiro: e.parceiro }),
+    ...(e.parceiro && valor && { comissao_parceiro: comissaoParceiro(valor) }),
+  };
+  // Se o banco ainda não tiver as colunas novas, grava sem elas: primeiro sem as do parceiro, depois sem as
+  // da intérprete, depois sem nenhuma
+  const tentativas = [
+    { ...linha, ...extras, ...doValor, ...doParceiro },
+    { ...linha, ...extras, ...doValor },
+    { ...linha, ...extras },
+    linha,
+  ].filter((t, i, todas) => i === 0 || Object.keys(t).length < Object.keys(todas[i - 1]).length);
+  let r = await db().from("pedidos").insert(tentativas[0]).select("id").single();
+  for (const t of tentativas.slice(1)) {
+    if (!r.error || !COLUNA_INEXISTENTE.includes(r.error.code)) break;
+    r = await db().from("pedidos").insert(t).select("id").single();
   }
   const criado = checarLinha(r, "criar pedido");
   return { pedido: (await pedidoPorId(criado.id))!, novo: true };
