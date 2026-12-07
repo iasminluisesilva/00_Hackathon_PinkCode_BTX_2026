@@ -13,6 +13,7 @@ Supabase → **SQL Editor** → cole o arquivo inteiro → **Run**, nesta ordem:
 | 3 | `traducoes_exemplo.sql` | Inglês e espanhol das 3 mulheres de exemplo | sim |
 | 4 | `migracao_telas.sql` | Mapa, acessibilidade, passos, pedido rápido e pergunta 6 (telas de 06/12, 22h) | sim (07/12, 6h50) |
 | 5 | `povoamento.sql` | Mais 7 mulheres fictícias, 16 pedidos realizados e 3 conversas (documento "Povoamento do banco") | sim (07/12, pela API) |
+| 6 | `migracao_interpretes.sql` | Intérpretes (Júlia e Rita de exemplo), vagas e valor dividido no pedido (`apps/web/RESERVA_E_INTERPRETES.md`). Testado num Postgres local, duas vezes seguidas | **não** |
 
 Depois confira em **Table Editor**: `anfitrias` com 10 linhas e `experiencias` com 10. Em **Storage**
 aparece o bucket `historias`.

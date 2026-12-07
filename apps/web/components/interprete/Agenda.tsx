@@ -50,9 +50,9 @@ export function Agenda({ dados }: { dados: DadosInterprete }) {
               <li key={v.id} className="cartao flex flex-col gap-3 p-4 sm:p-5">
                 <Link
                   href={rota(`/interprete/vagas/${v.id}`, ela.id)}
-                  className="flex flex-col gap-1 decoration-urucum decoration-[3px] underline-offset-[0.18em] hover:[&>span:first-child]:underline"
+                  className="group flex flex-col gap-1"
                 >
-                  <span className="text-xl font-extrabold text-tinta">
+                  <span className="text-xl font-extrabold text-tinta decoration-urucum decoration-[3px] underline-offset-[0.18em] group-hover:underline">
                     {maiuscula(dataLonga(v.data_desejada) ?? "Data a combinar")}
                   </span>
                   <span className="text-tinta">

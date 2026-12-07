@@ -46,12 +46,16 @@ export function Rodape() {
           <Logo className="!h-7" />
         </span>
         <p className="font-display text-xl text-ambar sm:text-2xl">{t.rodape}</p>
-        <nav aria-label="Rodapé" className="flex gap-4">
+        <nav aria-label="Rodapé" className="flex flex-wrap gap-x-4">
           <Link href="/impacto" className="inline-flex min-h-11 items-center font-bold underline">
             {t.impacto}
           </Link>
           <Link href="/guardia" lang="pt-BR" className="inline-flex min-h-11 items-center font-bold underline">
             {t.souAnfitria}
+          </Link>
+          {/* Terceiro perfil (RESERVA_E_INTERPRETES.md): a área dela é só em português, como a da guardiã */}
+          <Link href="/interprete" lang="pt-BR" className="inline-flex min-h-11 items-center font-bold underline">
+            Sou intérprete
           </Link>
         </nav>
       </div>

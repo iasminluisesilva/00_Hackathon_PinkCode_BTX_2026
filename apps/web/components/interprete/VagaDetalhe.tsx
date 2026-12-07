@@ -25,7 +25,7 @@ export function VagaDetalhe({ dados, vaga: v }: { dados: DadosInterprete; vaga: 
       "Onde",
       v.onde === "vai_ate_voce"
         ? "A guardiã vai até a turista (hotel ou hospedagem em Salvador)"
-        : [v.local_desc, v.guardia.bairro].filter(Boolean).join(" · ") || "No espaço da guardiã",
+        : [...new Set([v.local_desc, v.guardia.bairro].filter(Boolean))].join(" · ") || "No espaço da guardiã",
     ],
     ["Necessidades da turista", v.necessidades ?? "Não pediu nenhuma adaptação."],
   ];
@@ -41,7 +41,8 @@ export function VagaDetalhe({ dados, vaga: v }: { dados: DadosInterprete; vaga: 
           Vagas
         </Link>
         <h1 className="text-balance font-display text-5xl leading-[1.05] text-tinta">{v.titulo}</h1>
-        <p className="flex items-center gap-3 text-lg text-tinta">
+        {/* div, e não p: o Retrato sem foto é um <div> (p com div dentro quebra a hidratação) */}
+        <div className="flex items-center gap-3 text-lg text-tinta">
           <span className="size-12 shrink-0 overflow-hidden rounded-full">
             <Retrato nome={v.guardia.nome} saber={v.guardia.saber} fotoUrl={v.guardia.foto_url} alt="" decorativo semIcone />
           </span>
@@ -49,7 +50,7 @@ export function VagaDetalhe({ dados, vaga: v }: { dados: DadosInterprete; vaga: 
             com <strong className="font-extrabold">{v.guardia.nome}</strong>
             {v.guardia.bairro && `, ${v.guardia.bairro}`}
           </span>
-        </p>
+        </div>
         <p className="text-2xl font-extrabold text-mata">Você recebe {reais(v.valor)}</p>
       </div>
 

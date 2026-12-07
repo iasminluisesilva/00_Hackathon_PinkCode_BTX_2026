@@ -1,4 +1,5 @@
 import "server-only";
+import { io } from "next/cache";
 import { VITRINE_DEMO } from "./demo";
 import { idiomaInterprete, type IdiomaInterprete } from "./precos";
 import { checar, db, supabaseConfigurado } from "./supabase";
@@ -295,8 +296,11 @@ function montar(ela: Interprete, todas: Vaga[], colegas: Interprete[], origem: O
 }
 
 // Mural (I2) e agenda (I4) de uma intérprete. null = não existe.
-export async function carregarInterprete(id: string, agora: Date = new Date()): Promise<DadosInterprete | null> {
+export async function carregarInterprete(id: string, quando?: Date): Promise<DadosInterprete | null> {
   if (!idValido(id)) return null;
+  // Cache Components: a hora vem de cada pedido, não do prerender (sem isso, a demo quebra sem banco)
+  await io();
+  const agora = quando ?? new Date();
   const demo = () => {
     const ela = INTERPRETES_DEMO.find((i) => i.id === id);
     return ela ? montar(ela, vagasDemo(agora), INTERPRETES_DEMO, "demo", agora) : null;
@@ -326,7 +330,7 @@ export async function carregarInterprete(id: string, agora: Date = new Date()): 
 export async function carregarVaga(
   interpreteId: string,
   vagaId: string,
-  agora: Date = new Date(),
+  agora?: Date,
 ): Promise<{ dados: DadosInterprete; vaga: Vaga | null } | null> {
   const dados = await carregarInterprete(interpreteId, agora);
   if (!dados) return null;
