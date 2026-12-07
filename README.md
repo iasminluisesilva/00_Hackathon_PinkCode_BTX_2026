@@ -47,7 +47,7 @@ combinado na conversa, com Pix direto para ela. Detalhes em `docs/Modelagem_de_N
 - [x] Canvas enviado no formulário oficial e modelagem de negócio escrita
 
 **Falta para o Demoday** (em ordem)
-- [ ] Rodar `database/migracao_telas.sql` no Supabase: liga filtros de acessibilidade, pin no mapa, passos e a % de empreendedoras (2 min)
+- [x] Rodar `database/migracao_telas.sql` no Supabase: liga filtros de acessibilidade, pin no mapa, passos e a % de empreendedoras (feito 07/12, 6h50)
 - [ ] Gravar o áudio da história da Dona Cida (20 a 40 s, voz de alguém da equipe, marcado como exemplo) e subir no bucket `historias`
 - [ ] Cadastrar mais 5 a 7 mulheres fictícias (documento "Povoamento do banco") e alguns pedidos realizados, para o painel e o Impacto não mostrarem R$ 0
 - [ ] Decidir sobre a chave da OpenAI: sem ela, o cadastro devolve sempre a Dona Cida de exemplo e o áudio não vira texto

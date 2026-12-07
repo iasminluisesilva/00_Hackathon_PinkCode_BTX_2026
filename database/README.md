@@ -11,14 +11,14 @@ Supabase → **SQL Editor** → cole o arquivo inteiro → **Run**, nesta ordem:
 | 1 | `schema.sql` | Tabelas, views, permissões e o bucket `historias` | sim |
 | 2 | `seed.sql` | As 3 mulheres de exemplo e a conversa da Sofía | sim |
 | 3 | `traducoes_exemplo.sql` | Inglês e espanhol das 3 mulheres de exemplo | sim |
-| 4 | `migracao_telas.sql` | Mapa, acessibilidade, passos, pedido rápido e pergunta 6 (telas de 06/12, 22h) | **não** (conferido em 07/12, 6h) |
+| 4 | `migracao_telas.sql` | Mapa, acessibilidade, passos, pedido rápido e pergunta 6 (telas de 06/12, 22h) | sim (07/12, 6h50) |
 
 Depois confira em **Table Editor**: `anfitrias` com 3 linhas (Dona Cida #012, Mestra Dandara #021,
 Neide #030) e `experiencias` com 3. Em **Storage** aparece o bucket `historias`.
 
-Todos **podem rodar de novo** sem apagar nada: só criam o que falta. Enquanto o 4 não roda, o site
-funciona completando as 3 mulheres com os dados de `apps/web/lib/demo.ts`, mas filtros de acessibilidade,
-pin no mapa e a % de empreendedoras só valem para elas.
+Todos **podem rodar de novo** sem apagar nada: só criam o que falta. Sem o 4, o site funciona completando
+as 3 mulheres com os dados de `apps/web/lib/demo.ts`, mas filtros de acessibilidade, pin no mapa e a % de
+empreendedoras só valem para elas.
 
 ## Diagrama
 
