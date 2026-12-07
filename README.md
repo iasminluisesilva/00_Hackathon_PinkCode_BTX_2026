@@ -49,7 +49,7 @@ do painel de impacto para o poder público e patrocínio. Regras dos parceiros e
 
 **Falta para o Demoday** (em ordem)
 - [x] Rodar `database/migracao_telas.sql` no Supabase: liga filtros de acessibilidade, pin no mapa, passos e a % de empreendedoras (feito 07/12, 6h50)
-- [ ] Gravar o áudio da história da Dona Cida (20 a 40 s, voz de alguém da equipe, marcado como exemplo) e subir no bucket `historias`
+- [x] Áudio da história no ar para Dona Cida, Dona Detinha, Dona Iraci e Dona Lia (voz gerada pela equipe, de 14 a 18 s, `database/audios_exemplo.sql`, feito 07/12)
 - [x] Cadastrar mais 5 a 7 mulheres fictícias (documento "Povoamento do banco") e alguns pedidos realizados: 10 mulheres no ar, 16 pedidos simulados, Impacto com R$ 5.620 e 50% (`database/povoamento.sql`, feito 07/12). Na apresentação, dizer que os números são simulados
 - [ ] Decidir sobre a chave da OpenAI: sem ela, o cadastro devolve sempre a Dona Cida de exemplo e o áudio não vira texto
 - [ ] Juntar a branch `feat/animacoes-e-pitch` na `main`

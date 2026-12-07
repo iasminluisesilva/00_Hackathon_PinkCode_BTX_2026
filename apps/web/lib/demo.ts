@@ -20,11 +20,11 @@ export const VITRINE_DEMO: ItemVitrine[] = [
     saber: "culinaria",
     foto_desc_pt: "Ilustração de uma mulher negra de 52 anos, de turbante, mexendo uma panela de barro.",
     historia_pt:
-      "Aprendi a cozinhar com as mulheres mais velhas do Curuzu, que vendiam quitute na rua para criar os filhos. Moqueca, vatapá, caruru: cada prato tem uma reza e uma história ancestral, que veio da África e passou de mão em mão até chegar em mim. Hoje eu levo esse saber até a sua cozinha.",
+      "Aprendi a cozinhar ao lado da minha avó, mexendo a colher de pau. O dendê, o leite de coco e a pimenta chegaram da África com o nosso povo e viraram o sabor da Bahia. Cada panela carrega a memória de quem cozinhou antes de mim.",
     historia_en:
-      "I learned to cook from the older women of Curuzu, who sold street food to raise their children. Moqueca, vatapá, caruru: every dish has a prayer and an ancestral story that came from Africa and passed from hand to hand until it reached me. Today I bring this knowledge to your kitchen.",
+      "I learned to cook beside my grandmother, stirring with a wooden spoon. Dendê oil, coconut milk and pepper came from Africa with our people and became the flavor of Bahia. Every pot carries the memory of those who cooked before me.",
     historia_es:
-      "Aprendí a cocinar con las mujeres mayores del Curuzu, que vendían comida en la calle para criar a sus hijos. Moqueca, vatapá, caruru: cada plato tiene un rezo y una historia ancestral, que vino de África y pasó de mano en mano hasta llegar a mí. Hoy llevo ese saber hasta tu cocina.",
+      "Aprendí a cocinar al lado de mi abuela, revolviendo con la cuchara de palo. El dendê, la leche de coco y la pimienta llegaron de África con nuestro pueblo y se volvieron el sabor de Bahía. Cada olla lleva la memoria de quienes cocinaron antes que yo.",
     resumo_pt: "Ensina a moqueca e o vatapá que as cozinheiras do Curuzu passam de geração em geração.",
     resumo_en: "She teaches the moqueca and vatapá that Curuzu's cooks have passed down for generations.",
     resumo_es: "Enseña la moqueca y el vatapá que las cocineras del Curuzu transmiten de generación en generación.",

@@ -52,7 +52,7 @@ Regras:
   "bairro": "Curuzu",
   "saber": "culinaria",
   "resumo": "Ensina a moqueca e o vatapá que as cozinheiras do Curuzu passam de geração em geração.",
-  "historia": "Aprendi a cozinhar com as mulheres mais velhas do Curuzu...",
+  "historia": "Aprendi a cozinhar ao lado da minha avó, mexendo a colher de pau...",
   "experiencia": {
     "titulo": "Aula de moqueca e vatapá, com almoço",
     "descricao": "Ela leva os ingredientes até o seu Airbnb ou hotel e ensina você a fazer moqueca de peixe, vatapá e caruru. No fim, vocês almoçam juntos o que prepararam, com arroz e farofa de dendê.",
