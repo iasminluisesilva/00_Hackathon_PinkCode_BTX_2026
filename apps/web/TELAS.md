@@ -102,6 +102,9 @@ Antes de abrir o WhatsApp:
 - Mensagens no idioma da turista; tocar em "ver original" mostra o português
 - Áudio com a transcrição embaixo (legenda)
 - Campo de texto + botão de gravar
+- **Modo pitch (`/pitch`):** a mesma conversa em dois celulares com cara de WhatsApp, lado a lado,
+  para a apresentação. `/pitch?codigo=012` começa do zero; "Frases prontas" embaixo de cada celular
+  põem a frase no campo (quem apresenta só toca em enviar)
 
 ### T7 · Salvas (P2)
 - Cards salvos com ♡ (guardados no próprio navegador, sem login)

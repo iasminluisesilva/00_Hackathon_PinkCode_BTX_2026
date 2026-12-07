@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Mic } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { VITRINE_DEMO } from "@/lib/demo";
 import { nomeSaber } from "@/lib/i18n";
 import { BotaoOuvir } from "../BotaoOuvir";
@@ -21,8 +21,8 @@ const LEITURA =
 export function Entrar() {
   return (
     <div className="flex flex-1 flex-col gap-8">
+      {/* Sem a pílula "Área da guardiã" acima do título (o áudio ainda diz onde a pessoa está) */}
       <div className="flex flex-col gap-4">
-        <p className="w-fit rounded-full bg-ambar px-4 py-1.5 text-base font-extrabold text-tinta">Área da guardiã</p>
         <h1 className="text-balance font-display text-5xl leading-[1.05] text-tinta sm:text-6xl">Entre no seu painel</h1>
         <p className="text-pretty text-xl text-tinta-suave">Escolha um perfil para entrar.</p>
         <div>
@@ -41,7 +41,7 @@ export function Entrar() {
                 // sem armazenamento: o código segue na URL
               }
             }}
-            className="cartao flex h-full flex-col gap-5 p-5 transition-transform hover:-translate-y-0.5"
+            className="cartao group flex h-full flex-col gap-5 p-5"
           >
             <span className="flex items-center gap-4">
               <span className="size-24 shrink-0 overflow-hidden rounded-full">
@@ -57,7 +57,8 @@ export function Entrar() {
             <span className="w-fit rounded-full bg-tinta/[0.07] px-3 py-0.5 text-base font-bold text-tinta">
               Perfil de demonstração
             </span>
-            <span className="mt-auto inline-flex items-center gap-2 font-bold text-tinta">
+            {/* O cartão não sobe no hover: a chamada ganha sublinhado, como nos cards da home */}
+            <span className="mt-auto inline-flex items-center gap-2 font-bold text-tinta decoration-urucum decoration-[3px] underline-offset-[0.18em] group-hover:underline">
               Entrar como {DEMO.nome}
               <ArrowRight className="size-5" aria-hidden />
             </span>
@@ -66,17 +67,15 @@ export function Entrar() {
         <li>
           <Link
             href="/conte"
-            className="escuro relative flex h-full flex-col gap-5 overflow-hidden rounded-card bg-mata p-5 text-creme transition-transform hover:-translate-y-0.5"
+            className="escuro group relative flex h-full flex-col gap-5 overflow-hidden rounded-card bg-mata p-5 text-creme"
           >
             <Padrao variante="losangos" cor="#0c5a28" />
-            <span className="relative grid size-24 place-items-center rounded-full bg-creme text-mata">
-              <Mic className="size-10" aria-hidden />
-            </span>
+            {/* Sem o microfone num círculo branco: o verde com textura já separa este cartão do outro */}
             <span className="relative flex flex-col gap-1">
               <span className="font-display text-3xl leading-tight">Nova guardiã</span>
               <span className="text-creme">Conte a sua história com a sua voz. A gente monta a sua experiência.</span>
             </span>
-            <span className="relative mt-auto inline-flex items-center gap-2 font-bold">
+            <span className="relative mt-auto inline-flex items-center gap-2 font-bold decoration-ambar decoration-[3px] underline-offset-[0.18em] group-hover:underline">
               Contar minha história
               <ArrowRight className="size-5" aria-hidden />
             </span>

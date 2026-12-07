@@ -114,7 +114,7 @@ export function PaginaDela({ item, numero }: { item: ItemVitrine; numero: string
           </div>
         </div>
 
-        <div className="mt-6 lg:mt-10 lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_24rem]">
+        <div className="mt-6 lg:mt-10 lg:grid lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-14">
           <div className="flex min-w-0 flex-col gap-10">
             {/* 2 e 3. Título · saber · bairro, linha de resumo e 🔊 Ouvir */}
             <header className="flex flex-col gap-4">
@@ -171,10 +171,8 @@ export function PaginaDela({ item, numero }: { item: ItemVitrine; numero: string
                 <div className="escuro relative mt-2 overflow-hidden rounded-[1.75rem] bg-mata p-5 text-creme sm:p-8">
                   <Padrao variante="losangos" cor="#0c5a28" />
                   <div className="relative flex flex-col gap-6">
-                    <div>
-                      <h3 className="font-display text-3xl sm:text-4xl">{t.historiaDela}</h3>
-                      <p className="text-areia">{t.historiaDelaSub}</p>
-                    </div>
+                    {/* Só o título: a frase "Contada por ela, com legenda." repetia o que o bloco já mostra */}
+                    <h3 className="font-display text-3xl sm:text-4xl">{t.historiaDela}</h3>
                     <PlayerHistoria
                       audioUrl={item.historia_audio_url}
                       texto={historia}
@@ -196,16 +194,14 @@ export function PaginaDela({ item, numero }: { item: ItemVitrine; numero: string
                   </p>
                 )}
                 {passos.length > 0 && (
-                  <ol role="list" lang={langPassos} className="flex flex-col gap-4">
+                  // Número pintado em urucum, sem bolinha atrás (o mesmo tratamento do "Como funciona" da home)
+                  <ol role="list" lang={langPassos} className="flex flex-col gap-5">
                     {passos.map((passo, i) => (
-                      <li key={i} className="flex items-start gap-4">
-                        <span
-                          aria-hidden
-                          className="grid size-14 shrink-0 place-items-center rounded-full bg-urucum-claro font-display text-3xl leading-none text-urucum"
-                        >
+                      <li key={i} className="grid grid-cols-[2.5rem_minmax(0,1fr)] items-baseline gap-3">
+                        <span aria-hidden className="text-center font-display text-4xl leading-none text-urucum">
                           {i + 1}
                         </span>
-                        <span className="pt-3 text-lg font-medium leading-snug text-tinta">{passo}</span>
+                        <span className="text-lg font-medium leading-snug text-tinta">{passo}</span>
                       </li>
                     ))}
                   </ol>
@@ -273,7 +269,7 @@ export function PaginaDela({ item, numero }: { item: ItemVitrine; numero: string
 
             {/* 9. Bom saber */}
             <Secao id="bom-saber" titulo={T.bomSaber}>
-              <dl className="grid gap-3 sm:grid-cols-2">
+              <dl className="grid gap-x-10 gap-y-5 sm:grid-cols-2">
                 <Dica icone={Backpack} rotulo={T.oQueLevar} texto={T.levar[item.saber]} />
                 <Dica icone={CalendarClock} rotulo={T.remarcar} texto={T.remarcarTexto} />
               </dl>
@@ -282,12 +278,28 @@ export function PaginaDela({ item, numero }: { item: ItemVitrine; numero: string
 
           {/* 10. Computador: cartão de reserva fixo na coluna da direita */}
           <aside aria-label={t.quero} className="hidden lg:block">
+            {/* Preço, uma linha com duração e pessoas (a mesma do título, que já saiu da tela) e o botão.
+                Sem os quadradinhos cinza de "Duração / Pessoas": repetiam o topo em formato de painel. */}
             <div className="cartao sticky top-24 flex flex-col gap-5 p-6">
-              <Preco preco={preco} porPessoa={t.porPessoa} semPreco={T.precoCombinar} grande />
-              <dl className="grid grid-cols-2 gap-3">
-                {duracao && <Dado icone={Clock} rotulo={t.duracao} valor={duracao} />}
-                {item.max_pessoas ? <Dado icone={Users} rotulo={t.pessoas} valor={t.ate(item.max_pessoas)} /> : null}
-              </dl>
+              <div className="flex flex-col gap-3">
+                <Preco preco={preco} porPessoa={t.porPessoa} semPreco={T.precoCombinar} grande />
+                {(duracao || item.max_pessoas) && (
+                  <ul className="flex flex-wrap gap-x-4 gap-y-1 text-base font-medium text-tinta">
+                    {duracao && (
+                      <li className="flex items-center gap-1.5">
+                        <Clock className="size-4 shrink-0" aria-hidden />
+                        {duracao}
+                      </li>
+                    )}
+                    {item.max_pessoas ? (
+                      <li className="flex items-center gap-1.5">
+                        <Users className="size-4 shrink-0" aria-hidden />
+                        {T.atePessoas(item.max_pessoas)}
+                      </li>
+                    ) : null}
+                  </ul>
+                )}
+              </div>
               <BotaoQuero rotulo={t.quero} onClick={abrirPedido} />
               <p className="text-center text-base text-tinta-suave">{numero ? t.queroSub : t.queroSubSite}</p>
             </div>
@@ -347,7 +359,8 @@ function BotaoQuero({ rotulo, onClick, compacto }: { rotulo: string; onClick: ()
       type="button"
       aria-haspopup="dialog"
       onClick={onClick}
-      className={`botao botao-mata ${compacto ? "min-h-14 flex-1 px-4 text-base leading-tight" : "botao-grande w-full"}`}
+      // No cartão do computador, respiro lateral menor para "Quero viver essa experiência" caber numa linha
+      className={`botao botao-mata ${compacto ? "min-h-14 flex-1 px-4 text-base leading-tight" : "botao-grande w-full !px-5"}`}
     >
       <MessageCircle className={`shrink-0 ${compacto ? "size-5" : "size-6"}`} aria-hidden />
       <span className="text-balance">{rotulo}</span>
@@ -355,27 +368,16 @@ function BotaoQuero({ rotulo, onClick, compacto }: { rotulo: string; onClick: ()
   );
 }
 
-// Dados da experiência em blocos de areia (aprovados na versão anterior), dentro do cartão de reserva
-function Dado({ icone: Icone, rotulo, valor }: { icone: typeof Clock; rotulo: string; valor: string }) {
-  return (
-    <div className="flex flex-col gap-1 rounded-2xl bg-areia px-4 py-3">
-      <dt className="flex items-center gap-1.5 text-base font-medium text-tinta">
-        <Icone className="size-4" aria-hidden />
-        {rotulo}
-      </dt>
-      <dd className="font-extrabold leading-snug text-tinta">{valor}</dd>
-    </div>
-  );
-}
-
+// "Bom saber": rótulo com ícone e texto, direto na página. Sem caixa cinza: dois cartões
+// iguais de ícone + título + texto eram o molde de página gerada.
 function Dica({ icone: Icone, rotulo, texto }: { icone: typeof Clock; rotulo: string; texto: string }) {
   return (
-    <div className="flex flex-col gap-2 rounded-card bg-tinta/[0.07] p-5">
+    <div className="flex flex-col gap-1">
       <dt className="flex items-center gap-2 text-lg font-extrabold text-tinta">
         <Icone className="size-5 shrink-0 text-urucum" aria-hidden />
         {rotulo}
       </dt>
-      <dd className="text-lg text-tinta">{texto}</dd>
+      <dd className="text-lg text-tinta-suave">{texto}</dd>
     </div>
   );
 }
@@ -444,7 +446,7 @@ export function PaginaDelaEsqueleto() {
   return (
     <div className="mx-auto w-full max-w-6xl px-4 pt-4 sm:px-6" role="status" aria-label="Carregando">
       <div className="aspect-[4/3] animate-pulsar rounded-card bg-areia-escura sm:aspect-[16/9] lg:aspect-[3/1]" />
-      <div className="mt-6 lg:mt-10 lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_24rem]">
+      <div className="mt-6 lg:mt-10 lg:grid lg:grid-cols-[minmax(0,1fr)_24rem] lg:gap-14">
         <div className="flex flex-col gap-4">
           <div className="h-12 w-3/4 animate-pulsar rounded-lg bg-areia-escura" />
           <div className="h-6 w-1/2 animate-pulsar rounded bg-areia-escura" />

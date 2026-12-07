@@ -169,7 +169,8 @@ function LegendaETranscricao({
   return (
     <div className="flex flex-col gap-4">
       <figure className="flex flex-col gap-2">
-        <figcaption className="text-base font-extrabold uppercase tracking-[0.08em] text-ambar-claro">{titulo}</figcaption>
+        {/* "Legenda" só para leitor de tela: na tela, a frase grande já se explica (sem rótulo em caixa-alta espaçada) */}
+        <figcaption className="sr-only">{titulo}</figcaption>
         <blockquote lang={lang} className="text-xl font-medium leading-relaxed text-creme sm:text-2xl">
           {frase}
         </blockquote>
@@ -207,7 +208,7 @@ function LegendaETranscricao({
 function Legenda({ lista, atual, lang, titulo }: { lista: string[]; atual: number; lang: string; titulo: string }) {
   return (
     <figure className="flex flex-col gap-2">
-      <figcaption className="text-base font-extrabold uppercase tracking-[0.08em] text-ambar-claro">{titulo}</figcaption>
+      <figcaption className="sr-only">{titulo}</figcaption>
       <blockquote lang={lang} className="text-xl font-medium leading-relaxed text-creme sm:text-2xl">
         {lista.map((f, i) => (
           <span

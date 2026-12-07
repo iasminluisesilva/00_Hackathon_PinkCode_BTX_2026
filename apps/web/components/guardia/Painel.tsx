@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import type { DadosGuardia, Resumo } from "@/lib/painel";
-import { BlocoNumero } from "../Impacto";
+import { Frase } from "../Impacto";
 import { BotaoOuvir } from "../BotaoOuvir";
 import { Padrao, Rabisco } from "../Padroes";
 import { CartaoPedido, nomeTurista } from "./Pedidos";
@@ -16,12 +16,15 @@ export function Painel({ dados, resumo }: { dados: DadosGuardia; resumo: Resumo 
   const codigo = guardia.codigo;
   const ultimos = pedidos.slice(0, 5);
   const variasExperiencias = dados.experiencias.length > 1;
+  const temRenda = resumo.rendaMes > 0;
+  const SEM_RENDA = "A renda do mês aparece aqui quando você marcar uma experiência como realizada.";
 
+  // Na mesma ordem da tela: pedidos novos, experiências no ar, renda
   const leitura = [
     `Olá, ${guardia.nome}.`,
-    `Renda do mês: ${reais(resumo.rendaMes)}.`,
     `Pedidos novos: ${resumo.pedidosNovos}.`,
     `Experiências no ar: ${resumo.experienciasNoAr}.`,
+    temRenda ? `Renda do mês: ${reais(resumo.rendaMes)}.` : SEM_RENDA,
     ultimos.length
       ? `Últimos pedidos: ${ultimos
           .map((p) => [nomeTurista(p), pessoasTexto(p.pessoas), STATUS_PEDIDO[p.status].rotulo].filter(Boolean).join(", "))
@@ -48,30 +51,38 @@ export function Painel({ dados, resumo }: { dados: DadosGuardia; resumo: Resumo 
 
       {dados.origem === "demo" && <AvisoDemo />}
 
-      <section aria-labelledby="t-numeros">
+      {/* Os números num só bloco verde, uma frase por linha (como na página de Impacto). Antes eram três
+          cartões coloridos de número gigante, que no celular ocupavam a tela toda e empurravam os pedidos
+          para baixo. Agora o que pede ação vem primeiro e vira link: pedidos novos, experiências no ar. */}
+      <section
+        aria-labelledby="t-numeros"
+        className="escuro relative overflow-hidden rounded-[1.75rem] bg-mata px-5 py-7 text-creme sm:px-8 sm:py-8"
+      >
         <h2 id="t-numeros" className="sr-only">
           Seus números
         </h2>
-        <ul className="grid gap-4 sm:grid-cols-2">
-          <BlocoNumero
-            valor={reais(resumo.rendaMes)}
-            rotulo="de renda este mês"
-            nota="Soma do que você recebeu nas experiências realizadas."
-            classe="escuro bg-urucum text-creme sm:col-span-2"
-            padrao={<Padrao variante="pintas" cor="#b5300d" />}
-          />
-          <BlocoNumero
+        <Padrao variante="losangos" cor="#0c5a28" />
+        <ul className="relative flex flex-col">
+          <Frase
             valor={String(resumo.pedidosNovos)}
             rotulo={resumo.pedidosNovos === 1 ? "pedido novo" : "pedidos novos"}
-            classe="escuro bg-mata text-creme"
-            padrao={<Padrao variante="losangos" cor="#0c5a28" />}
+            href={rota("/guardia/pedidos", codigo)}
           />
-          <BlocoNumero
+          <Frase
             valor={String(resumo.experienciasNoAr)}
             rotulo={resumo.experienciasNoAr === 1 ? "experiência no ar" : "experiências no ar"}
-            classe="bg-ambar text-tinta"
-            padrao={<Padrao variante="pontos" cor="#e9a02a" />}
+            href={rota("/guardia/experiencias", codigo)}
           />
+          {/* "R$ 0" em destaque desanima: sem renda ainda, a linha explica quando ela aparece */}
+          {temRenda ? (
+            <Frase
+              valor={reais(resumo.rendaMes)}
+              rotulo="de renda este mês"
+              nota="Soma do que você recebeu nas experiências realizadas."
+            />
+          ) : (
+            <li className="border-t border-creme/15 pt-5 text-lg text-areia">{SEM_RENDA}</li>
+          )}
         </ul>
       </section>
 

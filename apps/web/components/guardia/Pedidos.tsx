@@ -33,11 +33,11 @@ export function CartaoPedido({ pedido, codigo, mostrarTitulo }: { pedido: Pedido
     <li>
       <Link
         href={rota(`/guardia/pedidos/${pedido.id}`, codigo)}
-        className="cartao flex items-center gap-3 p-4 transition-transform hover:-translate-y-0.5 sm:p-5"
+        className="cartao group flex items-center gap-3 p-4 sm:p-5"
       >
         <span className="flex min-w-0 flex-1 flex-col gap-1">
           <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span className="text-xl font-extrabold text-tinta">
+            <span className="text-xl font-extrabold text-tinta decoration-urucum decoration-[3px] underline-offset-[0.18em] group-hover:underline">
               <span className="sr-only">Pedido de </span>
               {nomeTurista(pedido)}
             </span>

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   Info,
@@ -17,273 +17,38 @@ import {
 import { useGravador, type Gravacao } from "@/components/cadastro/useGravador";
 import { Padrao } from "@/components/Padroes";
 import { usePreferencias } from "@/components/Preferencias";
-import { limparRascunho, registrarConversa, useRascunho } from "@/lib/conversas-locais";
 import { LOCALE, campo } from "@/lib/i18n";
-import type { Idioma, ItemVitrine, Mensagem, Pedido, Saber } from "@/lib/tipos";
+import type { Idioma, Mensagem } from "@/lib/tipos";
+import { CHAT, LINGUA, type TextosChat } from "./textos";
+import {
+  daTurista,
+  ehIdioma,
+  useConversa,
+  type Inicio,
+  type Papel,
+  type Pendente,
+} from "./useConversa";
 
-type Papel = "turista" | "anfitria";
-type Dados = { pedido: Pedido; mensagens: Mensagem[] };
-export type Inicio =
-  | { tipo: "demo" }
-  | { tipo: "pedido"; id: string }
-  | { tipo: "nova"; item: ItemVitrine };
-
-type Pendente = {
-  id: string;
-  papel: Papel;
-  texto: string;
-  audio?: Gravacao;
-  estado: "enviando" | "erro";
-  erro?: string;
-};
-
-// Textos de cada tela do chat, no idioma de quem está olhando para ela
-const LINGUA: Record<Idioma, Record<string, string>> = {
-  pt: { pt: "português", en: "inglês", es: "espanhol" },
-  en: { pt: "Portuguese", en: "English", es: "Spanish" },
-  es: { pt: "portugués", en: "inglés", es: "español" },
-};
-
-const CHAT = {
-  pt: {
-    fala: (l: string) => `fala ${l}`,
-    rotulo: (nome: string) => `Mensagem para ${nome}`,
-    placeholder: "Escreva em português",
-    enviar: "Enviar",
-    gravar: "Gravar áudio",
-    pararEnviar: "Parar e enviar o áudio",
-    gravando: "Gravando",
-    verOriginal: "Ver original",
-    esconderOriginal: "Esconder original",
-    traduzidoDe: (l: string) => `Traduzido do ${l}`,
-    traduzido: "Traduzido",
-    voz: "Mensagem de voz, transcrita",
-    enviando: "Enviando e traduzindo...",
-    falhou: "Não foi enviada.",
-    tentar: "Tentar de novo",
-    apagar: "Apagar",
-    microfone: "Não deu para usar o microfone. Escreva a mensagem.",
-    vazioTurista: (nome: string) =>
-      `Escreva para ${nome} em português. Ela recebe no idioma dela.`,
-    vazioAnfitria:
-      "Quando a turista escrever, a mensagem chega aqui em português.",
-    esperando: "Espere a turista mandar a primeira mensagem.",
-    seuNome: "Seu nome (opcional)",
-  },
-  en: {
-    fala: (l: string) => `speaks ${l}`,
-    rotulo: (nome: string) => `Message to ${nome}`,
-    placeholder: "Write in English",
-    enviar: "Send",
-    gravar: "Record a voice note",
-    pararEnviar: "Stop and send the voice note",
-    gravando: "Recording",
-    verOriginal: "See original",
-    esconderOriginal: "Hide original",
-    traduzidoDe: (l: string) => `Translated from ${l}`,
-    traduzido: "Translated",
-    voz: "Voice note, transcribed",
-    enviando: "Sending and translating...",
-    falhou: "Not sent.",
-    tentar: "Try again",
-    apagar: "Delete",
-    microfone: "We couldn't use the microphone. Please type your message.",
-    vazioTurista: (nome: string) =>
-      `Write to ${nome} in English. She reads it in Portuguese.`,
-    vazioAnfitria:
-      "When the traveler writes, the message arrives here in Portuguese.",
-    esperando: "Wait for the traveler to send the first message.",
-    seuNome: "Your name (optional)",
-  },
-  es: {
-    fala: (l: string) => `habla ${l}`,
-    rotulo: (nome: string) => `Mensaje para ${nome}`,
-    placeholder: "Escribe en español",
-    enviar: "Enviar",
-    gravar: "Grabar audio",
-    pararEnviar: "Parar y enviar el audio",
-    gravando: "Grabando",
-    verOriginal: "Ver original",
-    esconderOriginal: "Ocultar original",
-    traduzidoDe: (l: string) => `Traducido del ${l}`,
-    traduzido: "Traducido",
-    voz: "Mensaje de voz, transcrito",
-    enviando: "Enviando y traduciendo...",
-    falhou: "No se envió.",
-    tentar: "Intentar de nuevo",
-    apagar: "Borrar",
-    microfone: "No pudimos usar el micrófono. Escribe tu mensaje.",
-    vazioTurista: (nome: string) =>
-      `Escríbele a ${nome} en español. Ella lo lee en portugués.`,
-    vazioAnfitria:
-      "Cuando la turista escriba, el mensaje llega aquí en portugués.",
-    esperando: "Espera a que la turista mande el primer mensaje.",
-    seuNome: "Tu nombre (opcional)",
-  },
-} satisfies Record<Idioma, Record<string, unknown>>;
-
-type TextosChat = (typeof CHAT)["pt"];
-
-const ehIdioma = (l: string | null | undefined): l is Idioma =>
-  l === "pt" || l === "en" || l === "es";
-const daTurista = (m: { direcao: Mensagem["direcao"] }) =>
-  m.direcao === "turista_para_anfitria";
-
-// Junta o que veio do servidor com o que já está na tela (mensagens nunca somem)
-function juntar(atual: Mensagem[], novas: Mensagem[]): Mensagem[] {
-  const porId = new Map(atual.map((m) => [m.id, m]));
-  for (const m of novas) porId.set(m.id, m);
-  return [...porId.values()].sort((a, b) =>
-    a.criado_em.localeCompare(b.criado_em),
-  );
-}
-
-// T6: guarda a conversa na lista do aparelho (/conversas), com a hora da última mensagem
-function lembrar(d: Dados, saber?: Saber) {
-  const e = d.pedido.experiencia;
-  registrarConversa({
-    pedidoId: d.pedido.id,
-    codigo: d.pedido.anfitria.codigo,
-    titulo: e.titulo_pt,
-    titulos: { pt: e.titulo_pt, en: e.titulo_en ?? undefined, es: e.titulo_es ?? undefined },
-    nomeDela: d.pedido.anfitria.nome,
-    saber,
-    atualizadoEm: d.mensagens.at(-1)?.criado_em ?? d.pedido.criado_em,
-  });
-}
-
-function urlInicial(inicio: Inicio): string | null {
-  if (inicio.tipo === "demo") return "/api/chat?turista=demo-sofia";
-  if (inicio.tipo === "pedido")
-    return `/api/chat?pedido_id=${encodeURIComponent(inicio.id)}`;
-  return null;
-}
+export type { Inicio } from "./useConversa";
 
 // T3 · Chat simulado (plano B): a mesma conversa do WhatsApp, vista pelos dois lados
 export function Conversa({ inicio }: { inicio: Inicio }) {
   const { lang, t } = usePreferencias();
-  const url = urlInicial(inicio);
-  const [estado, setEstado] = useState<"carregando" | "pronta" | "erro">(
-    url ? "carregando" : "pronta",
-  );
-  const [naoAchou, setNaoAchou] = useState(false);
-  const [tentativa, setTentativa] = useState(0);
-  const [dados, setDados] = useState<Dados | null>(null);
-  const [pendentes, setPendentes] = useState<Pendente[]>([]);
+  const {
+    estado,
+    naoAchou,
+    tentarDeNovo,
+    dados,
+    pedidoId,
+    pendentes,
+    enviar,
+    reenviar,
+    apagar,
+    rascunho,
+    nomeTurista,
+    setNomeTurista,
+  } = useConversa(inicio);
   const [lado, setLado] = useState<Papel>("turista");
-  // T5 · Pedido rápido: nome, pessoas, data, necessidades e a mensagem pronta vêm da aba (sessionStorage)
-  const rascunho = useRascunho(inicio.tipo === "nova" ? inicio.item.codigo : null);
-  const [nomeDigitado, setNomeTurista] = useState<string | null>(null);
-  const nomeTurista = nomeDigitado ?? rascunho?.nome ?? "";
-  const pedidoId = dados?.pedido.id ?? null;
-  // A conversa de exemplo já aparece na lista (/conversas); as outras entram quando abrem ou mandam
-  const lembrarAoAbrir = inicio.tipo === "pedido";
-
-  const receber = useCallback((novo: Dados) => {
-    setDados((d) => ({
-      pedido: novo.pedido,
-      mensagens: juntar(d?.mensagens ?? [], novo.mensagens),
-    }));
-  }, []);
-
-  // Primeira carga
-  useEffect(() => {
-    if (!url) return;
-    const controle = new AbortController();
-    fetch(url, { signal: controle.signal, cache: "no-store" })
-      .then(async (r) => {
-        const j = await r.json().catch(() => ({}));
-        if (!r.ok) {
-          setNaoAchou(r.status === 404);
-          throw new Error(j.erro ?? "");
-        }
-        receber(j as Dados);
-        if (lembrarAoAbrir) lembrar(j as Dados);
-        setEstado("pronta");
-      })
-      .catch(() => {
-        if (!controle.signal.aborted) setEstado("erro");
-      });
-    return () => controle.abort();
-  }, [url, tentativa, receber, lembrarAoAbrir]);
-
-  // Tempo real: pedidos e mensagens não são públicos no Supabase, então pergunta a cada 2 s (API.md)
-  useEffect(() => {
-    if (!pedidoId) return;
-    let vivo = true;
-    const id = setInterval(async () => {
-      if (document.hidden) return;
-      try {
-        const r = await fetch(
-          `/api/chat?pedido_id=${encodeURIComponent(pedidoId)}`,
-          { cache: "no-store" },
-        );
-        if (r.ok && vivo) receber((await r.json()) as Dados);
-      } catch {
-        // sem rede: tenta de novo no próximo ciclo
-      }
-    }, 2000);
-    return () => {
-      vivo = false;
-      clearInterval(id);
-    };
-  }, [pedidoId, receber]);
-
-  async function enviar(p: Pendente) {
-    setPendentes((lista) => [
-      ...lista.filter((x) => x.id !== p.id),
-      { ...p, estado: "enviando", erro: undefined },
-    ]);
-    try {
-      const base: Record<string, string> = { papel: p.papel };
-      if (pedidoId) base.pedido_id = pedidoId;
-      else if (inicio.tipo === "nova") {
-        base.codigo = inicio.item.codigo;
-        if (nomeTurista.trim()) base.nome = nomeTurista.trim();
-        // T5: os dados do pedido rápido vão junto da 1ª mensagem e ficam gravados no pedido
-        if (rascunho) {
-          base.pessoas = String(rascunho.pessoas);
-          if (rascunho.data) base.data_desejada = rascunho.data;
-          if (rascunho.necessidades) base.necessidades = rascunho.necessidades;
-        }
-      }
-      let r: Response;
-      if (p.audio) {
-        const form = new FormData();
-        for (const [k, v] of Object.entries(base)) form.append(k, v);
-        form.append("audio", p.audio.blob, `mensagem.${p.audio.ext}`);
-        r = await fetch("/api/chat", { method: "POST", body: form });
-      } else {
-        r = await fetch("/api/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ ...base, texto: p.texto }),
-        });
-      }
-      const j = await r.json().catch(() => ({}));
-      if (!r.ok || j.status !== "ok") throw new Error(j.erro ?? j.motivo ?? "");
-      if (!pedidoId)
-        window.history.replaceState(
-          null,
-          "",
-          `/conversa?pedido=${j.pedido.id}`,
-        );
-      receber({ pedido: j.pedido, mensagens: [j.mensagem] });
-      if (inicio.tipo !== "demo") {
-        lembrar({ pedido: j.pedido, mensagens: [j.mensagem] }, inicio.tipo === "nova" ? inicio.item.saber : undefined);
-      }
-      if (!pedidoId && inicio.tipo === "nova") limparRascunho(inicio.item.codigo);
-      setPendentes((lista) => lista.filter((x) => x.id !== p.id));
-    } catch (e) {
-      const erro = e instanceof Error && e.message ? e.message : undefined;
-      setPendentes((lista) =>
-        lista.map((x) => (x.id === p.id ? { ...x, estado: "erro", erro } : x)),
-      );
-    }
-  }
-
-  const apagar = (id: string) =>
-    setPendentes((lista) => lista.filter((x) => x.id !== id));
 
   if (estado === "carregando") return <ConversaEsqueleto />;
   if (estado === "erro") {
@@ -300,10 +65,7 @@ export function Conversa({ inicio }: { inicio: Inicio }) {
           <button
             type="button"
             className="botao botao-urucum"
-            onClick={() => {
-              setEstado("carregando");
-              setTentativa((n) => n + 1);
-            }}
+            onClick={tentarDeNovo}
           >
             {t.tentar}
           </button>
@@ -464,16 +226,8 @@ export function Conversa({ inicio }: { inicio: Inicio }) {
                   ? (rascunho?.mensagem ?? t.mensagemWhats(titulo, codigo))
                   : ""
               }
-              enviar={(texto, audio) =>
-                enviar({
-                  id: `tmp-${Date.now()}`,
-                  papel: tela.papel,
-                  texto,
-                  audio,
-                  estado: "enviando",
-                })
-              }
-              reenviar={enviar}
+              enviar={(texto, audio) => enviar(tela.papel, texto, audio)}
+              reenviar={reenviar}
               apagar={apagar}
             />
           </div>
