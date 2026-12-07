@@ -6,7 +6,7 @@ import { buscarAnfitria } from "@/lib/vitrine";
 
 export const metadata: Metadata = { title: "Pitch: conversa traduzida" };
 
-// Modo pitch: a conversa simulada (plano B) em dois celulares com cara de WhatsApp, lado a lado
+// Modo pitch: a conversa do app vista pelos dois lados, em dois celulares lado a lado
 //   /pitch                → conversa de exemplo da Sofía com a Dona Cida (seed)
 //   /pitch?codigo=012     → conversa nova com ela, do zero (a 1ª mensagem da turista abre o pedido)
 //   /pitch?pedido=<id>    → uma conversa já aberta

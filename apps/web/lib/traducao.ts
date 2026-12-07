@@ -14,7 +14,7 @@ export type { Traducao };
 const ALVO: Record<Idioma, string> = { pt: "PT-BR", en: "EN-US", es: "ES-419" };
 
 const CONTEXTO_CHAT =
-  "Conversa de WhatsApp entre uma turista e uma mulher de Salvador (Bahia) que oferece uma experiência cultural.";
+  "Conversa por chat entre uma turista e uma mulher de Salvador (Bahia) que oferece uma experiência cultural.";
 const CONTEXTO_PAGINA =
   "Página de uma mulher negra de Salvador (Bahia) que oferece uma experiência cultural a turistas. " +
   "A história é contada por ela mesma, em primeira pessoa. Moqueca, vatapá, acarajé, Curuzu e terreiro " +
@@ -55,7 +55,7 @@ async function deepl(textos: string[], para: Idioma, o: Opcoes = {}) {
   return translations;
 }
 
-// Mensagem do chat (WhatsApp ou simulado). "de": idioma de quem escreveu, se já se sabe (a anfitriã fala
+// Mensagem do chat do app. "de": idioma de quem escreveu, se já se sabe (a anfitriã fala
 // português); sem ele, o idioma é detectado. idioma_original: pt | en | es | outro
 export async function traduzir(texto: string, para: Idioma, de?: Idioma): Promise<Traducao> {
   if (deeplConfigurado()) {

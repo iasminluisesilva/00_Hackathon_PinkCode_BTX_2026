@@ -14,14 +14,16 @@ Uma oficina, duas mulheres ganhando.
 | --- | --- | --- |
 | Guardiã | **100% do preço dela** × número de pessoas | Turista |
 | Intérprete | **100% da taxa dela** (valor por hora × duração) | Turista |
-| Plataforma | **Taxa de serviço** somada ao total | Turista |
+| Plataforma | **Taxa de serviço de 15%** somada ao total | Turista |
+| Parceiro (hotel, hostel, Airbnb) | **5%**, só se a turista veio pelo QR dele; sai dos 15% | — |
 
 Para a guardiã e para a intérprete, a plataforma é gratuita: a comissão é cobrada da turista, como taxa de serviço.
-Os valores de taxa e de hora de intérprete abaixo são **exemplos para a demo**; os valores reais são definidos no piloto, com elas.
+A taxa de 15% está decidida (regras dos parceiros em `docs/PARCEIROS.md`); a hora de intérprete abaixo é **exemplo para
+a demo** e o valor real é definido no piloto, com elas.
 
 ```ts
 // lib/precos.ts · valores de exemplo, marcados como demonstração
-export const TAXA_SERVICO = 0.10;                 // exemplo
+export const TAXA_SERVICO = 0.15;                 // 15%, paga por quem compra
 export const HORA_INTERPRETE = { en: 40, es: 40, libras: 60 }; // R$ por hora, exemplo
 
 export function calcularValor(precoPessoa: number, pessoas: number, duracaoMin: number,
@@ -35,7 +37,8 @@ export function calcularValor(precoPessoa: number, pessoas: number, duracaoMin: 
 ```
 
 Exemplo (Oficina de tranças, R$ 80 por pessoa, 2 pessoas, 2h, intérprete de inglês):
-experiência R$ 160 + intérprete R$ 80 + taxa R$ 24 = **R$ 264**. A guardiã recebe R$ 160 e a intérprete R$ 80.
+experiência R$ 160 + intérprete R$ 80 + taxa R$ 36 = **R$ 276**. A guardiã recebe R$ 160 e a intérprete R$ 80.
+Se a turista veio pelo QR de um hostel parceiro, R$ 12 dos R$ 36 vão para o hostel.
 
 ---
 
@@ -63,8 +66,8 @@ Aviso embaixo: "Intérprete precisa de 48h de antecedência. Se ninguém estiver
 - Linhas de valor:
   - Experiência: R$ 80 × 2 pessoas = R$ 160
   - Intérprete de inglês (2h): R$ 80
-  - Taxa de serviço: R$ 24
-  - **Total: R$ 264**
+  - Taxa de serviço (15%): R$ 36
+  - **Total: R$ 276**
 - Texto: "A Tia Mariazinha recebe R$ 160 e a intérprete R$ 80."
 - Texto: "Você só paga depois que ela aceitar."
 - Botão **Enviar pedido**
@@ -78,7 +81,7 @@ Linha do tempo com o status atual em destaque:
 5. Pago · "Valor guardado até a experiência acontecer"
 6. Realizado · "Valor liberado para a guardiã e para a intérprete"
 
-Botões: **Conversar com ela** (WhatsApp ou T6) · **Cancelar pedido**
+Botões: **Conversar com ela** (abre a T6, no app) · **Cancelar pedido**
 
 ### R5 · Pagamento (demonstração)
 - QR code de exemplo, com faixa "Demonstração: nenhum pagamento real"

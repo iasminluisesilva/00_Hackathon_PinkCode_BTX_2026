@@ -10,9 +10,9 @@ import type { Canal, Idioma, Mensagem, Pedido } from "./tipos";
 import { baixarMidia, enviarTexto, whatsappConfigurado } from "./whatsapp";
 import { calcularValor, type IdiomaInterprete } from "./precos";
 
-// Lógica única da conversa traduzida: o webhook do WhatsApp e o chat simulado (plano B, T3) chamam
-// processarMensagem. A diferença é o canal: turista com telefone de verdade = WhatsApp;
-// turista "demo-..." = simulado, nada sai para o WhatsApp.
+// Lógica única da conversa traduzida. Desde 07/12 a conversa acontece no app (/api/chat): a turista
+// ganha um id "demo-..." e nada sai para o WhatsApp. O webhook do WhatsApp (/api/whatsapp) ainda chama
+// processarMensagem, mas fica desligado sem as chaves da Meta (canal "whatsapp" = turista com telefone).
 
 export type Papel = "turista" | "anfitria";
 
@@ -24,8 +24,8 @@ export type Entrada = {
   codigo?: string; // código da mulher, se não vier "#012" no texto
   contextId?: string; // WhatsApp: id da mensagem que a pessoa marcou ao responder
   waId?: string; // WhatsApp: id da mensagem recebida
-  papel?: Papel; // chat simulado: quem fala (pula a identificação pelo telefone)
-  pedidoId?: string; // chat simulado: conversa já aberta
+  papel?: Papel; // chat do app: quem fala (pula a identificação pelo telefone)
+  pedidoId?: string; // chat do app: conversa já aberta
   // T5 · Pedido rápido: só valem para o pedido novo
   pessoas?: number;
   dataDesejada?: string; // YYYY-MM-DD

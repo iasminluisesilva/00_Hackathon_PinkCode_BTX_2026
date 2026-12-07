@@ -32,6 +32,15 @@ export function Folha({
     if (!aberta && d.open) d.close();
   }, [aberta]);
 
+  // Com cacheComponents, o Next guarda a página anterior escondida em vez de desmontar. Um <dialog>
+  // aberto com showModal() continuaria por cima de tudo e travaria os cliques na página nova.
+  useEffect(() => {
+    const d = ref.current;
+    return () => {
+      if (d?.open) d.close();
+    };
+  }, []);
+
   return (
     <dialog
       ref={ref}

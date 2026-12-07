@@ -2,15 +2,16 @@
 
 Tudo dentro do mesmo projeto Next.js da Monique (`apps/web`), nas rotas de API do Next. Um só deploy na
 Vercel, uma só URL, sem servidor separado. **O código já está pronto**; o que falta são as contas e chaves
-(Supabase, DeepL, OpenAI, Meta) e testar cada etapa.
+(Supabase, DeepL, OpenAI) e testar cada etapa. Desde 07/12 a conversa é só no app: não precisa configurar
+o WhatsApp (Meta).
 
 ```
 apps/web/app/api/
   transcrever/route.ts   POST  áudio do navegador → texto
   cadastro/route.ts      POST  5 respostas → resumo, história e experiência sugerida (IA)
   publicar/route.ts      POST  salva mulher + experiência traduzidas (EN, ES) e o áudio da história
-  chat/route.ts          GET/POST  chat simulado (plano B)
-  whatsapp/route.ts      GET verificação da Meta · POST mensagens recebidas
+  chat/route.ts          GET/POST  chat do app (turista e anfitriã)
+  whatsapp/route.ts      webhook da Meta (desligado desde 07/12)
 apps/web/lib/
   supabase.ts   ia.ts   cadastro.ts   conversa.ts   whatsapp.ts   telefone.ts   textos.ts
 ```
@@ -87,60 +88,17 @@ curl -X POST localhost:3000/api/publicar -H "Content-Type: application/json" -d 
 
 ---
 
-## Passo 3 · WhatsApp na Meta
+## Passo 3 · Conversa no app
 
-1. developers.facebook.com → **Criar app** → tipo **Empresa (Business)**.
-2. Adicionar o produto **WhatsApp** → **Configuração da API**.
-3. Anote o **Phone number ID** do número de teste e gere o **token**.
-   ⚠️ O token temporário expira em **24h**: na segunda de manhã, gere outro (ou crie um token de usuário do sistema).
-4. Em **Para**, cadastre até 5 números que vão receber mensagens: o celular da "turista" e o da "anfitriã" da demo.
-5. No Supabase, coloque o celular da "anfitriã" na Dona Cida (só dígitos, com 55 e DDD):
+Desde 07/12 a conversa acontece só no app, sem WhatsApp. Já está implementada em `lib/conversa.ts`
+(`processarMensagem`), chamada pelo `/api/chat`:
 
-```sql
-update anfitrias_privado set telefone = '5571XXXXXXXXX'
-where anfitria_id = (select id from anfitrias where codigo = '012');
-```
-
-6. Deploy na Vercel com as variáveis do `.env.example` (o webhook precisa de URL pública com https):
-   `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_VERIFY_TOKEN=pinkcode-btx26`,
-   `WHATSAPP_APP_SECRET` (Configurações do app → Básico; confere que a mensagem veio da Meta),
-   `GRAPH_VERSION=v23.0`, `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_SITE_URL`.
-7. WhatsApp → **Configuração** → Webhook:
-   - URL de callback: `https://SEU-APP.vercel.app/api/whatsapp`
-   - Token de verificação: `pinkcode-btx26`
-   - Assine o campo **messages**.
-
-✅ **Teste:** ao salvar o webhook, a Meta mostra "verificado". Do celular da turista, mande "oi" para o
-número de teste → volta a mensagem de boas-vindas em PT, EN e ES pedindo para abrir a página dela.
-
----
-
-## Passo 4 · Conversa traduzida
-
-Já implementada em `lib/conversa.ts` (`processarMensagem`), usada pelo webhook **e** pelo chat simulado:
-
-1. Áudio → baixa da Meta → transcreve → segue como texto (guarda a transcrição como legenda).
-2. Quem mandou é anfitriã? (telefone em `anfitrias_privado`)
-   - **Sim:** acha o pedido pela mensagem marcada (`context.id` → `mensagens.wa_message_id`) ou o
-     pedido aberto mais recente dela → traduz para o idioma da turista → manda para a turista.
-   - **Não, é turista:** `#012` no texto abre o pedido com a experiência publicada da mulher; sem código,
-     usa a conversa aberta dela → traduz para português → manda para a anfitriã com
-     "toque e segure esta mensagem e escolha Responder".
-3. Salva em `mensagens` (original, tradução, transcrição, ids do WhatsApp). Mensagem repetida pela
-   Meta é ignorada.
-
-⚠️ **Janela de 24h:** a Meta só deixa a plataforma mandar texto livre para quem falou com ela nas
-últimas 24h. Antes da demo, os dois celulares mandam "oi" para o número.
-
-✅ **Teste:** turista manda "Hola! Quiero la clase de cocina para 6 personas (#012)" → a anfitriã recebe
-em português → ela responde por áudio marcando a mensagem → a turista recebe o texto em espanhol.
-
----
-
-## Passo 5 · Plano B: chat simulado
-
-`/api/chat` chama a mesma `processarMensagem`, com a turista identificada como `demo-...`: nada sai
-para o WhatsApp, tudo fica no banco. A T3 da Monique lê com `GET /api/chat`.
+1. A turista faz o pedido rápido na página dela e cai em `/conversa`. A primeira mensagem leva o código
+   da mulher e abre o pedido com a experiência publicada dela. A turista ganha um id `demo-...` (sem telefone).
+2. Áudio gravado no navegador → transcreve → segue como texto (guarda a transcrição como legenda).
+3. Mensagem da turista → traduz para português. Resposta da anfitriã (pelo painel, `/guardia/pedidos/<id>`)
+   → traduz para o idioma da turista.
+4. Salva em `mensagens` (original, tradução, transcrição). As duas telas perguntam por novidades a cada 2 s.
 
 ✅ **Teste:**
 
@@ -148,7 +106,27 @@ para o WhatsApp, tudo fica no banco. A T3 da Monique lê com `GET /api/chat`.
 curl -X POST localhost:3000/api/chat -H "Content-Type: application/json" -d '{"papel":"turista","codigo":"012","nome":"Emily","texto":"Hi! Can you cook with us on Sunday? We are 4"}'
 ```
 
-→ `status: "ok"`, `novoPedido: true` e a mensagem traduzida para português.
+→ `status: "ok"`, `novoPedido: true` e a mensagem traduzida para português. Para responder como a anfitriã:
+`{"papel":"anfitria","pedido_id":"<id do pedido>","texto":"Posso sim!"}`.
+
+No navegador: `/ela/012` → **Quero viver essa experiência** → conversa. Depois `/guardia` → **Entrar como
+Dona Cida** → Pedidos → responda. A resposta aparece traduzida na conversa da turista.
+
+---
+
+## Anexo · WhatsApp (desligado desde 07/12)
+
+Não precisa para a demo. O webhook (`app/api/whatsapp/route.ts` e `lib/whatsapp.ts`) continua no código e
+só liga com as chaves da Meta. Se um dia voltar:
+
+1. developers.facebook.com → app **Empresa** → produto **WhatsApp** → anote o **Phone number ID** e gere o
+   token (o temporário vale 24h).
+2. Na Vercel: `WHATSAPP_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_VERIFY_TOKEN=pinkcode-btx26`,
+   `WHATSAPP_APP_SECRET` e `GRAPH_VERSION=v23.0`.
+3. Webhook: `https://SEU-APP.vercel.app/api/whatsapp`, token `pinkcode-btx26`, campo **messages**.
+4. Telefone da anfitriã em `anfitrias_privado` (só dígitos, com 55 e DDD).
+5. Limites: a Meta só deixa mandar texto livre para quem falou com o número nas últimas 24h (fora disso,
+   precisa de template aprovado). E o botão do site teria de voltar a abrir o WhatsApp (saiu em 07/12).
 
 ---
 
@@ -159,6 +137,4 @@ curl -X POST localhost:3000/api/chat -H "Content-Type: application/json" -d '{"p
 | 16h30 | Supabase com dados + chaves no `.env.local` + URL e anon key com a Monique |
 | 17h30 | `/api/cadastro` e `/api/transcrever` respondendo com a IA de verdade |
 | 18h | `/api/publicar` salvando história e experiência traduzidas |
-| 18h40 | Webhook verificado na Meta |
-| Noite | Conversa traduzida com áudio + plano B testado |
-| Seg, 9h | Gerar token novo da Meta + mandar "oi" dos dois celulares |
+| Noite | Conversa traduzida no app, com áudio (turista em `/conversa`, anfitriã no painel) |

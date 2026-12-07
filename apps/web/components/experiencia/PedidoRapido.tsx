@@ -9,7 +9,7 @@ import { guardarRascunho } from "@/lib/conversas-locais";
 import { campo, formatarPreco } from "@/lib/i18n";
 import { ANTECEDENCIA_HORAS, IDIOMAS_INTERPRETE, calcularValor, type IdiomaInterprete } from "@/lib/precos";
 import type { ItemVitrine } from "@/lib/tipos";
-import { formatarData, hojeISO, linkWhatsapp, montarMensagem } from "./mensagem";
+import { formatarData, hojeISO, montarMensagem } from "./mensagem";
 import { TEXTOS } from "./textos";
 
 // Sem máximo informado, o contador para aqui
@@ -17,16 +17,14 @@ const MAXIMO_PADRAO = 20;
 
 // T5 · Pedido rápido (painel que sobe de baixo). Antes de falar com ela: nome, data, pessoas,
 // necessidade de acessibilidade e, desde 07/12, como vão conversar (R2: tradução pelo app ou
-// intérprete da comunidade) com o valor dividido (R3, RESERVA_E_INTERPRETES.md). Com o número da plataforma, abre o WhatsApp com a mensagem pronta;
-// sem ele, continua no chat do site (/conversa) com tudo preenchido.
+// intérprete da comunidade) com o valor dividido (R3, RESERVA_E_INTERPRETES.md). Depois, a conversa continua
+// no chat do app (/conversa) com tudo preenchido. Desde 07/12 a conversa fica só no app, não no WhatsApp.
 export function PedidoRapido({
   item,
-  numero,
   aberta,
   aoFechar,
 }: {
   item: ItemVitrine;
-  numero: string;
   aberta: boolean;
   aoFechar: () => void;
 }) {
@@ -85,13 +83,6 @@ export function PedidoRapido({
     if (novos.nome) return refNome.current?.focus();
     if (novos.data) return refData.current?.focus();
 
-    // Qual botão foi apertado (Enter num campo = o primeiro, o principal)
-    const botao = (e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
-    if (numero && botao?.value !== "chat") {
-      window.open(linkWhatsapp(numero, mensagem), "_blank", "noopener,noreferrer");
-      aoFechar();
-      return;
-    }
     guardarRascunho(item.codigo, {
       nome: nome.trim(),
       pessoas,
@@ -100,6 +91,8 @@ export function PedidoRapido({
       interprete: interprete ?? undefined,
       mensagem,
     });
+    // Fecha o painel antes de sair: ao voltar para a página dela, ele não reaparece aberto
+    aoFechar();
     router.push(`/conversa?codigo=${encodeURIComponent(item.codigo)}`);
   }
 
@@ -112,27 +105,10 @@ export function PedidoRapido({
       titulo={T.pedidoTitulo}
       rotuloFechar={t.fechar}
       rodape={
-        <div className="flex flex-col items-center gap-1">
-          <button
-            type="submit"
-            form={ids.form}
-            value={numero ? "whatsapp" : "chat"}
-            className="botao botao-mata botao-grande w-full"
-          >
-            <MessageCircle className="size-6" aria-hidden />
-            {numero ? T.continuarWhats : T.continuarAqui}
-          </button>
-          {numero && (
-            <button
-              type="submit"
-              form={ids.form}
-              value="chat"
-              className="inline-flex min-h-11 items-center px-2 text-base font-bold text-urucum underline"
-            >
-              {t.conversarAqui}
-            </button>
-          )}
-        </div>
+        <button type="submit" form={ids.form} className="botao botao-mata botao-grande w-full">
+          <MessageCircle className="size-6" aria-hidden />
+          {T.continuarAqui}
+        </button>
       }
     >
       <form id={ids.form} noValidate onSubmit={continuar} className="flex flex-col gap-6">
@@ -301,7 +277,7 @@ export function PedidoRapido({
           <p className="whitespace-pre-line rounded-2xl rounded-br-md bg-mata-clara px-4 py-3 leading-snug text-tinta">
             {mensagem}
           </p>
-          <p className="text-base text-tinta-suave">{numero ? t.queroSub : t.queroSubSite}</p>
+          <p className="text-base text-tinta-suave">{t.queroSubSite}</p>
         </div>
       </form>
     </Folha>

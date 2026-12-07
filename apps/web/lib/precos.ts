@@ -8,7 +8,7 @@
 export const IDIOMAS_INTERPRETE = ["en", "es", "libras"] as const;
 export type IdiomaInterprete = (typeof IDIOMAS_INTERPRETE)[number];
 
-export const TAXA_SERVICO = 0.1; // exemplo: 10% sobre experiência + intérprete, paga pela turista
+export const TAXA_SERVICO = 0.15; // 15% sobre experiência + intérprete, paga por quem compra (turista ou empresa)
 export const HORA_INTERPRETE: Record<IdiomaInterprete, number> = { en: 40, es: 40, libras: 60 }; // R$ por hora, exemplo
 
 // Intérprete precisa de 48h de antecedência; a vaga expira 48h antes da experiência
@@ -38,6 +38,15 @@ export function calcularValor(
   const valorInterprete = interprete ? HORA_INTERPRETE[interprete] * horas : 0;
   const taxa = Math.round((experiencia + valorInterprete) * TAXA_SERVICO);
   return { experiencia, valorInterprete, horas, taxa, total: experiencia + valorInterprete + taxa };
+}
+
+// Parceiro que divulga (hotel, hostel, anfitrião de Airbnb): 5% da mesma base da taxa, só nas reservas
+// feitas pelo link ou QR dele e já realizadas. Sai da taxa de serviço: a turista não paga a mais e a
+// guardiã continua com 100%. Regras em docs/PARCEIROS.md.
+export const COMISSAO_PARCEIRO = 0.05;
+
+export function comissaoParceiro(valor: Pick<Valor, "experiencia" | "valorInterprete">): number {
+  return Math.round((valor.experiencia + valor.valorInterprete) * COMISSAO_PARCEIRO);
 }
 
 // Nome do idioma da intérprete, em português (painéis da guardiã e da intérprete)

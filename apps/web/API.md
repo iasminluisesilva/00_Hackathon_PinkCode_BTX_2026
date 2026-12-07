@@ -12,12 +12,12 @@ passa por estas rotas.
 | E2 → E3 | `POST /api/cadastro` | 5 respostas → nome, bairro, saber, resumo, história e experiência sugerida (com passos) |
 | E3 | `POST /api/traduzir` | Prévia em EN e ES do resumo, história, título e descrição, antes de publicar |
 | E3 → E4 | `POST /api/publicar` | Salva tudo traduzido (EN, ES) + o áudio da história + a foto |
-| T5/T6 | `POST /api/chat` | Chat simulado: mandar mensagem (texto ou áudio); a 1ª leva o pedido rápido |
-| T6/E6 | `GET /api/chat?pedido_id=...` ou `?turista=demo-sofia` | Conversa do chat simulado |
+| T5/T6 | `POST /api/chat` | Chat do app: mandar mensagem (texto ou áudio); a 1ª leva o pedido rápido |
+| T6/E6 | `GET /api/chat?pedido_id=...` ou `?turista=demo-sofia` | Conversa do chat do app |
 | E6 | `PATCH /api/pedidos/[id]` | Aceitar, recusar ou marcar como realizado |
 | E7 | `PATCH /api/experiencias/[id]` | Pausar ou voltar a experiência ao ar |
 | E8 | `PATCH /api/guardia/[codigo]` | Pergunta 6 (se vê empreendedora) ou tirar a página do ar |
-| — | `GET/POST /api/whatsapp` | Webhook da Meta (não é chamada pelo front) |
+| — | `GET/POST /api/whatsapp` | Webhook da Meta (desligado: desde 07/12 a conversa é só no app) |
 
 As telas (T0–T7, E0–E8) estão descritas em `TELAS.md`. Campos novos (passos, acessibilidade, mapa, data e
 necessidades do pedido, pergunta 6) precisam de `database/migracao_telas.sql` rodado no Supabase. Antes disso as
@@ -95,7 +95,7 @@ const form = new FormData();
 form.append("dados", JSON.stringify({
   ...sugestao,                 // o que veio de /api/cadastro, com os ajustes dela
   autorizou: true,             // checkbox de autorização da E1 (obrigatório)
-  telefone: "71999990000",     // opcional: identifica ela no WhatsApp (fica em tabela privada)
+  telefone: "71999990000",     // opcional: contato dela com a equipe (fica em tabela privada)
   acessibilidade: ["sem_degraus", "surdos"], // opcional: checklist da E3 (ACESSIBILIDADE em lib/tipos.ts)
   local_desc: "Curuzu, perto da igreja",     // opcional, só no_espaco_dela; vazio = o bairro (vira o pin do mapa)
   se_ve_empreendedora: "sim",                // opcional: pergunta 6 ("sim" | "mais_ou_menos" | "ainda_nao")
@@ -114,7 +114,7 @@ const r = await fetch("/api/publicar", { method: "POST", body: form }).then((r) 
 
 - Também aceita JSON puro (sem áudio) com os mesmos campos de `dados`.
 - Mesmo telefone publicado de novo **atualiza** a mulher (bom para ensaiar a demo) e troca a experiência.
-- `anfitria.codigo` (ex.: `"347"`) é o que vai no link do WhatsApp e no painel (`/guardia/painel?codigo=347`).
+- `anfitria.codigo` (ex.: `"347"`) é o que vai na mensagem do pedido e no painel (`/guardia/painel?codigo=347`).
 - Foto que não é imagem (ou SVG): `400`. Acima de 5 MB: `413`. Nada é gravado nesses casos.
 
 ## T1–T4 · Vitrine e página dela (direto no Supabase)
@@ -145,18 +145,17 @@ Depois da migração a vitrine também traz `lat`, `lng`, `acessibilidade` e `pa
 
 ## T4 → T5 · Botão "Quero viver essa experiência"
 
+O botão abre a folha do pedido rápido (T5: nome, data, pessoas, necessidades, intérprete) e leva para
+`/conversa?codigo=...`, o chat do app. Os dados passam pelo `sessionStorage`, nunca pela URL. A mensagem
+pronta leva o `#codigo` **da mulher** (`#012`):
+
 ```ts
 const texto = `Hi! I want: ${item[`titulo_${lang}`] ?? item.titulo_pt} (#${item.codigo})`;
-const href = `https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER}?text=${encodeURIComponent(texto)}`;
 ```
 
-O `#codigo` é o **da mulher** (`#012`). O bot abre o pedido para a experiência publicada dela.
-O número dela nunca aparece: o botão abre sempre o número da plataforma.
+Desde 07/12 a conversa fica só no app: o botão não abre mais o WhatsApp.
 
-Sem `NEXT_PUBLIC_WHATSAPP_NUMBER`, o botão abre a folha do pedido rápido (T5: nome, data, pessoas, necessidades)
-e leva para `/conversa?codigo=...`. Os dados passam pelo `sessionStorage`, nunca pela URL.
-
-## T6 · Chat simulado (plano B)
+## T6 · Chat do app
 
 ```ts
 // turista começa a conversa
@@ -168,7 +167,7 @@ const r = await fetch("/api/chat", {
 // opcionais na 1ª mensagem (pedido rápido da T5): pessoas: 4, data_desejada: "2026-12-12",
 // necessidades: "uso cadeira de rodas"   (data e necessidades só são salvas depois da migração)
 // → { status: "ok", pedido, mensagem, novoPedido: true }
-//   pedido: { id, turista_nome, idioma_turista, pessoas, status, canal: "simulado",
+//   pedido: { id, turista_nome, idioma_turista, pessoas, status, canal: "simulado" (= chat do app),
 //             experiencia: { titulo_pt, ... }, anfitria: { codigo, nome } }   (sem telefone)
 
 // continuar (turista ou anfitriã)
@@ -181,7 +180,7 @@ const { pedido, mensagens } = await fetch(`/api/chat?pedido_id=${id}`).then((r) 
 // mensagem: { direcao, tipo: "texto"|"audio", idioma_original, texto_original, texto_traduzido, transcricao, criado_em }
 ```
 
-- Nada do chat simulado sai para o WhatsApp.
+- Nada do chat sai para o WhatsApp. A anfitriã responde pelo painel (E6), com o mesmo `POST /api/chat`.
 - Status `422` com `{ status: "sem_pedido" | "sem_conteudo", motivo }` quando não deu para entregar
   (ex.: código que não existe).
 - **Tempo real:** `pedidos` e `mensagens` não são públicos, então não dá para assinar pelo Supabase.

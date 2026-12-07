@@ -22,6 +22,6 @@ async function Conteudo({ params }: { params: Promise<{ codigo: string }> }) {
   const { codigo } = await params;
   const item = await buscarAnfitria(decodeURIComponent(codigo));
   if (!item) notFound();
-  // Número da plataforma no WhatsApp. Vazio: o pedido continua no chat do site (/conversa).
-  return <PaginaDela item={item} numero={process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? ""} />;
+  // A conversa com ela acontece no app (/conversa), não no WhatsApp
+  return <PaginaDela item={item} />;
 }

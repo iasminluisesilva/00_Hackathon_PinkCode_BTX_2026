@@ -132,7 +132,7 @@ export type Traducao = { idioma_original: string; traducao: string };
 
 export async function traduzirComIa(texto: string, para: Idioma): Promise<Traducao> {
   const r = await pedirJson<Traducao>(
-    `Você traduz mensagens de WhatsApp entre turistas e mulheres de Salvador.
+    `Você traduz mensagens de chat entre turistas e mulheres de Salvador.
 Detecte o idioma do texto e traduza para ${NOMES[para]}, de forma natural e calorosa.
 Mantenha emojis, nomes, números, horários e o código "#123" como estão. Não acrescente nada.
 Se o texto já estiver em ${NOMES[para]}, devolva igual.

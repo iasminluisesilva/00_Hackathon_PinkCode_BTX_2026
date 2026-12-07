@@ -6,7 +6,7 @@ Hackathon BTX26: Elas em Campo · versão de 06/12, 22h · referência: Airbnb E
 não se reconhecem como empreendedoras. Sem reconhecimento nem renda, o saber deixa de ser passado adiante.
 
 **Dois lados do app**
-- **Turista:** procura experiências (lista ou mapa), filtra (inclusive por acessibilidade), conhece a história da mulher e chama no WhatsApp.
+- **Turista:** procura experiências (lista ou mapa), filtra (inclusive por acessibilidade), conhece a história da mulher e conversa com ela no app.
 - **Guardiã do saber:** conta a história por áudio, recebe a experiência pronta para vender, publica e acompanha pedidos e renda.
 
 Prioridade: **P0** = demo não existe sem · **P1** = fazer se o P0 estiver pronto · **P2** = só se sobrar tempo.
@@ -21,7 +21,7 @@ Congelar funcionalidades segunda às 10h.
                         ↕
                    [T2 Filtros]
                         ↓ toca no card
-                   [T4 Experiência] → [T5 Pedido rápido] → WhatsApp (ou T6 Conversa, plano B)
+                   [T4 Experiência] → [T5 Pedido rápido] → [T6 Conversa no app]
 Barra inferior: Explorar · Salvas · Conversas
 ```
 
@@ -88,21 +88,22 @@ De cima para baixo:
 - Botão 🔊 **Ouvir** no topo: lê a página em voz alta
 
 ### T5 · Pedido rápido (P1, painel que sobe de baixo)
-Antes de abrir o WhatsApp:
+Antes de abrir a conversa:
 - Seu nome
 - Data que você prefere
 - Quantas pessoas
 - Alguma necessidade de acessibilidade? (texto livre, opcional)
-- Botão **Continuar no WhatsApp** → abre o número da plataforma com a mensagem pronta:
+- Botão **Continuar para a conversa** → abre a T6 com a mensagem pronta:
   `Hi! I want: Cozinha de avó (#012) · 4 people · Dec 12 · wheelchair user`
-- Sem T5 (se não der tempo): o botão da T4 abre o WhatsApp direto, só com título e código
+- Desde 07/12 a conversa fica só no app (antes, o botão abria o WhatsApp da plataforma)
 
-### T6 · Conversas · chat simulado (P0, plano B)
+### T6 · Conversas · chat no app (P0)
 - Lista de conversas (na demo, uma)
 - Mensagens no idioma da turista; tocar em "ver original" mostra o português
 - Áudio com a transcrição embaixo (legenda)
 - Campo de texto + botão de gravar
-- **Modo pitch (`/pitch`):** a mesma conversa em dois celulares com cara de WhatsApp, lado a lado,
+- A turista vê só o lado dela; a anfitriã lê em português e responde pelo painel (E6)
+- **Modo pitch (`/pitch`):** a conversa do app vista pelos dois lados, em dois celulares,
   para a apresentação. `/pitch?codigo=012` começa do zero; "Frases prontas" embaixo de cada celular
   põem a frase no campo (quem apresenta só toca em enviar)
 

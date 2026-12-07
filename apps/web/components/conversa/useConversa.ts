@@ -5,7 +5,7 @@ import type { Gravacao } from "@/components/cadastro/useGravador";
 import { limparRascunho, registrarConversa, useRascunho } from "@/lib/conversas-locais";
 import type { Idioma, ItemVitrine, Mensagem, Pedido, Saber } from "@/lib/tipos";
 
-// Lógica da conversa simulada (plano B), sem visual: carrega, pergunta por novidades a cada 2 s e
+// Lógica da conversa do app, sem visual: carrega, pergunta por novidades a cada 2 s e
 // envia texto ou áudio pela /api/chat. Usada pela /conversa e pelo modo pitch (/pitch).
 
 export type Papel = "turista" | "anfitria";

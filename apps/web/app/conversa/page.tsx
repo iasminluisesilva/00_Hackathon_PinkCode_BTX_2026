@@ -7,9 +7,9 @@ import { buscarAnfitria } from "@/lib/vitrine";
 
 export const metadata: Metadata = { title: "Conversa" };
 
-// T6 · Chat simulado (plano B)
+// T6 · Conversa no app (a turista; a anfitriã responde pelo painel, em /guardia/pedidos)
 //   /conversa                → conversa de exemplo da Sofía com a Dona Cida (seed)
-//   /conversa?codigo=012     → turista começa uma conversa com ela (T5 sem WhatsApp). O nome, as
+//   /conversa?codigo=012     → turista começa uma conversa com ela (depois do T5). O nome, as
 //                              pessoas, a data, as necessidades e a mensagem pronta do pedido rápido
 //                              vêm pelo sessionStorage da aba (lib/conversas-locais.ts), não pela URL.
 //   /conversa?pedido=<id>    → uma conversa já aberta (lista em /conversas)

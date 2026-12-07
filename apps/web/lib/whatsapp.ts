@@ -2,7 +2,8 @@ import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { variantesTelefone } from "./telefone";
 
-// WhatsApp Cloud API (Meta)
+// WhatsApp Cloud API (Meta). Desligado desde 07/12 (a conversa é só no app): sem WHATSAPP_TOKEN,
+// whatsappConfigurado() dá false e nada é enviado.
 const graph = () => `https://graph.facebook.com/${process.env.GRAPH_VERSION || "v23.0"}`;
 const auth = () => ({ Authorization: `Bearer ${process.env.WHATSAPP_TOKEN}` });
 

@@ -3,10 +3,6 @@ import type { IdiomaInterprete } from "@/lib/precos";
 import type { Idioma } from "@/lib/tipos";
 import { TEXTOS } from "./textos";
 
-export function linkWhatsapp(numero: string, mensagem: string) {
-  return `https://wa.me/${numero.replace(/\D/g, "")}?text=${encodeURIComponent(mensagem)}`;
-}
-
 // Hoje (ou daqui a `dias` dias) no fuso do aparelho, no formato do <input type="date"> (YYYY-MM-DD)
 export function hojeISO(dias = 0): string {
   const d = new Date();
@@ -37,7 +33,7 @@ export function montarMensagem(p: {
   necessidades?: string;
   interprete?: IdiomaInterprete | null;
 }): string {
-  const partes = [UI[p.lang].mensagemWhats(p.titulo, p.codigo), TEXTOS[p.lang].pessoas(p.pessoas)];
+  const partes = [UI[p.lang].mensagemPedido(p.titulo, p.codigo), TEXTOS[p.lang].pessoas(p.pessoas)];
   if (p.data) partes.push(formatarData(p.data, p.lang));
   if (p.interprete) partes.push(TEXTOS[p.lang].comInterprete[p.interprete]);
   const necessidades = p.necessidades?.replace(/\s+/g, " ").trim();

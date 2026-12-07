@@ -6,7 +6,8 @@ import { idiomaInterprete } from "@/lib/precos";
 
 export const maxDuration = 60;
 
-// Plano B (T3): chat simulado com a mesma lógica do WhatsApp. Nada sai para o WhatsApp.
+// Chat do app: desde 07/12 é aqui que a conversa acontece (turista em /conversa, anfitriã no painel).
+// Nada sai para o WhatsApp.
 //
 // GET  /api/chat?pedido_id=...   → { pedido, mensagens }
 // GET  /api/chat?turista=demo-sofia → conversa aberta dessa turista simulada (a do seed abre a T3 com conteúdo)

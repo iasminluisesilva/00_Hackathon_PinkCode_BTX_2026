@@ -7,7 +7,7 @@ create extension if not exists "pgcrypto";
 -- Mulheres (guardiãs do saber) --------------------------------------------
 create table if not exists anfitrias (
   id                    uuid primary key default gen_random_uuid(),
-  codigo                text unique not null,        -- ex.: '012', vai no texto do link do WhatsApp
+  codigo                text unique not null,        -- ex.: '012', vai na mensagem do pedido
   nome                  text not null,
   bairro                text,
   saber                 text not null,               -- ver data/categorias.json
@@ -32,7 +32,7 @@ create table if not exists anfitrias (
 -- Sem política de leitura: só o back (service role) acessa.
 create table if not exists anfitrias_privado (
   anfitria_id         uuid primary key references anfitrias(id) on delete cascade,
-  telefone            text unique not null,          -- só dígitos: 5571999999999 (identifica no WhatsApp)
+  telefone            text unique not null,          -- só dígitos: 5571999999999 (contato da equipe)
   respostas_cadastro  jsonb,                         -- respostas brutas das 5 perguntas
   criado_em           timestamptz default now()
 );
@@ -56,12 +56,12 @@ create table if not exists experiencias (
   criado_em      timestamptz default now()
 );
 
--- Pedidos e conversas (WhatsApp traduzido) --------------------------------
+-- Pedidos e conversas (chat traduzido no app) ----------------------------
 create table if not exists pedidos (
   id               uuid primary key default gen_random_uuid(),
   experiencia_id   uuid references experiencias(id),
   turista_nome     text,
-  turista_tel      text,                             -- WhatsApp: só dígitos · chat simulado: 'demo-...'
+  turista_tel      text,                             -- chat do app: 'demo-...' · WhatsApp (desligado): dígitos
   idioma_turista   text,                             -- pt | en | es
   pessoas          integer,
   valor_total      numeric(10,2),                    -- para o painel de impacto

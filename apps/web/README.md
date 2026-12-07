@@ -23,7 +23,7 @@ Abre em http://localhost:3000. Com o `.env.local` vazio o site já funciona com 
 | --- | --- | --- |
 | `/` | T0 boas-vindas + T1 Explorar (lista, T2 filtros, T3 mapa) | turista |
 | `/ela/012` | T4 página da experiência + T5 pedido rápido | turista |
-| `/conversa` e `/conversas` | T6 conversa traduzida (chat simulado, plano B do WhatsApp) | turista |
+| `/conversa` e `/conversas` | T6 conversa traduzida, no app | turista |
 | `/salvas` | T7 experiências salvas no aparelho | turista |
 | `/conte` | E1 a E4: conte sua história → sua experiência → publicada | guardiã |
 | `/guardia` | E0 entrar (na demo: escolher o perfil) | guardiã |
@@ -39,7 +39,7 @@ Abre em http://localhost:3000. Com o `.env.local` vazio o site já funciona com 
 ```
 app/             páginas (uma pasta por endereço) e app/api (rotas do back)
 components/      peças de cada tela: explorar/, cadastro/, conversa/, guardia/, experiencia/, salvas/
-lib/             lógica: supabase, vitrine, ia (OpenAI), traducao (DeepL), whatsapp, textos e i18n (PT/EN/ES)
+lib/             lógica: supabase, vitrine, ia (OpenAI), traducao (DeepL), whatsapp (desligado), textos e i18n (PT/EN/ES)
 TELAS.md         todas as telas e o fluxo de navegação
 API.md           as rotas de API, com exemplos
 ```
@@ -51,7 +51,7 @@ API.md           as rotas de API, com exemplos
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` | O site mostra só as 3 mulheres de exemplo e nada é salvo |
 | `DEEPL_API_KEY` | Tradução pela OpenAI; sem nenhuma das duas, o texto fica em português |
 | `OPENAI_API_KEY` | O cadastro devolve sempre a Dona Cida de exemplo e o áudio não vira texto |
-| `NEXT_PUBLIC_WHATSAPP_NUMBER` e `WHATSAPP_*` | O botão "Quero viver essa experiência" abre o chat simulado em vez do WhatsApp |
+| `WHATSAPP_*` | Nada muda: desde 07/12 a conversa é só no app e o webhook `/api/whatsapp` fica desligado |
 
 Chave nova na Vercel só vale depois de um **Redeploy**. Passo a passo completo: `apps/bot/PASSO_A_PASSO.md`.
 

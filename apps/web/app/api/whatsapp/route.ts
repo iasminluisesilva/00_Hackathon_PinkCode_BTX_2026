@@ -5,6 +5,9 @@ import { assinaturaValida, enviarTexto, whatsappConfigurado } from "@/lib/whatsa
 
 export const maxDuration = 60;
 
+// Webhook do WhatsApp (Meta). Desligado desde 07/12: a conversa acontece só no app (/api/chat).
+// Fica guardado caso um dia volte; sem as chaves WHATSAPP_* ele não faz nada.
+
 // Verificação do webhook pela Meta
 export async function GET(req: NextRequest) {
   await connection();

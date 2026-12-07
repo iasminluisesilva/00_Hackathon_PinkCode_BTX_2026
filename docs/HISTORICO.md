@@ -34,6 +34,31 @@ O resto é histórico. Os PDFs das fases antigas ficam fora do repositório, na 
 | Telas | A1, A2, T1, T2, T3 | T0 a T7 e E0 a E8 |
 | Guardiã | Só cadastro | Cadastro + painel, pedidos, experiências e perfil |
 | Acessibilidade | Do site | Do site + filtro de experiências acessíveis |
+| Conversa | Pelo WhatsApp da plataforma (chat simulado só como plano B) | Só no app, desde 07/12: a turista em `/conversa`, a guardiã responde pelo painel |
+
+## 07/12: a conversa ficou só no app
+
+A turista faz o pedido e conversa dentro do Conectaê; a guardiã lê e responde pelo painel. A tradução continua
+igual (texto e áudio). O WhatsApp da plataforma saiu: o código ficou guardado, desligado.
+
+**O que ainda fala de WhatsApp e precisa de ajuste à mão nos PDFs:**
+
+| PDF | Onde | Trocar por |
+| --- | --- | --- |
+| Business Model Canvas | Custos: "Nuvem, IA e WhatsApp (por uso)" · Canais: "WhatsApp" · Recursos: "App e bot de WhatsApp" | "Nuvem e IA (por uso)" · "Chat do app" · "App com chat traduzido" |
+| Modelagem de Negócio | pp. 5 a 8, 11, 12, 15 e 18, incluindo o custo de R$ 0,035 por mensagem (p. 6) e a fonte AiSensy (p. 18) | Conversa no app; tirar o custo por mensagem e a fonte |
+| Fundamentação | pp. 4 a 7 | Conversa no app |
+| Requisitos | pp. 1 a 3 | Já está desatualizado (as telas valem por `apps/web/TELAS.md`) |
+
+**Para o pitch:**
+
+- A turista não precisa de conta nem de número: pede e já conversa.
+- A guardiã vê pedidos e conversas no mesmo painel, com a resposta traduzida para o idioma da turista.
+- Sem custo por mensagem da Meta e sem a janela de 24h do WhatsApp.
+- O que perdemos (se a banca perguntar): ela ainda não recebe aviso de mensagem nova; vê quando abre o painel.
+
+**O WhatsApp continua em outros lugares** (não é a conversa): login da guardiã com código pelo número, botão
+"Compartilhar no WhatsApp", aviso de trabalho para intérpretes e o check-in dos hotéis em `PARCEIROS.md`.
 
 ## Números: conferir antes de pôr no slide
 

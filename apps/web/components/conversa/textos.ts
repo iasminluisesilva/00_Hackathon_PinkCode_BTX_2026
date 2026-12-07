@@ -1,7 +1,7 @@
 import type { Idioma } from "@/lib/tipos";
 
 // Textos de cada tela do chat, no idioma de quem está olhando para ela.
-// Usados pela conversa simulada (/conversa) e pelo modo pitch (/pitch).
+// Usados pela conversa do app (/conversa) e pelo modo pitch (/pitch).
 
 export const LINGUA: Record<Idioma, Record<string, string>> = {
   pt: { pt: "português", en: "inglês", es: "espanhol" },
@@ -34,10 +34,6 @@ export const CHAT = {
       "Quando a turista escrever, a mensagem chega aqui em português.",
     esperando: "Espere a turista mandar a primeira mensagem.",
     seuNome: "Seu nome (opcional)",
-    // Modo pitch (celular com cara de WhatsApp)
-    hoje: "Hoje",
-    lida: "Lida",
-    aviso: "O Conectaê traduz esta conversa. Escreva ou mande áudio em português.",
   },
   en: {
     fala: (l: string) => `speaks ${l}`,
@@ -63,9 +59,6 @@ export const CHAT = {
       "When the traveler writes, the message arrives here in Portuguese.",
     esperando: "Wait for the traveler to send the first message.",
     seuNome: "Your name (optional)",
-    hoje: "Today",
-    lida: "Read",
-    aviso: "Conectaê translates this chat. Write or send voice notes in English.",
   },
   es: {
     fala: (l: string) => `habla ${l}`,
@@ -91,9 +84,6 @@ export const CHAT = {
       "Cuando la turista escriba, el mensaje llega aquí en portugués.",
     esperando: "Espera a que la turista mande el primer mensaje.",
     seuNome: "Tu nombre (opcional)",
-    hoje: "Hoy",
-    lida: "Leído",
-    aviso: "Conectaê traduce esta conversación. Escribe o manda audios en español.",
   },
 } satisfies Record<Idioma, Record<string, unknown>>;
 

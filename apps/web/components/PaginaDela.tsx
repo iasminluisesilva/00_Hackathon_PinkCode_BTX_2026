@@ -28,9 +28,6 @@ import { PlayerHistoria } from "./PlayerHistoria";
 import { usePreferencias } from "./Preferencias";
 import { Retrato } from "./Retrato";
 
-// Continua exportado daqui: outras telas montam o link do WhatsApp com ele
-export { linkWhatsapp } from "./experiencia/mensagem";
-
 // Leaflet lê window ao carregar: o mapa só existe no navegador
 const MapaPequeno = dynamic(() => import("./experiencia/MapaPequeno"), {
   ssr: false,
@@ -42,7 +39,7 @@ const MapaPequeno = dynamic(() => import("./experiencia/MapaPequeno"), {
 // O que você vai viver · Onde · Acessibilidade · Idiomas · Bom saber · barra de reserva (abre a T5).
 // Celular: barra de reserva fixa embaixo. Computador: ilustração larga e duas colunas, com o
 // cartão de reserva fixo (sticky) à direita.
-export function PaginaDela({ item, numero }: { item: ItemVitrine; numero: string }) {
+export function PaginaDela({ item }: { item: ItemVitrine }) {
   const { lang, t } = usePreferencias();
   const T = TEXTOS[lang];
   const [pedidoAberto, setPedidoAberto] = useState(false);
@@ -301,7 +298,7 @@ export function PaginaDela({ item, numero }: { item: ItemVitrine; numero: string
                 )}
               </div>
               <BotaoQuero rotulo={t.quero} onClick={abrirPedido} />
-              <p className="text-center text-base text-tinta-suave">{numero ? t.queroSub : t.queroSubSite}</p>
+              <p className="text-center text-base text-tinta-suave">{t.queroSubSite}</p>
             </div>
           </aside>
         </div>
@@ -315,7 +312,7 @@ export function PaginaDela({ item, numero }: { item: ItemVitrine; numero: string
         </div>
       </div>
 
-      <PedidoRapido item={item} numero={numero} aberta={pedidoAberto} aoFechar={() => setPedidoAberto(false)} />
+      <PedidoRapido item={item} aberta={pedidoAberto} aoFechar={() => setPedidoAberto(false)} />
     </>
   );
 }

@@ -57,8 +57,7 @@ const pt = {
   necessidades: "Alguma necessidade de acessibilidade?",
   necessidadesDica: "Por exemplo: uso cadeira de rodas, sou surda, preciso de pausas.",
   previa: "A mensagem vai assim:",
-  continuarWhats: "Continuar no WhatsApp",
-  continuarAqui: "Continuar a conversa aqui",
+  continuarAqui: "Continuar para a conversa",
 
   // R2 · Como vocês vão conversar? · R3 · Valor (RESERVA_E_INTERPRETES.md)
   conversar: "Como vocês vão conversar?",
@@ -145,8 +144,7 @@ export const TEXTOS: Record<Idioma, TextosExperiencia> = {
     necessidades: "Any accessibility needs?",
     necessidadesDica: "For example: I use a wheelchair, I'm deaf, I need breaks.",
     previa: "Your message will read:",
-    continuarWhats: "Continue on WhatsApp",
-    continuarAqui: "Continue the chat here",
+    continuarAqui: "Continue to the chat",
 
     conversar: "How will you talk?",
     porApp: "Translation in the app",
@@ -225,8 +223,7 @@ export const TEXTOS: Record<Idioma, TextosExperiencia> = {
     necessidades: "¿Alguna necesidad de accesibilidad?",
     necessidadesDica: "Por ejemplo: uso silla de ruedas, soy sorda, necesito pausas.",
     previa: "Tu mensaje quedará así:",
-    continuarWhats: "Continuar en WhatsApp",
-    continuarAqui: "Continuar la conversación aquí",
+    continuarAqui: "Continuar a la conversación",
 
     conversar: "¿Cómo van a conversar?",
     porApp: "Traducción en la app",

@@ -44,14 +44,12 @@ select id, 'no_espaco_dela',
 from anfitrias where codigo = '030'
   and not exists (select 1 from experiencias e where e.anfitria_id = anfitrias.id);
 
--- Telefone da Dona Cida (fictício). Para a demo com WhatsApp real, troque pelo celular da "anfitriã":
---   update anfitrias_privado set telefone = '5571XXXXXXXXX'
---   where anfitria_id = (select id from anfitrias where codigo = '012');
+-- Telefone da Dona Cida (fictício). Não aparece no site: desde 07/12 a conversa é só no app.
 insert into anfitrias_privado (anfitria_id, telefone)
 select id, '5571000000012' from anfitrias where codigo = '012'
 on conflict (anfitria_id) do nothing;
 
--- Conversa de exemplo no chat simulado (T3 abre com conteúdo) ---------------
+-- Conversa de exemplo no chat do app (a T6 abre com conteúdo) ---------------
 insert into pedidos (experiencia_id, turista_nome, turista_tel, idioma_turista, pessoas)
 select e.id, 'Sofía', 'demo-sofia', 'es', 6
 from experiencias e join anfitrias a on a.id = e.anfitria_id

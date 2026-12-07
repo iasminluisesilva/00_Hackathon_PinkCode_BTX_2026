@@ -31,7 +31,9 @@ import {
 
 export type { Inicio } from "./useConversa";
 
-// T3 · Chat simulado (plano B): a mesma conversa do WhatsApp, vista pelos dois lados
+// T6 · Conversa no app (desde 07/12 a conversa fica só aqui, não no WhatsApp). A turista escreve no
+// idioma dela; a anfitriã lê em português e responde pelo painel dela (/guardia/pedidos/<id>).
+// Os dois lados juntos, para a apresentação, ficam no /pitch.
 export function Conversa({ inicio }: { inicio: Inicio }) {
   const { lang, t } = usePreferencias();
   const {
@@ -48,7 +50,6 @@ export function Conversa({ inicio }: { inicio: Inicio }) {
     nomeTurista,
     setNomeTurista,
   } = useConversa(inicio);
-  const [lado, setLado] = useState<Papel>("turista");
 
   if (estado === "carregando") return <ConversaEsqueleto />;
   if (estado === "erro") {
@@ -81,10 +82,6 @@ export function Conversa({ inicio }: { inicio: Inicio }) {
   const item = inicio.tipo === "nova" ? inicio.item : null;
   const nomeAnfitria = dados?.pedido.anfitria.nome ?? item?.nome ?? "";
   const codigo = dados?.pedido.anfitria.codigo ?? item?.codigo ?? "";
-  const nomeT =
-    dados?.pedido.turista_nome ||
-    nomeTurista.trim() ||
-    t.turista.charAt(0).toUpperCase() + t.turista.slice(1);
   const idiomaTurista: Idioma = dados?.pedido.idioma_turista ?? lang;
   const titulo = dados
     ? (dados.pedido.experiencia[`titulo_${lang}` as const] ??
@@ -93,33 +90,9 @@ export function Conversa({ inicio }: { inicio: Inicio }) {
       ? campo(item, "titulo", lang)
       : "";
   const status = dados?.pedido.status;
-  const mensagens = dados?.mensagens ?? [];
-
-  const telas: {
-    papel: Papel;
-    nome: string;
-    idioma: Idioma;
-    outra: string;
-    outraIdioma: Idioma;
-  }[] = [
-    {
-      papel: "turista",
-      nome: nomeT,
-      idioma: idiomaTurista,
-      outra: nomeAnfitria,
-      outraIdioma: "pt",
-    },
-    {
-      papel: "anfitria",
-      nome: nomeAnfitria,
-      idioma: "pt",
-      outra: nomeT,
-      outraIdioma: idiomaTurista,
-    },
-  ];
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 pb-16 pt-4 sm:px-6">
+    <div className="mx-auto w-full max-w-3xl px-4 pb-16 pt-4 sm:px-6">
       {codigo && (
         <Link
           href={`/ela/${codigo}`}
@@ -137,10 +110,12 @@ export function Conversa({ inicio }: { inicio: Inicio }) {
         <p className="max-w-2xl text-pretty text-lg text-tinta-suave">
           {t.conversaSub}
         </p>
-        <p className="flex w-fit items-start gap-2 rounded-2xl bg-mata-clara px-4 py-2 text-base font-medium text-mata">
-          <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
-          {t.simulacao}
-        </p>
+        {nomeAnfitria && (
+          <p className="flex w-fit items-start gap-2 rounded-2xl bg-mata-clara px-4 py-2 text-base font-medium text-mata">
+            <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
+            {t.conversaAviso(nomeAnfitria)}
+          </p>
+        )}
       </header>
 
       {/* O pedido */}
@@ -172,72 +147,34 @@ export function Conversa({ inicio }: { inicio: Inicio }) {
         </div>
       )}
 
-      {/* Celular: escolhe de quem é a tela. Computador: as duas lado a lado. */}
-      <div className="mt-6 flex flex-wrap items-center gap-3 lg:hidden">
-        <span className="font-bold text-tinta">{t.verLado}</span>
-        <div
-          role="group"
-          aria-label={t.verLado}
-          className="flex rounded-full bg-tinta/[0.07] p-1"
-        >
-          {telas.map((tela) => (
-            <button
-              key={tela.papel}
-              type="button"
-              aria-pressed={lado === tela.papel}
-              onClick={() => setLado(tela.papel)}
-              className={`min-h-11 rounded-full px-4 font-bold transition-colors ${
-                lado === tela.papel
-                  ? "bg-tinta text-areia"
-                  : "text-tinta hover:bg-tinta/[0.08]"
-              }`}
-            >
-              {tela.nome}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="mt-4 grid gap-6 lg:mt-8 lg:grid-cols-2">
-        {telas.map((tela) => (
-          <div
-            key={tela.papel}
-            className={`${lado === tela.papel ? "flex" : "hidden"} min-w-0 flex-col gap-3 lg:flex`}
-          >
-            <p className="flex flex-wrap items-center gap-2 text-base font-bold text-tinta">
-              <span className="rounded-full bg-tinta/[0.07] px-3 py-0.5 uppercase tracking-[0.06em]">
-                {tela.papel === "turista" ? t.turista : t.anfitria}
-              </span>
-              {t.veEm(tela.nome, LINGUA[lang][tela.idioma])}
-            </p>
-            <Tela
-              papel={tela.papel}
-              idioma={tela.idioma}
-              outra={tela.outra}
-              outraIdioma={tela.outraIdioma}
-              mensagens={mensagens}
-              pendentes={pendentes.filter((p) => p.papel === tela.papel)}
-              podeEscrever={tela.papel === "turista" || Boolean(pedidoId)}
-              pedirNome={tela.papel === "turista" && !pedidoId}
-              nomeTurista={nomeTurista}
-              setNomeTurista={setNomeTurista}
-              textoInicial={
-                tela.papel === "turista" && !pedidoId && item
-                  ? (rascunho?.mensagem ?? t.mensagemWhats(titulo, codigo))
-                  : ""
-              }
-              enviar={(texto, audio) => enviar(tela.papel, texto, audio)}
-              reenviar={reenviar}
-              apagar={apagar}
-            />
-          </div>
-        ))}
+      <div className="mt-6">
+        <Tela
+          papel="turista"
+          idioma={idiomaTurista}
+          outra={nomeAnfitria}
+          outraIdioma="pt"
+          mensagens={dados?.mensagens ?? []}
+          pendentes={pendentes.filter((p) => p.papel === "turista")}
+          podeEscrever
+          pedirNome={!pedidoId}
+          nomeTurista={nomeTurista}
+          setNomeTurista={setNomeTurista}
+          textoInicial={
+            !pedidoId && item
+              ? (rascunho?.mensagem ?? t.mensagemPedido(titulo, codigo))
+              : ""
+          }
+          enviar={(texto, audio) => enviar("turista", texto, audio)}
+          reenviar={reenviar}
+          apagar={apagar}
+        />
       </div>
     </div>
   );
 }
 
-function Tela({
+// Uma tela de chat (a de quem está olhando). Também usada dentro dos celulares do /pitch.
+export function Tela({
   papel,
   idioma,
   outra,
@@ -252,6 +189,8 @@ function Tela({
   enviar,
   reenviar,
   apagar,
+  chaveTexto = "",
+  className = "cartao h-[68dvh] min-h-[26rem] lg:h-[38rem]",
 }: {
   papel: Papel;
   idioma: Idioma;
@@ -267,6 +206,9 @@ function Tela({
   enviar: (texto: string, audio?: Gravacao) => void;
   reenviar: (p: Pendente) => void;
   apagar: (id: string) => void;
+  // Muda quando alguém põe um texto novo no campo (frases prontas do /pitch): o campo recomeça com ele
+  chaveTexto?: string | number;
+  className?: string;
 }) {
   const C = CHAT[idioma];
   const lista = useRef<HTMLOListElement>(null);
@@ -282,7 +224,7 @@ function Tela({
     <section
       aria-label={`${C.rotulo(outra)}`}
       lang={LOCALE[idioma]}
-      className="cartao flex h-[68dvh] min-h-[26rem] flex-col overflow-hidden p-0 lg:h-[38rem]"
+      className={`flex flex-col overflow-hidden p-0 ${className}`}
     >
       <header className="escuro flex items-center gap-3 bg-tinta px-4 py-3 text-areia">
         <span
@@ -382,7 +324,7 @@ function Tela({
       </div>
 
       <Compositor
-        key={textoInicial}
+        key={`${chaveTexto}|${textoInicial}`}
         papel={papel}
         outra={outra}
         C={C}

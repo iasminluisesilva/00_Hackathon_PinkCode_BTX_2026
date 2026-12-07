@@ -100,7 +100,7 @@ export type Pedido = {
   valor_total?: number | null; // E6: valor recebido quando ela marca como realizada
   status: StatusPedido;
   criado_em: string;
-  canal: Canal; // calculado: turista com telefone de verdade = whatsapp
+  canal: Canal; // calculado: "simulado" = chat do app (o normal desde 07/12); telefone de verdade = whatsapp (desligado)
   experiencia: { titulo_pt: string; titulo_en: string | null; titulo_es: string | null; anfitria_id: string };
   anfitria: { codigo: string; nome: string };
 };

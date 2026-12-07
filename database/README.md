@@ -32,7 +32,7 @@ erDiagram
     pedidos ||--o{ mensagens : conversa
 
     anfitrias { uuid id PK
-      text codigo UK "vai no link do WhatsApp"
+      text codigo UK "vai na mensagem do pedido"
       text nome
       text saber
       text historia_audio_url
@@ -69,10 +69,10 @@ erDiagram
 | Tabela | Para quê | Telas |
 | --- | --- | --- |
 | `anfitrias` | Perfil público: nome, bairro, saber, foto, **áudio e texto da história** em PT/EN/ES | T1, T4 |
-| `anfitrias_privado` | Telefone (identifica ela no WhatsApp) e respostas brutas do cadastro. Só o back lê | bot |
+| `anfitrias_privado` | Telefone dela (opcional, contato da equipe) e respostas brutas do cadastro. Só o back lê | nenhuma (só o back) |
 | `experiencias` | O que a turista contrata: título, descrição, onde, duração, preço, acessibilidade | T1–T4, E3, E7 |
-| `pedidos` | Uma turista pedindo uma experiência. `turista_tel = demo-...` é o chat simulado | T5, T6, E6, bot |
-| `mensagens` | Conversa: original, tradução, transcrição do áudio, ids do WhatsApp | T6, E6, bot |
+| `pedidos` | Uma turista pedindo uma experiência. `turista_tel = demo-...`: a turista do chat do app, sem telefone | T5, T6, E6 |
+| `mensagens` | Conversa: original, tradução, transcrição do áudio (as colunas `wa_*` são do WhatsApp, desligado) | T6, E6 |
 | `vitrine` (view) | Mulher + experiência publicada, numa linha só | T1–T4 |
 | `impacto` (view) | Histórias registradas, mulheres ativas, renda gerada (+ % de empreendedoras depois da migração) | `/impacto` |
 
@@ -80,16 +80,16 @@ Saberes e `onde` válidos: `data/categorias.json` (no código: `SABERES` e `ONDE
 
 ## Decisões
 
-- **Código na mulher** (`#012`). O link do WhatsApp leva o código dela; o bot abre o pedido para a
-  experiência publicada mais recente. Uma experiência publicada por mulher (publicar de novo troca).
+- **Código na mulher** (`#012`). A primeira mensagem do chat leva o código dela; o back abre o pedido
+  para a experiência publicada mais recente. Uma experiência publicada por mulher (publicar de novo troca).
 - **Telefone fora da tabela pública.** O front lê `anfitrias` com a chave pública, então o telefone fica
-  em `anfitrias_privado`, sem política de leitura. O botão do site nunca expõe o número dela.
+  em `anfitrias_privado`, sem política de leitura. O site e o chat nunca mostram o número dela.
 - **Traduções salvas** (`_pt`, `_en`, `_es`) na publicação, não geradas na hora: a página abre rápido no 4G.
-- **`wa_id_recebida` é único**: se a Meta reenviar a mesma mensagem, o bot ignora.
-  **`wa_message_id`** é o id da mensagem encaminhada: quando a anfitriã responde marcando a mensagem,
-  o `context.id` do WhatsApp aponta para ele e o bot acha o pedido.
-- **Canal sem coluna:** `turista_tel` com telefone de verdade = WhatsApp; `demo-...` = chat simulado
-  (nada sai para o WhatsApp).
+- **Conversa só no app (07/12).** A turista conversa em `/conversa` e ganha `turista_tel = demo-...`
+  (sem telefone); a anfitriã responde pelo painel. Nada sai para o WhatsApp.
+- **Colunas do WhatsApp, guardadas para um dia.** O webhook `/api/whatsapp` continua no código, desligado.
+  Se voltar: `wa_id_recebida` é único (mensagem repetida da Meta é ignorada) e `wa_message_id` liga a
+  resposta marcada da anfitriã (`context.id`) ao pedido. Telefone de verdade em `turista_tel` = WhatsApp.
 
 ## Quem pode ler o quê (RLS)
 
@@ -140,9 +140,8 @@ db().from("experiencias").select("id").eq("anfitria_id", id).eq("publicada", tru
   com a Dona Nalva, Olivia com a Dona Iraci), que aparece no pedido, no painel dela.
 - Os passos das 7 novas estão só em português (`passos_pt`): nas páginas em inglês e espanhol eles
   aparecem em português, como acontece com quem se cadastra de verdade.
-- Telefone fictício da Dona Cida em `anfitrias_privado`. Para a demo com WhatsApp de verdade, troque
-  pelo celular de quem faz a "anfitriã" (comando no fim do `seed.sql`).
-- Conversa simulada da Sofía (Argentina, espanhol, 6 pessoas) com a Dona Cida: uma mensagem e uma
+- Telefone fictício da Dona Cida em `anfitrias_privado` (não aparece no site; a conversa é só no app).
+- Conversa de exemplo da Sofía (Argentina, espanhol, 6 pessoas) com a Dona Cida: uma mensagem e uma
   resposta em áudio já traduzidas. A T6 abre com ela (`GET /api/chat?turista=demo-sofia`).
 - Áudio da história da Dona Cida: grave com a voz de alguém da equipe (marcada como exemplo), suba no
   bucket `historias` e coloque a URL em `anfitrias.historia_audio_url`.
