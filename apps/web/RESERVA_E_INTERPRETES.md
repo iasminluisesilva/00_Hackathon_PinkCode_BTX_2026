@@ -4,9 +4,9 @@ Versão de 07/12, 7h · complementa o `TELAS.md`
 
 ## A ideia em uma frase
 
-A guardiã só fala português e não precisa falar mais nada: a história e o roteiro já chegam traduzidos, o app traduz a conversa
-e, se a turista quiser, uma **intérprete da comunidade** (inglês, espanhol ou **Libras**) vai junto, por uma taxa extra.
-Uma oficina, duas mulheres ganhando.
+A guardiã só fala português: a história e o roteiro já chegam traduzidos e o app traduz as **mensagens** entre as duas.
+**No encontro, o app não traduz.** Se a turista quiser, uma **intérprete da comunidade** (inglês, espanhol ou **Libras**)
+vai junto, por uma taxa extra; se não, o encontro é em português. Uma oficina, duas mulheres ganhando.
 
 ## Quem recebe o quê
 
@@ -54,9 +54,9 @@ estiver confirmado, paga só a taxa de 15%, que é o sinal da reserva; a guardi�
 - Seu nome
 - Alguma necessidade de acessibilidade? (texto livre, opcional)
 
-### R2 · Como vocês vão conversar?
-Cards de escolha (um só):
-- **Tradução pelo app** · grátis · "A história e o roteiro chegam no seu idioma e o app traduz a conversa na hora"
+### R2 · Quer uma intérprete no encontro?
+Cards de escolha (um só). As mensagens o app traduz sempre; aqui a escolha é só sobre o encontro:
+- **Sem intérprete** · grátis · "Vocês combinam tudo pelas mensagens, que o app traduz. No encontro, ela fala português."
 - **Intérprete de inglês** · + R$ X
 - **Intérprete de espanhol** · + R$ X
 - **Intérprete de Libras** · + R$ X
@@ -79,11 +79,11 @@ Aviso embaixo: "Intérprete precisa de 48h de antecedência. Se ninguém estiver
 ### R4 · Acompanhar o pedido
 Linha do tempo com o status atual em destaque:
 1. Pedido enviado
-2. Aguardando a guardiã aceitar
+2. Aguardando a empreendedora aceitar
 3. Procurando intérprete (só se pediu) → "Júlia vai com vocês" (foto, idiomas, selo de verificada)
 4. **Confirmado: pagar a taxa** → botão **Pagar a taxa com Pix (demonstração)**
 5. Taxa paga · "Reserva garantida. A experiência você paga direto a ela no dia"
-6. Realizado · "A guardiã e a intérprete receberam no dia"
+6. Realizado · "A empreendedora e a intérprete receberam no dia"
 
 Botões: **Conversar com ela** (abre a T6, no app) · **Cancelar pedido**
 
@@ -94,7 +94,7 @@ Botões: **Conversar com ela** (abre a T6, no app) · **Cancelar pedido**
 - Botão **Já paguei** → volta para R4 com status "Pago"
 
 ### Se ninguém aceitar a vaga de intérprete até 48h antes
-A turista recebe: "Não encontramos intérprete para essa data." Opções: **Trocar a data** · **Seguir com a tradução pelo app**
+A turista recebe: "Não encontramos intérprete para essa data." Opções: **Trocar a data** · **Seguir sem intérprete**
 (o valor é recalculado sem a intérprete).
 
 ---
@@ -234,6 +234,6 @@ Seed: 2 intérpretes de exemplo (Júlia, inglês e espanhol, estudante de Letras
 
 ## Para o pitch
 
-> "A Tia Mariazinha só fala português, e não precisa falar mais nada. A história e o roteiro chegam traduzidos, o app traduz a conversa
-> e, se a turista quiser, uma intérprete da comunidade, inclusive de Libras, vai junto. A turista paga 15% de taxa para garantir a
+> "A Tia Mariazinha só fala português. A história e o roteiro chegam traduzidos, o app traduz as mensagens entre as duas
+> e, se a turista quiser, uma intérprete da comunidade, inclusive de Libras, vai junto no encontro. A turista paga 15% de taxa para garantir a
 > reserva e paga as duas direto, no dia: 100% do preço de cada uma. Uma oficina de trança, duas mulheres ganhando."

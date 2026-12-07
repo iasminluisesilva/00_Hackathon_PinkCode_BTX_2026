@@ -397,7 +397,7 @@ function textoInterprete(p: PedidoGuardia, status: StatusPedido, idioma: string)
   if (p.interprete?.status === "preenchida") {
     return `${p.interprete.nome ?? "Uma intérprete"} vai com vocês (intérprete de ${idioma}).`;
   }
-  if (p.interprete?.status === "expirada") return `Nenhuma intérprete de ${idioma} pôde ir. A conversa segue com a tradução do app.`;
+  if (p.interprete?.status === "expirada") return `Nenhuma intérprete de ${idioma} pôde ir. O encontro segue sem intérprete; as mensagens continuam traduzidas no app.`;
   if (status === "recusado") return `A turista tinha pedido intérprete de ${idioma}.`;
   return `Com intérprete de ${idioma}: procurando.`;
 }

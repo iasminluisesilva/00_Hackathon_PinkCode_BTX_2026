@@ -42,7 +42,7 @@ export function Mural({ dados }: { dados: DadosInterprete }) {
           </ul>
         ) : (
           <p className="rounded-card bg-tinta/[0.07] px-5 py-4 text-tinta">
-            Nenhuma vaga aberta agora. Quando uma guardiã aceitar um pedido com intérprete de{" "}
+            Nenhuma vaga aberta agora. Quando uma empreendedora aceitar um pedido com intérprete de{" "}
             {idiomasTexto(ela.idiomas, false)}, a vaga aparece aqui.
           </p>
         )}

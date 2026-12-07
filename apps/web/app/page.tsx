@@ -3,7 +3,7 @@ import { Cabecalho } from "@/components/Cabecalho";
 import { Explorar, ExplorarEsqueleto } from "@/components/explorar/Explorar";
 import { NavTurista } from "@/components/NavTurista";
 import { FaixaParceiro } from "@/components/Parceiro";
-import { ComoFunciona, Hero } from "@/components/Hero";
+import { ComoFunciona, FatoPreco, Hero } from "@/components/Hero";
 import { ChamadaAnfitria, Rodape } from "@/components/Rodape";
 import { listarVitrine } from "@/lib/vitrine";
 
@@ -14,7 +14,13 @@ export default function Home() {
       <Cabecalho />
       <main id="conteudo" className="flex-1">
         <FaixaParceiro />
-        <Hero />
+        <Hero
+          aPartirDe={
+            <Suspense fallback={null}>
+              <APartirDe />
+            </Suspense>
+          }
+        />
         <div id="vitrine" className="mx-auto flex max-w-6xl scroll-mt-20 flex-col gap-16 px-4 pb-10 pt-14 sm:px-6">
           <Suspense fallback={<ExplorarEsqueleto />}>
             <ListaExplorar />
@@ -29,6 +35,13 @@ export default function Home() {
       <NavTurista />
     </>
   );
+}
+
+// "A partir de R$ X por pessoa" no topo: o menor preço entre as experiências no ar
+async function APartirDe() {
+  const { itens } = await listarVitrine();
+  const precos = itens.map((i) => i.preco_pessoa).filter((p): p is number => typeof p === "number" && p > 0);
+  return precos.length ? <FatoPreco valor={Math.min(...precos)} /> : null;
 }
 
 async function ListaExplorar() {

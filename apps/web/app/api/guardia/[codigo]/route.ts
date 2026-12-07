@@ -33,9 +33,9 @@ export async function PATCH(req: Request, ctx: RouteContext<"/api/guardia/[codig
 
     const a = checar(
       await db().from("anfitrias").select("id, exemplo").eq("codigo", codigo).maybeSingle(),
-      "guardiã pelo código",
+      "empreendedora pelo código",
     ) as { id: string; exemplo: boolean | null } | null;
-    if (!a) throw new ErroApi(404, "Guardiã não encontrada");
+    if (!a) throw new ErroApi(404, "Empreendedora não encontrada");
 
     if ("autorizou_publicacao" in corpo) {
       // Só tira do ar: pôr de volta é publicar de novo (com a autorização dela, no /conte)

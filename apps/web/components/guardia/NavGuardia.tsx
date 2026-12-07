@@ -21,7 +21,7 @@ const ITENS: { caminho: string; rotulo: string; icone: LucideIcon }[] = [
   { caminho: "/guardia/perfil", rotulo: "Perfil", icone: UserRound },
 ];
 
-const ROTULO_NAV = "Menu da guardiã";
+const ROTULO_NAV = "Menu da empreendedora";
 
 function useCodigo(): string | null {
   const c = useSearchParams().get("codigo");

@@ -24,7 +24,7 @@ import { TEXTOS } from "./textos";
 const MAXIMO_PADRAO = 20;
 
 // T5 · Pedido rápido (painel que sobe de baixo). Antes de falar com ela: nome, data, pessoas,
-// necessidade de acessibilidade e, desde 07/12, como vão conversar (R2: tradução pelo app ou
+// necessidade de acessibilidade e, desde 07/12, se querem intérprete no encontro (R2: sem intérprete ou
 // intérprete da comunidade) com o valor dividido (R3, RESERVA_E_INTERPRETES.md). Depois, a conversa continua
 // no chat do app (/conversa) com tudo preenchido. Desde 07/12 a conversa fica só no app, não no WhatsApp.
 export function PedidoRapido({
@@ -232,7 +232,7 @@ export function PedidoRapido({
           </p>
         </div>
 
-        {/* R2 · Como vocês vão conversar? Um só: tradução pelo app (grátis) ou uma intérprete */}
+        {/* R2 · Intérprete no encontro? Um só: sem intérprete (grátis) ou uma intérprete. As mensagens o app sempre traduz */}
         <fieldset className="flex flex-col gap-3">
           <legend className="mb-3 text-lg font-bold text-tinta">{T.conversar}</legend>
           <OpcaoConversa

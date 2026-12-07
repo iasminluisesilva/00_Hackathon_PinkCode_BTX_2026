@@ -13,15 +13,15 @@ import { CHAVE_GUARDIA, rota } from "./util";
 const DEMO = VITRINE_DEMO.find((i) => i.codigo === "012")!;
 
 const LEITURA =
-  "Área da guardiã. Entre no seu painel. Para ver como funciona, escolha a Dona Cida, que é um perfil de demonstração. " +
-  "Se você ainda não contou a sua história, escolha Nova guardiã. " +
+  "Área da empreendedora. Entre no seu painel. Para ver como funciona, escolha a Dona Cida, que é um perfil de demonstração. " +
+  "Se é a sua primeira vez, escolha Primeira vez aqui. " +
   "Na versão final, você entra com o número do WhatsApp e um código.";
 
 // E0 · Entrar (na demo: escolher o perfil)
 export function Entrar() {
   return (
     <div className="flex flex-1 flex-col gap-8">
-      {/* Sem a pílula "Área da guardiã" acima do título (o áudio ainda diz onde a pessoa está) */}
+      {/* Sem a pílula "Área da empreendedora" acima do título (o áudio ainda diz onde a pessoa está) */}
       <div className="flex flex-col gap-4">
         <h1 className="text-balance font-display text-5xl leading-[1.05] text-tinta sm:text-6xl">Entre no seu painel</h1>
         <p className="text-pretty text-xl text-tinta-suave">Escolha um perfil para entrar.</p>
@@ -72,8 +72,10 @@ export function Entrar() {
             <Padrao variante="losangos" cor="#0c5a28" />
             {/* Sem o microfone num círculo branco: o verde com textura já separa este cartão do outro */}
             <span className="relative flex flex-col gap-1">
-              <span className="font-display text-3xl leading-tight">Nova guardiã</span>
-              <span className="text-creme">Conte a sua história com a sua voz. A gente monta a sua experiência.</span>
+              <span className="font-display text-3xl leading-tight">Primeira vez aqui?</span>
+              <span className="text-creme">
+                Conte o que você sabe fazer, com a sua voz. A gente monta a sua experiência para vender.
+              </span>
             </span>
             <span className="relative mt-auto inline-flex items-center gap-2 font-bold decoration-ambar decoration-[3px] underline-offset-[0.18em] group-hover:underline">
               Contar minha história

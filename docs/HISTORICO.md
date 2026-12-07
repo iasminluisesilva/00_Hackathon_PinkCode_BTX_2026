@@ -69,6 +69,16 @@ Regras completas em `docs/PARCEIROS.md`; o que já está no site em `apps/web/HO
 
 Saiu: o link `?hotel=`, o painel do hotel e a assinatura mensal do hotel (versão das 8h do `HOTEIS_B2B.md`).
 
+## 07/12: a home vende e "guardiã" virou "empreendedora"
+
+Feedback da mentora: a home parecia um site educativo, não um serviço à venda. Mudou:
+
+- Título e subtítulo dizem o que se compra: experiências com as mulheres de Salvador, com preço "a partir de" e
+  um botão só, **Ver experiências**. O "Como funciona" saiu do topo.
+- A aba **Explorar** virou **Contratar** (em inglês, Book; em espanhol, Reservar).
+- No site, a mulher que vende é **empreendedora**: botão "Sou empreendedora", "Área da empreendedora", "Primeira vez
+  aqui?". "Guardiã" não dizia nada para quem vende. Nos documentos e no código o nome interno continua guardiã.
+
 ## O que ajustar à mão nos PDFs
 
 | PDF | Onde | Trocar por |

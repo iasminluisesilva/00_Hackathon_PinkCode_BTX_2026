@@ -21,7 +21,7 @@ const QUEM: [string, string][] = [
 
 const COMO = [
   "Você diz os idiomas, os bairros que atende e os dias em que está livre.",
-  "Quando uma guardiã aceita um pedido com intérprete, a vaga aparece no seu mural (na versão final, chega também um aviso no WhatsApp).",
+  "Quando uma empreendedora aceita um pedido com intérprete, a vaga aparece no seu mural (na versão final, chega também um aviso no WhatsApp).",
   "A primeira que aceitar fica com a vaga. Nas primeiras 6 horas, a vaga nova aparece só para quem fez menos trabalhos no mês.",
   "Você recebe 100% da sua taxa. Quem paga a taxa de serviço da plataforma é a turista.",
 ];
@@ -39,7 +39,7 @@ export default function Page() {
         </Link>
         <h1 className="text-balance font-display text-5xl leading-[1.05] text-tinta sm:text-6xl">Quero ser intérprete</h1>
         <p className="text-pretty text-xl text-tinta-suave">
-          Uma oficina, duas mulheres ganhando: a guardiã conta o saber dela e você faz a ponte com a turista.
+          Uma oficina, duas mulheres ganhando: a empreendedora conta o saber dela e você faz a ponte com a turista.
         </p>
       </div>
 

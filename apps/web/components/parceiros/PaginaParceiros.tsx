@@ -25,7 +25,7 @@ const DIVULGAR = [
   "QR code na recepção, no quarto ou no guia do Airbnb, com cartaz em português, inglês e espanhol.",
   `Um link só seu (…/?p=${PARCEIRO_DEMO.slug}). O site abre no idioma do celular do hóspede.`,
   "Você não atende ninguém: a conversa e a reserva são com o Conectaê.",
-  "Todo mês, um relatório: reservas, a sua comissão e quanto os seus hóspedes geraram para as guardiãs.",
+  "Todo mês, um relatório: reservas, a sua comissão e quanto os seus hóspedes geraram para as empreendedoras.",
 ];
 
 const CONTRATAR = [
@@ -37,22 +37,22 @@ const CONTRATAR = [
 
 const QUEM_RECEBE: { rotulo: string; valores: [string, string, string] }[] = [
   { rotulo: "Quem compra paga de taxa", valores: [TAXA, TAXA, TAXA] },
-  { rotulo: "A guardiã recebe", valores: ["100% do preço dela", "100% do preço dela", "100% do preço dela"] },
+  { rotulo: "A empreendedora recebe", valores: ["100% do preço dela", "100% do preço dela", "100% do preço dela"] },
   { rotulo: "O parceiro que indicou recebe", valores: ["Nada", COMISSAO, "Nada (ele é o cliente)"] },
   { rotulo: "O Conectaê fica com", valores: [TAXA, PLATAFORMA_COM_PARCEIRO, TAXA] },
 ];
 
 const REGRAS = [
   "Entrar é grátis: sem mensalidade, sem exclusividade e sem meta. Qualquer lado sai quando quiser, e as comissões de reservas já realizadas são pagas.",
-  `A comissão é de ${COMISSAO} de cada reserva feita pelo seu link ou QR, sobre a experiência mais a intérprete. Ela sai da taxa de ${TAXA}: a turista não paga a mais e a guardiã continua com 100%.`,
+  `A comissão é de ${COMISSAO} de cada reserva feita pelo seu link ou QR, sobre a experiência mais a intérprete. Ela sai da taxa de ${TAXA}: a turista não paga a mais e a empreendedora continua com 100%.`,
   `Vale o último link de parceiro que a turista usou nos ${VALIDADE_DIAS} dias antes de reservar.`,
   "Só conta o que aconteceu: reserva cancelada, recusada ou que não se realizou não gera comissão.",
   "Pagamento todo mês, por Pix, até o dia 10 do mês seguinte, junto com o relatório. Menos de R$ 50 fica para o mês seguinte.",
   `Quando você contrata um evento, você é cliente: paga os ${TAXA} e não recebe comissão sobre a própria compra. Escolas contratam eventos e não recebem comissão.`,
-  "Sem atravessar: você não cobra nada a mais da turista nem pede comissão à guardiã. O contato com ela é sempre pelo Conectaê, e o número dela nunca é divulgado.",
-  "A guardiã é livre: não tem exclusividade com nenhum parceiro e pode recusar qualquer pedido.",
-  "Nome, foto, voz e história das guardiãs só entram no seu material com autorização delas.",
-  "No evento, você indica uma pessoa responsável e garante o espaço combinado. O primeiro evento de cada guardiã com uma empresa tem acompanhamento da equipe.",
+  "Sem atravessar: você não cobra nada a mais da turista nem pede comissão à empreendedora. O contato com ela é sempre pelo Conectaê, e o número dela nunca é divulgado.",
+  "A empreendedora é livre: não tem exclusividade com nenhum parceiro e pode recusar qualquer pedido.",
+  "Nome, foto, voz e história das empreendedoras só entram no seu material com autorização delas.",
+  "No evento, você indica uma pessoa responsável e garante o espaço combinado. O primeiro evento de cada empreendedora com uma empresa tem acompanhamento da equipe.",
 ];
 
 export function PaginaParceiros() {
@@ -65,7 +65,7 @@ export function PaginaParceiros() {
         <Rabisco className="h-3 w-48" cor="#a12104" />
         <p className="text-pretty text-lg text-tinta-suave sm:text-xl">
           Seus hóspedes conhecem a Bahia pelas mulheres que guardam a cultura afro-baiana, no idioma deles. Você entra
-          de dois jeitos: divulgando, de graça, ou contratando uma guardiã para um evento no seu espaço.
+          de dois jeitos: divulgando, de graça, ou contratando uma empreendedora para um evento no seu espaço.
         </p>
         <p className="text-pretty text-xl font-bold text-tinta">
           {TAXA} de quem compra, {COMISSAO} para quem indicou, 100% para ela.
@@ -101,7 +101,7 @@ export function PaginaParceiros() {
             <h2 id="contratar" className="font-display text-3xl sm:text-4xl">
               Contratar gera renda que se repete
             </h2>
-            <p className="text-xl font-bold">Leve uma guardiã para um evento no seu espaço.</p>
+            <p className="text-xl font-bold">Leve uma empreendedora para um evento no seu espaço.</p>
             <ul className="flex list-disc flex-col gap-2 pl-5 text-lg marker:text-urucum">
               {CONTRATAR.map((item) => (
                 <li key={item}>{item}</li>
@@ -149,8 +149,8 @@ export function PaginaParceiros() {
           </table>
         </div>
         <p className="max-w-3xl text-lg text-tinta">
-          <strong>A taxa é o sinal da reserva:</strong> a turista paga os {TAXA} ao Conectaê quando a guardiã confirma e
-          paga a guardiã (e a intérprete, se tiver) direto, no dia. O Conectaê não segura o dinheiro delas, e o sinal
+          <strong>A taxa é o sinal da reserva:</strong> a turista paga os {TAXA} ao Conectaê quando a empreendedora confirma e
+          paga a empreendedora (e a intérprete, se tiver) direto, no dia. O Conectaê não segura o dinheiro delas, e o sinal
           diminui as faltas.
         </p>
       </section>

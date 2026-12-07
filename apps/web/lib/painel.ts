@@ -212,14 +212,14 @@ export async function carregarGuardia(codigo: string): Promise<DadosGuardia | nu
 
   const a = checar(
     await db().from("anfitrias").select("*").eq("codigo", codigo).maybeSingle(),
-    "guardiã pelo código",
+    "empreendedora pelo código",
   ) as Linha | null;
   if (!a) return null;
   const guardia = paraGuardia(a);
 
   const linhasExp = (checar(
     await db().from("experiencias").select("*").eq("anfitria_id", guardia.id).order("criado_em", { ascending: false }),
-    "experiências da guardiã",
+    "experiências da empreendedora",
   ) ?? []) as Linha[];
   const experiencias = linhasExp.map(paraExperiencia);
   if (!experiencias.length) return { guardia, experiencias, pedidos: [], origem: "supabase" };
@@ -231,7 +231,7 @@ export async function carregarGuardia(codigo: string): Promise<DadosGuardia | nu
       .select("*")
       .in("experiencia_id", [...porId.keys()])
       .order("criado_em", { ascending: false }),
-    "pedidos da guardiã",
+    "pedidos da empreendedora",
   ) ?? []) as Linha[];
 
   const pedidos = linhasPed.map((l) => paraPedido(l, porId));

@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { CabecalhoGuardia, CabecalhoGuardiaBase, NavGuardia } from "@/components/guardia/NavGuardia";
 
 export const metadata: Metadata = {
-  title: { default: "Área da guardiã", template: "%s · Conectaê" },
+  title: { default: "Área da empreendedora", template: "%s · Conectaê" },
   robots: { index: false, follow: false },
 };
 

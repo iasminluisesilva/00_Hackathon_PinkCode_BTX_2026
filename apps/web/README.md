@@ -21,7 +21,7 @@ Abre em http://localhost:3000. Com o `.env.local` vazio o site já funciona com 
 
 | Endereço | Tela (`TELAS.md`) | Quem usa |
 | --- | --- | --- |
-| `/` | T0 boas-vindas + T1 Explorar (lista, T2 filtros, T3 mapa) | turista |
+| `/` | T1 Contratar: topo que diz o que se vende, lista, T2 filtros, T3 mapa | turista |
 | `/ela/012` | T4 página da experiência + T5 pedido rápido | turista |
 | `/conversa` e `/conversas` | T6 conversa traduzida, no app | turista |
 | `/salvas` | T7 experiências salvas no aparelho | turista |

@@ -60,6 +60,7 @@ export function Explorar({ itens, demo }: { itens: ItemVitrine[]; demo: boolean 
           {T.titulo}
           <Rabisco className="mt-1 h-3 w-2/3" cor="#a12104" />
         </h2>
+        <p className="-mt-2 max-w-2xl text-pretty text-lg text-tinta-suave">{T.sub}</p>
 
         {/* Busca sem acento e sem maiúscula (filtros.ts) */}
         <form role="search" onSubmit={(e) => e.preventDefault()} className="relative">

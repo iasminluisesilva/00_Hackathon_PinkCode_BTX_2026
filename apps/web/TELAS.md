@@ -8,6 +8,8 @@ não se reconhecem como empreendedoras. Sem reconhecimento nem renda, o saber de
 **Dois lados do app**
 - **Turista:** procura experiências (lista ou mapa), filtra (inclusive por acessibilidade), conhece a história da mulher e conversa com ela no app.
 - **Guardiã do saber:** conta a história por áudio, recebe a experiência pronta para vender, publica e acompanha pedidos e renda.
+  No site ela é chamada de **empreendedora** desde 07/12 ("guardiã" não dizia nada para quem vende); nos documentos
+  e no código o nome interno continua guardiã (`/guardia`, `NavGuardia`).
 
 Prioridade: **P0** = demo não existe sem · **P1** = fazer se o P0 estiver pronto · **P2** = só se sobrar tempo.
 Congelar funcionalidades segunda às 10h.
@@ -22,17 +24,30 @@ Congelar funcionalidades segunda às 10h.
                    [T2 Filtros]
                         ↓ toca no card
                    [T4 Experiência] → [T5 Pedido rápido] → [T6 Conversa no app]
-Barra inferior: Explorar · Salvas · Conversas
+Barra inferior: Contratar · Salvas · Conversas (até 07/12, "Explorar"; em inglês, Book; em espanhol, Reservar)
 ```
 
 ### T0 · Boas-vindas (P2)
 Só na primeira vez.
 - Logo Conectaê + frase: "Descubra a Bahia por quem faz a Bahia"
 - Idioma: PT / EN / ES (troca o `lang` da página)
-- Dois botões: **Quero viver uma experiência** → T1 · **Sou guardiã de um saber** → E0
+- Dois botões: **Quero viver uma experiência** → T1 · **Sou empreendedora** → E0 (antes, "Sou guardiã de um saber": não dizia nada para ela)
 
 ### T1 · Explorar (lista) (P0)
-O que ela vê:
+**Topo (desde 07/12, feedback da mentoria: "bater o olho e saber o que o site vende"):** a home diz o que se compra.
+- Título: **"Reserve experiências com as mulheres de Salvador."** (antes: "Salvador contada pelas mulheres.")
+- Texto: **"Descubra a Bahia por quem faz a Bahia."** (o slogan fica) + "Aula de cozinha baiana, roda de samba, capoeira,
+  tranças e turbantes, com as mulheres negras que guardam esses saberes."
+- Lista: **"A partir de R$ 60 por pessoa"** (menor preço da vitrine) · "Ela vai até o seu hotel ou Airbnb, ou recebe no
+  espaço dela" · "Conversa traduzida: cada uma escreve na sua língua" · "Sem criar conta. 100% do preço vai para ela"
+- Botão: **Ver experiências e preços** (desce para a lista)
+- Lista com o subtítulo "Preço por pessoa, duração e onde acontece. Toque numa experiência para ouvir a história dela e
+  reservar."
+- "Como funciona" com os passos da compra: **Escolha · Converse e reserve · Viva a experiência** (antes: Ela conta ·
+  Você escuta · Vocês conversam)
+- No menu e na barra inferior, **Contratar** no lugar de "Explorar" (em inglês, Book; em espanhol, Reservar)
+
+O que ela vê na lista:
 - Topo: busca "O que você quer viver?", seletor de idioma
 - Chips de saber, com rolagem lateral: Todos · Culinária · Samba de roda · Capoeira · Tranças e turbantes · Artesanato · Histórias
 - Linha de ações: botão **Filtros** (com número de filtros ativos) · alternador **Lista / Mapa**
@@ -78,13 +93,13 @@ De cima para baixo:
 1. Foto ou ilustração grande, ← voltar, ♡ salvar, compartilhar
 2. Título · saber · bairro
 3. Linha de resumo: duração · até X pessoas · "Vai até você" ou "No espaço dela"
-4. **Conheça [nome]**: foto dela, "Guardiã do saber: aprendeu com a avó", e o **player da história na voz dela**
+4. **Conheça [nome]**: foto dela, "Empreendedora: aprendeu com a avó" (em inglês, "Your host"; em espanhol, "Tu anfitriona"), e o **player da história na voz dela**
    - Legenda no idioma da turista, embaixo do player, sempre visível
    - Botão "Ver transcrição completa"
 5. **O que você vai viver:** 3 ou 4 passos curtos
 6. **Onde:** mapa pequeno com o bairro (no espaço dela) ou "Ela vai até você: hotel, hostel ou Airbnb em Salvador"
 7. **Acessibilidade:** lista com ✓ do que a experiência oferece e "Fale com ela se precisar de outra adaptação"
-8. **Idiomas:** "Ela fala português. A conversa é traduzida automaticamente para o seu idioma."
+8. **Idiomas:** "Ela fala português. As mensagens com ela são traduzidas aqui no app. Para o encontro, você pode reservar uma intérprete."
 9. **Bom saber:** o que levar, como cancelar (combinar com ela)
 10. Barra fixa embaixo: **R$ X por pessoa** + botão **Quero viver essa experiência**
 - Botão 🔊 **Ouvir** no topo: lê a página em voz alta
@@ -98,7 +113,7 @@ Antes de abrir a conversa:
 - Botão **Continuar para a conversa** → abre a T6 com a mensagem pronta:
   `Hi! I want: Cozinha de avó (#012) · 4 people · Dec 12 · wheelchair user`
 - Desde 07/12 a conversa fica só no app (antes, o botão abria o WhatsApp da plataforma)
-- Desde 07/12 também: como vão conversar (tradução pelo app ou intérprete) e o **valor** (`RESERVA_E_INTERPRETES.md`, R2 e R3):
+- Desde 07/12 também: se querem intérprete no encontro (sem intérprete ou intérprete; as mensagens o app sempre traduz) e o **valor** (`RESERVA_E_INTERPRETES.md`, R2 e R3):
   experiência + intérprete + **taxa de serviço (15%)**; "ela recebe 100% do preço dela"; "quando ela confirmar, você paga só a
   taxa, que garante a reserva; o resto, direto a ela no dia". Se a turista veio pelo QR de um parceiro: "R$ 8 desta taxa vão
   para quem indicou o Conectaê" (`HOTEIS_B2B.md`)
@@ -130,7 +145,8 @@ Barra inferior (depois de publicar): Início · Pedidos · Experiências · Perf
 Regras para todas as telas dela: letra grande, uma ação por tela, tudo também por áudio, pergunta lida em voz alta (🔊), linguagem simples.
 
 ### E0 · Entrar (P1)
-- Número do WhatsApp → código (na demo: escolher o perfil "Dona Cida" ou "Nova guardiã")
+- Número do WhatsApp → código (na demo: escolher o perfil "Dona Cida" ou "Primeira vez aqui?")
+- No menu e no rodapé, o link para cá é **Sou empreendedora** ("Ganhe com o que você sabe fazer: pedidos e renda")
 
 ### E1 · Boas-vindas (P0)
 - Título: **"O que você sabe fazer tem valor. É um negócio."**

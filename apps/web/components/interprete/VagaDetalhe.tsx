@@ -18,15 +18,15 @@ export function VagaDetalhe({ dados, vaga: v }: { dados: DadosInterprete; vaga: 
   const feita = estado === "minha" && v.pedido_status === "realizado";
 
   const info: [string, string][] = [
-    ["Data", quando ? maiuscula(quando) : "Ainda não combinada com a guardiã"],
+    ["Data", quando ? maiuscula(quando) : "Ainda não combinada com a empreendedora"],
     ["Duração", duracaoTexto(v.duracao_min) ?? "Não informada"],
     ["Pessoas", v.pessoas ? (v.pessoas === 1 ? "1 pessoa" : `${v.pessoas} pessoas`) : "Não informado"],
     ["Idioma", maiuscula(NOME_IDIOMA_INTERPRETE[v.idioma])],
     [
       "Onde",
       v.onde === "vai_ate_voce"
-        ? "A guardiã vai até a turista (hotel ou hospedagem em Salvador)"
-        : [...new Set([v.local_desc, v.guardia.bairro].filter(Boolean))].join(" · ") || "No espaço da guardiã",
+        ? "A empreendedora vai até a turista (hotel ou hospedagem em Salvador)"
+        : [...new Set([v.local_desc, v.guardia.bairro].filter(Boolean))].join(" · ") || "No espaço da empreendedora",
     ],
     ["Necessidades da turista", v.necessidades ?? "Não pediu nenhuma adaptação."],
   ];

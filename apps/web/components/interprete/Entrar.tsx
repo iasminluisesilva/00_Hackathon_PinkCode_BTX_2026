@@ -14,7 +14,7 @@ export function Entrar({ interpretes }: { interpretes: Interprete[] }) {
       <div className="flex flex-col gap-4">
         <h1 className="text-balance font-display text-5xl leading-[1.05] text-tinta sm:text-6xl">Sou intérprete</h1>
         <p className="max-w-2xl text-pretty text-xl text-tinta-suave">
-          Vá junto com uma guardiã e faça a ponte com a turista em inglês, espanhol ou Libras. Você recebe 100% da sua
+          Vá junto com uma empreendedora e faça a ponte com a turista em inglês, espanhol ou Libras. Você recebe 100% da sua
           taxa. Escolha um perfil para entrar.
         </p>
       </div>

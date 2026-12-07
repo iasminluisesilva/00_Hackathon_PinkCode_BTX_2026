@@ -19,7 +19,7 @@ export function idiomaInterprete(v: unknown): IdiomaInterprete | null {
 }
 
 export type Valor = {
-  experiencia: number; // vai 100% para a guardiã
+  experiencia: number; // vai 100% para a empreendedora
   valorInterprete: number; // vai 100% para a intérprete
   horas: number; // horas cobradas da intérprete (duração arredondada para cima)
   taxa: number; // taxa de serviço da plataforma

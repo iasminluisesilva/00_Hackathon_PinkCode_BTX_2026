@@ -13,7 +13,7 @@ import { Retrato } from "./Retrato";
 // 4º número (% que passaram a se ver como empreendedoras). Fica aqui até entrar em lib/i18n.ts.
 const EMPREENDEDORAS: Record<Idioma, { rotulo: string; nota: string }> = {
   pt: {
-    rotulo: "das guardiãs passaram a se ver como empreendedoras",
+    rotulo: "das mulheres passaram a se ver como empreendedoras",
     nota: "Entre as que responderam no app à pergunta “Você se considera empreendedora?”.",
   },
   en: {

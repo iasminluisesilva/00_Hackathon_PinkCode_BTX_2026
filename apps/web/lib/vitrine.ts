@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { VITRINE_DEMO, completarComDemo } from "./demo";
 import { cortadoNoPrerender } from "./prerender";
 import { supabasePublico } from "./supabase-publico";
@@ -12,7 +13,8 @@ function configurado() {
   return Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
 }
 
-export async function listarVitrine(): Promise<{ itens: ItemVitrine[]; origem: Origem }> {
+// cache(): a home lê a vitrine duas vezes (preço do topo e lista) e o Supabase recebe uma consulta só
+export const listarVitrine = cache(async (): Promise<{ itens: ItemVitrine[]; origem: Origem }> => {
   if (!configurado()) return { itens: VITRINE_DEMO, origem: "demo" };
   const { data, error } = await supabasePublico().from("vitrine").select("*").order("nome");
   if (error) {
@@ -20,7 +22,7 @@ export async function listarVitrine(): Promise<{ itens: ItemVitrine[]; origem: O
     return { itens: VITRINE_DEMO, origem: "demo" };
   }
   return { itens: ((data ?? []) as ItemVitrine[]).map(completarComDemo), origem: "supabase" };
-}
+});
 
 export async function buscarAnfitria(codigo: string): Promise<ItemVitrine | null> {
   if (!configurado()) return VITRINE_DEMO.find((i) => i.codigo === codigo) ?? null;

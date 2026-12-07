@@ -13,7 +13,7 @@ export function Publicada({ codigo, nome, aviso }: { codigo: string; nome: strin
     titulo.current?.focus({ preventScroll: true });
   }, []);
 
-  const quem = nome.trim() || "guardiã";
+  const quem = nome.trim() || "empreendedora";
   const pagina = `/ela/${encodeURIComponent(codigo)}`;
   const painel = `/guardia/painel?codigo=${encodeURIComponent(codigo)}`;
   // Esta tela só aparece depois de publicar, no navegador: dá para ler o endereço do site

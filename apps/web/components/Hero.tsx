@@ -1,21 +1,25 @@
 "use client";
 
-import { ArrowDown } from "lucide-react";
+import { ArrowDown, Check, Tag } from "lucide-react";
+import { formatarPreco } from "@/lib/i18n";
 import { Faixa, Gasto, Padrao, Rabisco, Sol } from "./Padroes";
 import { usePreferencias } from "./Preferencias";
 import { Retrato } from "./Retrato";
 
-// Abertura da vitrine (T1): urucum desbotado com pintas e textura gasta, título em pincel e uma colagem de retratos
-export function Hero() {
+// Abertura da vitrine (T1): urucum desbotado com pintas e textura gasta, título em pincel e uma colagem de retratos.
+// Desde 07/12 (mentoria: "bater o olho e saber o que o site vende") o topo diz o que se compra: experiências com
+// elas, o preço inicial, o que está incluído e o botão para as experiências e os preços.
+// `aPartirDe`: o item "A partir de R$ X por pessoa", que chega do servidor com a vitrine (FatoPreco)
+export function Hero({ aPartirDe }: { aPartirDe?: React.ReactNode }) {
   const { t } = usePreferencias();
   return (
     <section className="escuro relative overflow-hidden bg-urucum-gasto text-creme">
       <Padrao variante="pintas" cor="#934330" escala={1.6} />
       <Gasto />
-      <div className="relative mx-auto grid max-w-6xl gap-10 px-4 pb-14 pt-10 sm:px-6 sm:pt-14 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:pb-20">
+      <div className="relative mx-auto grid max-w-6xl gap-10 px-4 pb-14 pt-10 sm:px-6 sm:pt-12 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:pb-16">
         {/* Impeccable · polish: sem "olho" (pílula acima do título); o título fala sozinho */}
-        <div className="flex flex-col gap-6">
-          <h1 className="text-balance font-display text-[2.6rem] leading-[1.08] sm:text-6xl lg:text-[4.25rem]">
+        <div className="flex flex-col gap-5">
+          <h1 className="text-balance font-display text-[2.4rem] leading-[1.08] sm:text-[3.4rem] lg:text-[3.6rem]">
             {t.tituloAntes}
             <Pincelada>{t.tituloDestaque}</Pincelada>
             {t.tituloDepois}
@@ -24,8 +28,17 @@ export function Hero() {
           <p className="max-w-xl text-pretty text-lg font-medium text-creme">
             <strong className="font-extrabold">{t.olho}.</strong> {t.subtitulo}
           </p>
+          <ul className="flex max-w-xl flex-col gap-2 text-lg text-creme">
+            {aPartirDe}
+            {t.fatos.map((fato) => (
+              <li key={fato} className="flex items-start gap-2.5">
+                <Check className="mt-1 size-5 shrink-0 text-ambar" strokeWidth={3} aria-hidden />
+                {fato}
+              </li>
+            ))}
+          </ul>
           <a href="#vitrine" className="botao botao-ambar botao-grande w-fit">
-            {t.ouvirHistoria}
+            {t.verExperiencias}
             <ArrowDown className="size-5" aria-hidden />
           </a>
         </div>
@@ -61,7 +74,7 @@ function Pincelada({ children }: { children: React.ReactNode }) {
 
 function Colagem() {
   return (
-    <div aria-hidden className="relative mx-auto h-72 w-full max-w-md sm:h-96 lg:h-[28rem]">
+    <div aria-hidden className="relative mx-auto h-56 w-full max-w-xs sm:h-96 sm:max-w-md lg:h-[28rem]">
       {/* Impeccable · polish: o sol fica parado (movimento infinito sem função é decoração) */}
       <Sol className="absolute -right-2 -top-4 z-10 size-20 sm:size-24" />
       <div className="absolute left-0 top-10 w-[46%] -rotate-3">
@@ -113,5 +126,16 @@ export function ComoFunciona() {
         </ol>
       </div>
     </section>
+  );
+}
+
+// Primeiro item da lista do topo: o menor preço por pessoa da vitrine, no idioma escolhido
+export function FatoPreco({ valor }: { valor: number }) {
+  const { lang, t } = usePreferencias();
+  return (
+    <li className="flex items-start gap-2.5 font-extrabold">
+      <Tag className="mt-1 size-5 shrink-0 text-ambar" strokeWidth={2.5} aria-hidden />
+      {t.aPartirDe(formatarPreco(valor, lang))}
+    </li>
   );
 }

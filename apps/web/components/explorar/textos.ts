@@ -6,6 +6,7 @@ export const TEXTOS = {
   pt: {
     // T1 · lista
     titulo: "Experiências em Salvador",
+    sub: "Preço por pessoa, duração e onde acontece. Toque numa experiência para ouvir a história dela e reservar.",
     busca: "O que você quer viver?",
     limparBusca: "Limpar a busca",
     filtrarSaber: "Filtrar por saber",
@@ -79,6 +80,7 @@ export const TEXTOS = {
   },
   en: {
     titulo: "Experiences in Salvador",
+    sub: "Price per person, how long it takes and where it happens. Tap an experience to hear her story and book.",
     busca: "What would you like to experience?",
     limparBusca: "Clear search",
     filtrarSaber: "Filter by craft",
@@ -149,6 +151,7 @@ export const TEXTOS = {
   },
   es: {
     titulo: "Experiencias en Salvador",
+    sub: "Precio por persona, duración y dónde es. Toca una experiencia para escuchar su historia y reservar.",
     busca: "¿Qué quieres vivir?",
     limparBusca: "Borrar la búsqueda",
     filtrarSaber: "Filtrar por saber",

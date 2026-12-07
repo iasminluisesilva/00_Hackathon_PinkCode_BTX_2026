@@ -133,7 +133,7 @@ painel da guardiã e a página `/parceiros` (no rodapé). Os 3 parceiros da demo
 | Peça | O que faz |
 | --- | --- |
 | Cartaz do parceiro | Display e cartaz com o QR em 3 idiomas para imprimir |
-| `/empresas` | "Leve uma guardiã para o seu espaço": formatos, pedido de orçamento (tipo de lugar, data, pessoas, idioma do público) |
+| `/empresas` | "Leve uma empreendedora para o seu espaço": formatos, pedido de orçamento (tipo de lugar, data, pessoas, idioma do público) |
 | Guardiã, tela E3 | "Aceito fazer eventos em hotéis e escolas" + preço por evento |
 | Guardiã, pedidos | Pedido de evento com o nome do estabelecimento; checklist do MEI no primeiro |
 | Relatório do parceiro | Leituras, reservas, renda gerada e comissão do mês (`comissaoParceiro` em `lib/precos.ts`) |

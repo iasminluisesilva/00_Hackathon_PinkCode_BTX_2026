@@ -90,7 +90,7 @@ export type Rascunho = {
   pessoas: number;
   data?: string; // YYYY-MM-DD
   necessidades?: string;
-  interprete?: IdiomaInterprete; // R2: intérprete de inglês, espanhol ou Libras (sem: tradução pelo app)
+  interprete?: IdiomaInterprete; // R2: intérprete de inglês, espanhol ou Libras (sem: ninguém traduz no encontro; as mensagens o app traduz)
   mensagem: string;
 };
 

@@ -19,11 +19,11 @@ const marker = Permanent_Marker({
 
 export const metadata: Metadata = {
   title: {
-    default: "Conectaê: descubra a Bahia por quem faz a Bahia",
+    default: "Conectaê: reserve experiências com as mulheres de Salvador",
     template: "%s · Conectaê",
   },
   description:
-    "Conheça Salvador pelas mulheres que guardam a sua cultura: a história de cada saber na voz delas e experiências em português, inglês e espanhol.",
+    "Aulas de cozinha baiana, samba de roda, capoeira, tranças e turbantes com as mulheres negras que guardam a cultura de Salvador. Reserve e converse no seu idioma. Descubra a Bahia por quem faz a Bahia.",
 };
 
 export const viewport: Viewport = {

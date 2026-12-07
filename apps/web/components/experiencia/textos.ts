@@ -12,7 +12,7 @@ const pt = {
   naoCopiou: "Não deu para copiar o link",
   atePessoas: (n: number) => (n === 1 ? "até 1 pessoa" : `até ${n} pessoas`),
   conheca: (nome: string) => `Conheça ${nome}`,
-  guardia: "Guardiã do saber",
+  guardia: "Empreendedora",
   verTranscricao: "Ver transcrição completa",
   esconderTranscricao: "Esconder transcrição",
   vaiViver: "O que você vai viver",
@@ -25,7 +25,7 @@ const pt = {
   semAcessibilidade: "Ainda não informou recursos de acessibilidade.",
   outraAdaptacao: "Fale com ela se precisar de outra adaptação.",
   idiomas: "Idiomas",
-  idiomasTexto: "Ela fala português. A conversa é traduzida automaticamente para o seu idioma.",
+  idiomasTexto: "Ela fala português. As mensagens com ela são traduzidas aqui no app. Para o encontro, você pode reservar uma intérprete.",
   bomSaber: "Bom saber",
   oQueLevar: "O que levar",
   levar: {
@@ -59,10 +59,10 @@ const pt = {
   previa: "A mensagem vai assim:",
   continuarAqui: "Continuar para a conversa",
 
-  // R2 · Como vocês vão conversar? · R3 · Valor (RESERVA_E_INTERPRETES.md)
-  conversar: "Como vocês vão conversar?",
-  porApp: "Tradução pelo app",
-  porAppTexto: "A história e o roteiro chegam no seu idioma e o app traduz a conversa na hora.",
+  // R2 · Quer uma intérprete no encontro? · R3 · Valor (RESERVA_E_INTERPRETES.md)
+  conversar: "Quer uma intérprete no encontro?",
+  porApp: "Sem intérprete",
+  porAppTexto: "Vocês combinam tudo pelas mensagens, que o app traduz. No encontro, ela fala português.",
   gratis: "Grátis",
   interpreteDe: { en: "Intérprete de inglês", es: "Intérprete de espanhol", libras: "Intérprete de Libras" } as Record<IdiomaInterprete, string>,
   interpreteTexto: "Uma intérprete da comunidade vai com vocês.",
@@ -85,8 +85,8 @@ const pt = {
     `${valor} desta taxa vão para quem indicou o Conectaê: ${parceiro}. Você não paga nada a mais.`,
 
   // T6 · Conversas
-  conversasSub: "Suas conversas com as guardiãs ficam guardadas neste aparelho.",
-  conversasVazio: "Quando você falar com uma guardiã, a conversa aparece aqui.",
+  conversasSub: "Suas conversas com as empreendedoras ficam guardadas neste aparelho.",
+  conversasVazio: "Quando você falar com uma empreendedora, a conversa aparece aqui.",
   exemplo: "Exemplo",
 
   // T7 · Salvas
@@ -106,7 +106,7 @@ export const TEXTOS: Record<Idioma, TextosExperiencia> = {
     naoCopiou: "Couldn't copy the link",
     atePessoas: (n: number) => (n === 1 ? "up to 1 person" : `up to ${n} people`),
     conheca: (nome: string) => `Meet ${nome}`,
-    guardia: "Knowledge keeper",
+    guardia: "Your host",
     verTranscricao: "See full transcript",
     esconderTranscricao: "Hide transcript",
     vaiViver: "What you'll do",
@@ -119,7 +119,7 @@ export const TEXTOS: Record<Idioma, TextosExperiencia> = {
     semAcessibilidade: "She hasn't listed any accessibility features yet.",
     outraAdaptacao: "Talk to her if you need another accommodation.",
     idiomas: "Languages",
-    idiomasTexto: "She speaks Portuguese. The chat is automatically translated into your language.",
+    idiomasTexto: "She speaks Portuguese. Your messages with her are translated here in the app. For the meeting itself, you can book an interpreter.",
     bomSaber: "Good to know",
     oQueLevar: "What to bring",
     levar: {
@@ -152,9 +152,9 @@ export const TEXTOS: Record<Idioma, TextosExperiencia> = {
     previa: "Your message will read:",
     continuarAqui: "Continue to the chat",
 
-    conversar: "How will you talk?",
-    porApp: "Translation in the app",
-    porAppTexto: "Her story and the plan arrive in your language, and the app translates the conversation as you go.",
+    conversar: "Do you want an interpreter at the meeting?",
+    porApp: "No interpreter",
+    porAppTexto: "You arrange everything through messages the app translates. At the meeting, she speaks Portuguese.",
     gratis: "Free",
     interpreteDe: { en: "English interpreter", es: "Spanish interpreter", libras: "Libras interpreter (Brazilian Sign Language)" },
     interpreteTexto: "A local interpreter from the community goes with you.",
@@ -190,7 +190,7 @@ export const TEXTOS: Record<Idioma, TextosExperiencia> = {
     naoCopiou: "No se pudo copiar el enlace",
     atePessoas: (n: number) => (n === 1 ? "hasta 1 persona" : `hasta ${n} personas`),
     conheca: (nome: string) => `Conoce a ${nome}`,
-    guardia: "Guardiana del saber",
+    guardia: "Tu anfitriona",
     verTranscricao: "Ver transcripción completa",
     esconderTranscricao: "Ocultar transcripción",
     vaiViver: "Lo que vas a vivir",
@@ -203,7 +203,7 @@ export const TEXTOS: Record<Idioma, TextosExperiencia> = {
     semAcessibilidade: "Todavía no informó recursos de accesibilidad.",
     outraAdaptacao: "Habla con ella si necesitas otra adaptación.",
     idiomas: "Idiomas",
-    idiomasTexto: "Ella habla portugués. La conversación se traduce automáticamente a tu idioma.",
+    idiomasTexto: "Ella habla portugués. Los mensajes con ella se traducen aquí en la app. Para el encuentro, puedes reservar una intérprete.",
     bomSaber: "Bueno saber",
     oQueLevar: "Qué llevar",
     levar: {
@@ -236,9 +236,9 @@ export const TEXTOS: Record<Idioma, TextosExperiencia> = {
     previa: "Tu mensaje quedará así:",
     continuarAqui: "Continuar a la conversación",
 
-    conversar: "¿Cómo van a conversar?",
-    porApp: "Traducción en la app",
-    porAppTexto: "Su historia y el recorrido llegan en tu idioma, y la app traduce la conversación al momento.",
+    conversar: "¿Quieres una intérprete en el encuentro?",
+    porApp: "Sin intérprete",
+    porAppTexto: "Coordinan todo por mensajes que la app traduce. En el encuentro, ella habla portugués.",
     gratis: "Gratis",
     interpreteDe: { en: "Intérprete de inglés", es: "Intérprete de español", libras: "Intérprete de Libras (lengua de señas brasileña)" },
     interpreteTexto: "Una intérprete de la comunidad va con ustedes.",

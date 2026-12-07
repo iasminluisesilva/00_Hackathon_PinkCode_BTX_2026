@@ -183,7 +183,7 @@ function BoasVindas({
   return (
     <div className="flex flex-1 flex-col gap-8">
       <div className="flex flex-col gap-4">
-        <p className="w-fit rounded-full bg-ambar px-4 py-1.5 text-base font-extrabold text-tinta">Para as guardiãs dos saberes</p>
+        <p className="w-fit rounded-full bg-ambar px-4 py-1.5 text-base font-extrabold text-tinta">Para as empreendedoras</p>
         <h1 className="text-balance font-display text-5xl leading-[1.05] text-tinta sm:text-6xl">
           O que você sabe fazer tem valor. É um negócio.
         </h1>
@@ -524,7 +524,7 @@ function PerguntaEmpreendedora({
 }) {
   const titulo = useFocoNoTitulo<HTMLHeadingElement>();
   const explicacao =
-    "Não existe resposta certa. Serve só para a gente medir o impacto do Conectaê na vida das guardiãs. Não aparece na sua página.";
+    "Não existe resposta certa. Serve só para a gente medir o impacto do Conectaê na vida das empreendedoras. Não aparece na sua página.";
   const leitura = `${PERGUNTA_EMPREENDEDORA} ${EMPREENDEDORA.map((v) => OPCOES_EMPREENDEDORA[v]).join(", ")}. ${explicacao}`;
 
   return (

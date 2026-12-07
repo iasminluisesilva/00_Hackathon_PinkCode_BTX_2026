@@ -30,7 +30,7 @@ export function PreviaCard({
           nome={nome}
           saber={sugestao.saber}
           fotoUrl={fotoUrl}
-          alt={fotoUrl ? `Foto de ${nome}` : `Ilustração de uma guardiã de ${saber.toLowerCase()}, no lugar da foto`}
+          alt={fotoUrl ? `Foto de ${nome}` : `Ilustração de uma empreendedora de ${saber.toLowerCase()}, no lugar da foto`}
         />
         {temVoz && (
           <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-ambar px-3 py-0.5 text-base font-bold text-tinta">
