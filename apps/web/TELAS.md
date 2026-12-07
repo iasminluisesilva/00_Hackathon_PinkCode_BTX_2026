@@ -93,7 +93,7 @@ De cima para baixo:
 1. Foto ou ilustração grande, ← voltar, ♡ salvar, compartilhar
 2. Título · saber · bairro
 3. Linha de resumo: duração · até X pessoas · "Vai até você" ou "No espaço dela"
-4. **Conheça [nome]**: foto dela, "Empreendedora: aprendeu com a avó" (em inglês, "Your host"; em espanhol, "Tu anfitriona"), e o **player da história na voz dela**
+4. **Conheça [nome]**: foto dela, "Empreendedora: ensina a moqueca e o vatapá das cozinheiras do Curuzu" (em inglês, "Your host"; em espanhol, "Tu anfitriona"), e o **player da história na voz dela**
    - Legenda no idioma da turista, embaixo do player, sempre visível
    - Botão "Ver transcrição completa"
 5. **O que você vai viver:** 3 ou 4 passos curtos
@@ -111,7 +111,7 @@ Antes de abrir a conversa:
 - Quantas pessoas
 - Alguma necessidade de acessibilidade? (texto livre, opcional)
 - Botão **Continuar para a conversa** → abre a T6 com a mensagem pronta:
-  `Hi! I want: Cozinha de avó (#012) · 4 people · Dec 12 · wheelchair user`
+  `Hi! I want: Moqueca and vatapá cooking class, with lunch (#012) · 4 people · Dec 12 · wheelchair user`
 - Desde 07/12 a conversa fica só no app (antes, o botão abria o WhatsApp da plataforma)
 - Desde 07/12 também: se querem intérprete no encontro (sem intérprete ou intérprete; as mensagens o app sempre traduz) e o **valor** (`RESERVA_E_INTERPRETES.md`, R2 e R3):
   experiência + intérprete + **taxa de serviço (15%)**; "ela recebe 100% do preço dela"; "quando ela confirmar, você paga só a

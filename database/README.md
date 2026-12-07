@@ -15,6 +15,7 @@ Supabase → **SQL Editor** → cole o arquivo inteiro → **Run**, nesta ordem:
 | 5 | `povoamento.sql` | Mais 7 mulheres fictícias, 16 pedidos realizados e 3 conversas (documento "Povoamento do banco") | sim (07/12, pela API) |
 | 6 | `migracao_interpretes.sql` | Intérpretes (Júlia e Rita de exemplo), vagas e valor dividido no pedido (`apps/web/RESERVA_E_INTERPRETES.md`). Testado num Postgres local, duas vezes seguidas | **não** |
 | 7 | `migracao_parceiros.sql` | Parceiro que indicou (link `?p=` do QR) e a comissão dele (5%) no pedido (`docs/PARCEIROS.md`). Não depende do 6. Testado num Postgres local, duas vezes seguidas | **não** |
+| 8 | `ajuste_entregas.sql` | Pedido da mentoria: o que cada uma das 10 entrega (título, descrição e passos) e história ancestral no lugar da avó. Depende do 5, não do 6 nem do 7 | sim (07/12, pela API) |
 
 Depois confira em **Table Editor**: `anfitrias` com 10 linhas e `experiencias` com 10. Em **Storage**
 aparece o bucket `historias`.
@@ -141,6 +142,11 @@ db().from("experiencias").select("id").eq("anfitria_id", id).eq("publicada", tru
   com a Dona Nalva, Olivia com a Dona Iraci), que aparece no pedido, no painel dela.
 - Os passos das 7 novas estão só em português (`passos_pt`): nas páginas em inglês e espanhol eles
   aparecem em português, como acontece com quem se cadastra de verdade.
+- Pedido da mentoria (07/12, `ajuste_entregas.sql`), que vale para as 10: "só história não vende".
+  O título diz o formato e o que a pessoa faz, come ou leva (ex.: "Aula de moqueca e vatapá, com
+  almoço", "Oficina de fuxico: faça e leve a sua peça"). A descrição diz o que está incluído e o que
+  é servido. Resumo e história falam do saber ancestral da comunidade, e não da avó. A mesma regra
+  está no prompt do cadastro (`apps/web/lib/ia.ts`), para as mulheres reais.
 - Telefone fictício da Dona Cida em `anfitrias_privado` (não aparece no site; a conversa é só no app).
 - Conversa de exemplo da Sofía (Argentina, espanhol, 6 pessoas) com a Dona Cida: uma mensagem e uma
   resposta em áudio já traduzidas. A T6 abre com ela (`GET /api/chat?turista=demo-sofia`).

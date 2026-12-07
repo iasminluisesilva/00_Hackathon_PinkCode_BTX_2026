@@ -23,7 +23,7 @@ export function formatarData(iso: string, lang: Idioma): string {
 }
 
 // T5: mensagem pronta no idioma da turista. O código (#012) e "4 people" o servidor reconhece.
-//   Hi! I want: Grandma's kitchen (#012) · 4 people · Dec 12 · wheelchair user
+//   Hi! I want: Moqueca and vatapá cooking class, with lunch (#012) · 4 people · Dec 12 · wheelchair user
 export function montarMensagem(p: {
   lang: Idioma;
   titulo: string;

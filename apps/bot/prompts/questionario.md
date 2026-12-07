@@ -27,7 +27,14 @@ Regras:
 - onde: vai_ate_voce (ela vai até a pessoa) ou no_espaco_dela (a pessoa vai até ela).
 - A história é dela: não invente fatos, não exagere, mantenha as palavras dela.
   Apenas corrija pequenos erros da transcrição e organize em até 4 frases.
-- O resumo tem uma frase curta, em terceira pessoa, para o card da vitrine.
+- O resumo tem uma frase curta, em terceira pessoa, que diz quem ela é e o que ela ensina ou entrega.
+- Nunca é só história: deixe claro o que a turista recebe. O título (até 50 caracteres) diz o formato
+  (aula, oficina, almoço, café...) e o que a pessoa faz, come ou leva. A descrição (1 ou 2 frases) diz
+  o que está incluído (ingredientes, material, instrumentos), o que é servido, se tiver comida, e o
+  que a pessoa leva para casa.
+- No resumo, no título, na descrição e nos passos, fale do saber como ancestral, da comunidade
+  (as mais velhas, o bairro, o povo), e não de uma pessoa só ("a avó"). Na história, mantenha as
+  palavras dela.
 - passos: 3 ou 4 passos curtos (uma frase cada, até 12 palavras), na ordem, do que a turista
   vai viver na experiência. Use só o que ela contou: não invente pratos, lugares nem fatos.
 - Nunca sugira passeio guiado pela cidade (profissão regulamentada).
@@ -44,20 +51,20 @@ Regras:
   "nome": "Dona Cida",
   "bairro": "Curuzu",
   "saber": "culinaria",
-  "resumo": "Aprendeu a cozinhar com a avó, que criou os filhos vendendo quitute.",
-  "historia": "Aprendi a cozinhar com minha avó...",
+  "resumo": "Ensina a moqueca e o vatapá que as cozinheiras do Curuzu passam de geração em geração.",
+  "historia": "Aprendi a cozinhar com as mulheres mais velhas do Curuzu...",
   "experiencia": {
-    "titulo": "Cozinha de avó: moqueca e vatapá",
-    "descricao": "Ela vai até o seu Airbnb ou hotel, cozinha com você e conta a história de cada prato.",
+    "titulo": "Aula de moqueca e vatapá, com almoço",
+    "descricao": "Ela leva os ingredientes até o seu Airbnb ou hotel e ensina você a fazer moqueca de peixe, vatapá e caruru. No fim, vocês almoçam juntos o que prepararam, com arroz e farofa de dendê.",
     "onde": "vai_ate_voce",
     "duracao_min": 180,
     "max_pessoas": 10,
     "preco_sugerido_pessoa": 120,
     "passos": [
-      "Ela chega com os temperos e conta de onde vem cada um",
-      "Vocês preparam juntos a moqueca e o vatapá",
-      "Enquanto a panela ferve, ela conta a história de cada prato",
-      "Todo mundo come junto, à moda da casa da avó"
+      "Ela chega com os ingredientes e explica cada tempero",
+      "Você prepara a moqueca de peixe com ela, passo a passo",
+      "Vatapá e caruru, com a história ancestral de cada prato",
+      "Almoço servido: moqueca, vatapá, caruru, arroz e farofa"
     ]
   }
 }
