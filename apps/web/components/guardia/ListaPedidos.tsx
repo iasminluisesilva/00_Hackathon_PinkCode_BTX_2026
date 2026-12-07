@@ -3,6 +3,7 @@ import { ChevronDown } from "lucide-react";
 import type { DadosGuardia, PedidoGuardia } from "@/lib/painel";
 import type { StatusPedido } from "@/lib/tipos";
 import { BotaoOuvir } from "../BotaoOuvir";
+import { ListaAnimada } from "../ListaAnimada";
 import { AvisoDemo } from "./Avisos";
 import { CartaoPedido, nomeTurista } from "./Pedidos";
 import { ABAS, pessoasTexto, rota, type Aba } from "./util";
@@ -77,17 +78,18 @@ export function ListaPedidos({ dados, aba }: { dados: DadosGuardia; aba: Aba }) 
         </ul>
       </nav>
 
-      <section aria-label={`Pedidos ${ABA[aba].rotulo.toLowerCase()}`} className="flex flex-col gap-3">
+      {/* A seção anima a troca lista ↔ aviso de vazio; a lista anima os cartões que mudam */}
+      <ListaAnimada como="section" aria-label={`Pedidos ${ABA[aba].rotulo.toLowerCase()}`} className="flex flex-col gap-3">
         {lista.length ? (
-          <ul className="flex flex-col gap-3">
+          <ListaAnimada className="flex flex-col gap-3">
             {lista.map((p) => (
               <CartaoPedido key={p.id} pedido={p} codigo={codigo} mostrarTitulo={variasExperiencias} />
             ))}
-          </ul>
+          </ListaAnimada>
         ) : (
           <p className="rounded-card bg-tinta/[0.07] px-5 py-4 text-tinta">{ABA[aba].vazio}</p>
         )}
-      </section>
+      </ListaAnimada>
 
       {recusados.length > 0 && (
         <details className="group rounded-card bg-tinta/[0.07]">

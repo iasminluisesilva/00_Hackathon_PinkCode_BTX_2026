@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Permanent_Marker } from "next/font/google";
+import { Movimento } from "@/components/Movimento";
 import { PreferenciasProvider } from "@/components/Preferencias";
 import "./globals.css";
 
@@ -32,7 +33,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-BR" className={`${bricolage.variable} ${marker.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-areia text-tinta">
-        <PreferenciasProvider>{children}</PreferenciasProvider>
+        <PreferenciasProvider>
+          <Movimento>{children}</Movimento>
+        </PreferenciasProvider>
       </body>
     </html>
   );

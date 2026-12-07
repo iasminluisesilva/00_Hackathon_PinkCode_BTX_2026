@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import { House, Inbox, LayoutList, UserRound, type LucideIcon } from "lucide-react";
+import { MarcaAba } from "../BarraInferior";
 import { Logo } from "../Cabecalho";
 import { CHAVE_GUARDIA, CODIGO_VALIDO, rota } from "./util";
 
@@ -126,10 +127,11 @@ export function NavGuardia() {
             <Link
               href={href}
               aria-current={ativo ? "page" : undefined}
-              className={`flex min-h-16 flex-col items-center justify-center gap-0.5 text-base leading-tight transition-colors ${
+              className={`relative flex min-h-16 flex-col items-center justify-center gap-0.5 text-base leading-tight transition-colors ${
                 ativo ? "font-bold text-urucum" : "font-medium text-tinta-suave hover:text-tinta"
               }`}
             >
+              {ativo && <MarcaAba barra="guardia" />}
               <Icone className="size-6" strokeWidth={ativo ? 2.5 : 2} aria-hidden />
               {rotulo}
             </Link>
