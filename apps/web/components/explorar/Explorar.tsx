@@ -4,7 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import { Accessibility, List, Map as IconeMapa, Search, SlidersHorizontal, X } from "lucide-react";
 import { nomeAcessibilidade } from "@/lib/i18n";
 import type { Acessibilidade, ItemVitrine } from "@/lib/tipos";
-import { Rabisco, Sol } from "../Padroes";
+import { Rabisco } from "../Padroes";
 import { usePreferencias } from "../Preferencias";
 import { CardExperiencia, CardExperienciaEsqueleto } from "./CardExperiencia";
 import { Chip, ChipsSaber } from "./Chips";
@@ -54,8 +54,8 @@ export function Explorar({ itens, demo }: { itens: ItemVitrine[]; demo: boolean 
   return (
     <section aria-labelledby="titulo-explorar" className="flex flex-col gap-6">
       <div className="flex flex-col gap-5">
+        {/* Impeccable · polish: um enfeite por título; o sol atrás do texto saiu, fica só o rabisco */}
         <h2 id="titulo-explorar" className="relative w-fit font-display text-4xl leading-tight text-tinta sm:text-5xl">
-          <Sol className="absolute -left-3 -top-6 -z-10 size-14 opacity-80" />
           {T.titulo}
           <Rabisco className="mt-1 h-3 w-2/3" cor="#a12104" />
         </h2>

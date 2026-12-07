@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { ChevronDown, Globe } from "lucide-react";
 import { NOME_IDIOMA } from "@/lib/i18n";
-import { IDIOMAS } from "@/lib/tipos";
+import { IDIOMAS, type Idioma } from "@/lib/tipos";
 import { usePreferencias } from "./Preferencias";
 
 export function Logo({ className = "" }: { className?: string }) {
@@ -19,29 +20,58 @@ export function Logo({ className = "" }: { className?: string }) {
   );
 }
 
+// Idioma num dropdown: a pílula mostra só a sigla (🌐 PT ▾) e, por cima dela, fica um <select>
+// nativo invisível. Assim o celular abre a lista do próprio sistema, e teclado e leitor de tela
+// funcionam sem código extra. Na lista aparecem os nomes completos, cada um no seu idioma.
 export function SeletorIdioma() {
   const { lang, setLang, t } = usePreferencias();
   return (
-    <div role="group" aria-label={t.idioma} className="flex rounded-full bg-tinta/[0.07] p-0.5">
-      {IDIOMAS.map((l) => (
-        <button
-          key={l}
-          type="button"
-          lang={l}
-          aria-pressed={lang === l}
-          aria-label={NOME_IDIOMA[l]}
-          onClick={() => setLang(l)}
-          className={`min-h-11 min-w-11 rounded-full px-2 text-base font-bold uppercase transition-colors ${
-            lang === l ? "bg-tinta text-areia" : "text-tinta hover:bg-tinta/[0.08]"
-          }`}
-        >
-          {l}
-        </button>
-      ))}
+    <div className="relative inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full bg-tinta/[0.07] pl-3 pr-2.5 text-base font-bold text-tinta transition-colors hover:bg-tinta/[0.12] has-[select:focus-visible]:outline has-[select:focus-visible]:outline-3 has-[select:focus-visible]:outline-offset-3 has-[select:focus-visible]:outline-tinta">
+      <Globe className="size-5 shrink-0" aria-hidden />
+      <span aria-hidden className="uppercase">
+        {lang}
+      </span>
+      <ChevronDown className="size-4 shrink-0" aria-hidden />
+      <select
+        value={lang}
+        onChange={(e) => setLang(e.target.value as Idioma)}
+        aria-label={t.idioma}
+        className="absolute inset-0 h-full w-full cursor-pointer appearance-none rounded-full opacity-0"
+      >
+        {IDIOMAS.map((l) => (
+          <option key={l} value={l} lang={l}>
+            {NOME_IDIOMA[l]}
+          </option>
+        ))}
+      </select>
     </div>
   );
 }
 
+// Símbolo de acessibilidade da ONU (pessoa de braços abertos dentro de um círculo), no traço
+// dos ícones Lucide do resto do site. Não é a cadeira de rodas: essa já marca "sem degraus".
+function SimboloAcessibilidade({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <circle cx="12" cy="12" r="10" />
+      <circle cx="12" cy="6.75" r="1.25" fill="currentColor" stroke="none" />
+      <path d="M7 9.5c3.3.9 6.7.9 10 0" />
+      <path d="M12 10.4v3.6" />
+      <path d="m9.5 18.25 2.5-4.25 2.5 4.25" />
+    </svg>
+  );
+}
+
+// Aumenta todo o texto do site (html[data-fonte="grande"]); o nome do botão diz o que ele faz
 export function BotaoFonte() {
   const { fonteGrande, alternarFonte, t } = usePreferencias();
   return (
@@ -51,11 +81,11 @@ export function BotaoFonte() {
       aria-pressed={fonteGrande}
       aria-label={fonteGrande ? t.fonteNormal : t.fonteMaior}
       title={fonteGrande ? t.fonteNormal : t.fonteMaior}
-      className={`grid size-11 shrink-0 place-items-center rounded-full text-base font-extrabold transition-colors ${
+      className={`grid size-11 shrink-0 place-items-center rounded-full transition-colors ${
         fonteGrande ? "bg-tinta text-areia" : "bg-tinta/[0.07] text-tinta hover:bg-tinta/[0.12]"
       }`}
     >
-      Aa
+      <SimboloAcessibilidade className="size-6" />
     </button>
   );
 }

@@ -203,6 +203,36 @@ body {
   color: var(--color-tinta);
 }
 
+/*
+ * Impeccable · polish, "superfícies do navegador": o que ninguém desenhou (cursor de texto,
+ * caixas de seleção, barra de rolagem, sublinhado dos links, números) também leva a paleta.
+ * É o sinal mais barato de página construída, não montada.
+ * Em @layer base para as classes do Tailwind (underline-offset-4 etc.) continuarem mandando.
+ */
+@layer base {
+  html {
+    scrollbar-color: var(--color-tinta-suave) var(--color-areia-escura);
+    accent-color: var(--color-urucum);
+  }
+  input,
+  textarea {
+    caret-color: var(--color-urucum);
+  }
+  a {
+    text-underline-offset: 0.2em;
+    text-decoration-thickness: 2px;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

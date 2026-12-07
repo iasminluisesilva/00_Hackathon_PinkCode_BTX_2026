@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { Clock, Play, Square, Users } from "lucide-react";
+import { Clock, Home, MapPin, Play, Square, Users } from "lucide-react";
 import {
   LOCALE,
   campo,
@@ -13,9 +13,8 @@ import {
   nomeSaber,
 } from "@/lib/i18n";
 import type { Idioma, ItemVitrine } from "@/lib/tipos";
-import { SeloAcessibilidade } from "../Acessibilidade";
+import { ICONE_ACESSIBILIDADE } from "../Acessibilidade";
 import { BotaoSalvar } from "../BotaoSalvar";
-import { EtiquetaOnde } from "../Etiqueta";
 import { usePreferencias } from "../Preferencias";
 import { ICONE_SABER, Retrato } from "../Retrato";
 import { TEXTOS, type TextosExplorar } from "./textos";
@@ -157,27 +156,31 @@ export function Selos({
   if (!comOnde && acess.length === 0) return null;
   const resto = acess.slice(2);
   const nomesResto = resto.map((a) => nomeAcessibilidade(a, lang)).join(", ");
+  const IconeOnde = item.onde === "vai_ate_voce" ? MapPin : Home;
+  // Impeccable · polish: em vez de 3 a 4 pílulas coloridas por card (a "sopa de tags" das páginas
+  // geradas), texto com ícone. O "onde" mantém a cor dele (mata ou urucum) e vem primeiro;
+  // a acessibilidade vem em tinta, uma informação por item, sem fundo.
   return (
-    <ul aria-label={T.selos} className="flex flex-wrap gap-2">
+    <ul aria-label={T.selos} className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-base font-bold leading-tight">
       {comOnde && (
-        <li>
-          <EtiquetaOnde onde={item.onde} texto={nomeOnde(item.onde, lang)} />
+        <li className={`inline-flex items-center gap-1.5 ${item.onde === "vai_ate_voce" ? "text-mata" : "text-urucum"}`}>
+          <IconeOnde className="size-4 shrink-0" aria-hidden />
+          {nomeOnde(item.onde, lang)}
         </li>
       )}
-      {acess.slice(0, 2).map((a) => (
-        <li key={a}>
-          <SeloAcessibilidade item={a} lang={lang} />
-        </li>
-      ))}
+      {acess.slice(0, 2).map((a) => {
+        const Icone = ICONE_ACESSIBILIDADE[a];
+        return (
+          <li key={a} className="inline-flex items-center gap-1.5 text-tinta">
+            <Icone className="size-4 shrink-0" aria-hidden />
+            {nomeAcessibilidade(a, lang)}
+          </li>
+        );
+      })}
       {resto.length > 0 && (
-        <li>
-          <span
-            title={nomesResto}
-            className="inline-flex items-center rounded-full bg-tinta/[0.07] px-3 py-0.5 text-base font-bold leading-tight text-tinta"
-          >
-            <span aria-hidden>+{resto.length}</span>
-            <span className="sr-only">{T.maisSelos(resto.length, nomesResto)}</span>
-          </span>
+        <li title={nomesResto} className="text-tinta-suave">
+          <span aria-hidden>+{resto.length}</span>
+          <span className="sr-only">{T.maisSelos(resto.length, nomesResto)}</span>
         </li>
       )}
     </ul>
@@ -194,7 +197,8 @@ export function CardExperiencia({ item }: { item: ItemVitrine }) {
   const IconeSaber = ICONE_SABER[item.saber];
 
   return (
-    <article className="cartao group relative flex h-full flex-col overflow-hidden transition-transform duration-200 hover:-translate-y-1">
+    // Impeccable · polish: sem o "card que sobe" no hover; quem responde ao ponteiro é o título (sublinhado)
+    <article className="cartao group relative flex h-full flex-col overflow-hidden">
       <div className="relative aspect-[4/3]">
         <Retrato
           nome={item.nome}
@@ -229,7 +233,7 @@ export function CardExperiencia({ item }: { item: ItemVitrine }) {
             {/* O link cobre o card inteiro: um alvo de toque grande e um só item no leitor de tela */}
             <Link
               href={`/ela/${item.codigo}`}
-              className="after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-3 focus-visible:after:outline-offset-4 focus-visible:after:outline-tinta"
+              className="decoration-urucum decoration-[3px] underline-offset-[0.18em] group-hover:underline after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-3 focus-visible:after:outline-offset-4 focus-visible:after:outline-tinta"
             >
               {titulo}
             </Link>
@@ -282,7 +286,7 @@ export function CardExperiencia({ item }: { item: ItemVitrine }) {
           {/* "por pessoa" fica embaixo, no tamanho mínimo do projeto (16 px), para o valor mandar */}
           {item.preco_pessoa != null && (
             <p className="ml-auto shrink-0 text-right">
-              <span className="block text-[1.75rem] font-extrabold leading-none text-tinta">
+              <span className="block text-[1.75rem] font-extrabold leading-none tabular-nums text-tinta">
                 {formatarPreco(item.preco_pessoa, lang)}
               </span>{" "}
               <span className="mt-1 block text-base leading-tight text-tinta-suave">{T.porPessoa}</span>
