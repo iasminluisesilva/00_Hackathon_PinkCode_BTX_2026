@@ -1,4 +1,5 @@
 import { LOCALE } from "@/lib/i18n";
+import type { IdiomaInterprete } from "@/lib/precos";
 import type { Idioma, ItemVitrine, Saber } from "@/lib/tipos";
 
 // Textos da frente "Experiência": T4 Experiência, T5 Pedido rápido, T6 Conversas e T7 Salvas,
@@ -58,6 +59,25 @@ const pt = {
   previa: "A mensagem vai assim:",
   continuarWhats: "Continuar no WhatsApp",
   continuarAqui: "Continuar a conversa aqui",
+
+  // R2 · Como vocês vão conversar? · R3 · Valor (RESERVA_E_INTERPRETES.md)
+  conversar: "Como vocês vão conversar?",
+  porApp: "Tradução pelo app",
+  porAppTexto: "A história e o roteiro chegam no seu idioma e o app traduz a conversa na hora.",
+  gratis: "Grátis",
+  interpreteDe: { en: "Intérprete de inglês", es: "Intérprete de espanhol", libras: "Intérprete de Libras" } as Record<IdiomaInterprete, string>,
+  interpreteTexto: "Uma intérprete da comunidade vai com vocês.",
+  aviso48h: "Intérprete precisa de 48h de antecedência. Se ninguém estiver disponível, a gente te avisa antes e você não paga a taxa.",
+  dataInterprete: (d: string) => `Com intérprete, escolha uma data a partir de ${d}.`,
+  comInterprete: { en: "com intérprete de inglês", es: "com intérprete de espanhol", libras: "com intérprete de Libras" } as Record<IdiomaInterprete, string>,
+  valor: "Valor",
+  linhaExperiencia: (preco: string, pessoas: string) => `Experiência (${preco} × ${pessoas})`,
+  linhaInterprete: (rotulo: string, horas: number) => `${rotulo} (${horas}h)`,
+  taxa: "Taxa de serviço",
+  total: "Total",
+  quemRecebe: (nome: string, dela: string, interprete?: string) =>
+    interprete ? `${nome} recebe ${dela} e a intérprete, ${interprete}.` : `${nome} recebe ${dela}.`,
+  pagaDepois: "Você não paga nada agora: só depois que tudo estiver confirmado.",
 
   // T6 · Conversas
   conversasSub: "Suas conversas com as guardiãs ficam guardadas neste aparelho.",
@@ -128,6 +148,24 @@ export const TEXTOS: Record<Idioma, TextosExperiencia> = {
     continuarWhats: "Continue on WhatsApp",
     continuarAqui: "Continue the chat here",
 
+    conversar: "How will you talk?",
+    porApp: "Translation in the app",
+    porAppTexto: "Her story and the plan arrive in your language, and the app translates the conversation as you go.",
+    gratis: "Free",
+    interpreteDe: { en: "English interpreter", es: "Spanish interpreter", libras: "Libras interpreter (Brazilian Sign Language)" },
+    interpreteTexto: "A local interpreter from the community goes with you.",
+    aviso48h: "Interpreters need 48 hours' notice. If no one is available, we'll let you know beforehand and you won't pay the fee.",
+    dataInterprete: (d: string) => `With an interpreter, choose a date from ${d} on.`,
+    comInterprete: { en: "with an English interpreter", es: "with a Spanish interpreter", libras: "with a Libras interpreter" },
+    valor: "Price",
+    linhaExperiencia: (preco: string, pessoas: string) => `Experience (${preco} × ${pessoas})`,
+    linhaInterprete: (rotulo: string, horas: number) => `${rotulo} (${horas}h)`,
+    taxa: "Service fee",
+    total: "Total",
+    quemRecebe: (nome: string, dela: string, interprete?: string) =>
+      interprete ? `${nome} receives ${dela} and the interpreter, ${interprete}.` : `${nome} receives ${dela}.`,
+    pagaDepois: "You pay nothing now: only once everything is confirmed.",
+
     conversasSub: "Your chats with the hosts are kept on this device.",
     conversasVazio: "When you message a host, the chat will show up here.",
     exemplo: "Example",
@@ -189,6 +227,24 @@ export const TEXTOS: Record<Idioma, TextosExperiencia> = {
     previa: "Tu mensaje quedará así:",
     continuarWhats: "Continuar en WhatsApp",
     continuarAqui: "Continuar la conversación aquí",
+
+    conversar: "¿Cómo van a conversar?",
+    porApp: "Traducción en la app",
+    porAppTexto: "Su historia y el recorrido llegan en tu idioma, y la app traduce la conversación al momento.",
+    gratis: "Gratis",
+    interpreteDe: { en: "Intérprete de inglés", es: "Intérprete de español", libras: "Intérprete de Libras (lengua de señas brasileña)" },
+    interpreteTexto: "Una intérprete de la comunidad va con ustedes.",
+    aviso48h: "La intérprete necesita 48 horas de anticipación. Si nadie está disponible, te avisamos antes y no pagas la tarifa.",
+    dataInterprete: (d: string) => `Con intérprete, elige una fecha a partir del ${d}.`,
+    comInterprete: { en: "con intérprete de inglés", es: "con intérprete de español", libras: "con intérprete de Libras" },
+    valor: "Precio",
+    linhaExperiencia: (preco: string, pessoas: string) => `Experiencia (${preco} × ${pessoas})`,
+    linhaInterprete: (rotulo: string, horas: number) => `${rotulo} (${horas} h)`,
+    taxa: "Tarifa de servicio",
+    total: "Total",
+    quemRecebe: (nome: string, dela: string, interprete?: string) =>
+      interprete ? `${nome} recibe ${dela} y la intérprete, ${interprete}.` : `${nome} recibe ${dela}.`,
+    pagaDepois: "No pagas nada ahora: solo cuando todo esté confirmado.",
 
     conversasSub: "Tus conversaciones con las anfitrionas se guardan en este dispositivo.",
     conversasVazio: "Cuando le escribas a una anfitriona, la conversación aparecerá aquí.",

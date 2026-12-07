@@ -8,6 +8,7 @@ import { telefoneValido, variantesTelefone } from "./telefone";
 import { NOME_IDIOMA_PT, TEXTOS, idiomaSuportado } from "./textos";
 import type { Canal, Idioma, Mensagem, Pedido } from "./tipos";
 import { baixarMidia, enviarTexto, whatsappConfigurado } from "./whatsapp";
+import { calcularValor, type IdiomaInterprete } from "./precos";
 
 // Lógica única da conversa traduzida: o webhook do WhatsApp e o chat simulado (plano B, T3) chamam
 // processarMensagem. A diferença é o canal: turista com telefone de verdade = WhatsApp;
@@ -29,6 +30,7 @@ export type Entrada = {
   pessoas?: number;
   dataDesejada?: string; // YYYY-MM-DD
   necessidades?: string; // necessidade de acessibilidade, texto livre
+  interprete?: IdiomaInterprete; // R2: intérprete (o valor é calculado aqui, nunca vem do navegador)
 };
 
 // Coluna que ainda não existe no banco (database/migracao_telas.sql não rodou): PostgREST e Postgres
@@ -109,7 +111,7 @@ async function abrirPedido(e: Entrada, codigo: string, idioma: Idioma, texto: st
   const a = checar(await db().from("anfitrias").select("id").eq("codigo", codigo).maybeSingle(), "anfitriã pelo código");
   if (!a) return null;
   const exp = checar(
-    await db().from("experiencias").select("id").eq("anfitria_id", a.id).eq("publicada", true)
+    await db().from("experiencias").select("id, preco_pessoa, duracao_min").eq("anfitria_id", a.id).eq("publicada", true)
       .order("criado_em", { ascending: false }).limit(1).maybeSingle(),
     "experiência da anfitriã",
   );
@@ -130,12 +132,27 @@ async function abrirPedido(e: Entrada, codigo: string, idioma: Idioma, texto: st
     idioma_turista: idioma,
     pessoas,
   };
-  // T5: data e necessidades são colunas novas. Se o banco ainda não as tiver, grava sem elas.
+  // T5: data e necessidades são colunas novas (migracao_telas.sql)
   const extras = {
     ...(e.dataDesejada && { data_desejada: e.dataDesejada }),
     ...(e.necessidades && { necessidades: e.necessidades }),
   };
-  let r = await db().from("pedidos").insert({ ...linha, ...extras }).select("id").single();
+  // R2/R3: intérprete e valor dividido (migracao_interpretes.sql), calculados aqui no servidor
+  const preco = Number(exp.preco_pessoa);
+  const valor = preco > 0 ? calcularValor(preco, pessoas ?? 1, exp.duracao_min, e.interprete) : null;
+  const doValor = {
+    ...(e.interprete && valor && { interprete_idioma: e.interprete }),
+    ...(valor && {
+      valor_experiencia: valor.experiencia,
+      valor_interprete: valor.valorInterprete,
+      taxa_servico: valor.taxa,
+    }),
+  };
+  // Se o banco ainda não tiver as colunas novas, grava sem elas (primeiro sem as da intérprete, depois sem nenhuma)
+  let r = await db().from("pedidos").insert({ ...linha, ...extras, ...doValor }).select("id").single();
+  if (r.error && Object.keys(doValor).length && COLUNA_INEXISTENTE.includes(r.error.code)) {
+    r = await db().from("pedidos").insert({ ...linha, ...extras }).select("id").single();
+  }
   if (r.error && Object.keys(extras).length && COLUNA_INEXISTENTE.includes(r.error.code)) {
     r = await db().from("pedidos").insert(linha).select("id").single();
   }

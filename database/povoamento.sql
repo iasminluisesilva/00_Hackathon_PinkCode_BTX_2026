@@ -1,0 +1,233 @@
+-- Conectaê · povoamento: mais 7 mulheres fictícias, 16 pedidos realizados e 3 conversas
+-- Base: documento "Povoamento do banco: dados fictícios das mulheres" (06/12).
+-- Rodar DEPOIS de schema.sql, seed.sql, traducoes_exemplo.sql e migracao_telas.sql.
+-- Pode rodar de novo sem apagar nada: só cria o que falta.
+-- Tudo inventado (exemplo = true). Pedidos com turista_tel 'demo-...' são simulados:
+-- na apresentação, digam que os números do painel e do Impacto são simulados.
+-- Códigos 0xx = mulheres de exemplo; as reais ganham de 100 a 999 em /api/publicar.
+
+-- Mulheres ---------------------------------------------------------------------
+insert into anfitrias (codigo, nome, bairro, saber, foto_desc_pt, foto_desc_en, foto_desc_es,
+  historia_pt, historia_en, historia_es, resumo_pt, resumo_en, resumo_es,
+  se_ve_empreendedora, autorizou_publicacao, exemplo) values
+  ('039', 'Tia Bete', 'Plataforma', 'samba',
+   'Ilustração de uma mulher de saia rodada sambando no quintal, com um prato e uma faca na mão.',
+   'Illustration of a woman in a full skirt dancing samba in a backyard, holding a plate and a knife.',
+   'Ilustración de una mujer con falda amplia bailando samba en un patio, con un plato y un cuchillo en la mano.',
+   'Minha mãe juntava as vizinhas no quintal todo domingo, com prato e faca no lugar de pandeiro. Aprendi a sambar miudinho antes de aprender a ler. Hoje quem puxa a roda sou eu, e quem chega entra.',
+   'Every Sunday my mother gathered the neighbors in the backyard, with a plate and a knife instead of a tambourine. I learned the samba miudinho before I learned to read. Today I''m the one who leads the roda, and whoever shows up joins in.',
+   'Mi madre reunía a las vecinas en el patio todos los domingos, con plato y cuchillo en lugar de pandero. Aprendí a bailar el samba miudinho antes de aprender a leer. Hoy soy yo quien lleva la rueda, y quien llega entra.',
+   'Puxa o samba de roda que a mãe começou no quintal de casa.',
+   'She leads the samba de roda her mother started in their backyard.',
+   'Lidera el samba de roda que su madre empezó en el patio de su casa.',
+   'sim', true, true),
+  ('048', 'Dona Nalva', 'Engenho Velho da Federação', 'samba',
+   'Ilustração de uma senhora de cabelo branco e vestido estampado tocando pandeiro.',
+   'Illustration of a white-haired woman in a patterned dress playing the pandeiro.',
+   'Ilustración de una señora de pelo blanco y vestido estampado tocando el pandero.',
+   'Aprendi a sambar nas festas de caruru do bairro, de pé descalço no chão de terra. Samba de roda é conversa: o canto chama e a gente responde no pé. Eu levo o pandeiro e ensino até quem nunca sambou.',
+   'I learned samba at the caruru feasts in my neighborhood, barefoot on the dirt floor. Samba de roda is a conversation: the song calls and we answer with our feet. I bring the pandeiro and teach even people who have never danced samba.',
+   'Aprendí a bailar samba en las fiestas de caruru del barrio, descalza sobre el piso de tierra. El samba de roda es una conversación: el canto llama y respondemos con los pies. Yo llevo el pandero y enseño hasta a quien nunca bailó samba.',
+   'Samba desde os 8 anos e leva a roda até onde você estiver.',
+   'She has danced samba since she was 8 and brings the roda wherever you are.',
+   'Baila samba desde los 8 años y lleva la rueda hasta donde estés.',
+   'mais_ou_menos', true, true),
+  ('057', 'Rosinha', 'Ribeira', 'artesanato',
+   'Ilustração de uma mulher costurando fuxicos coloridos numa varanda.',
+   'Illustration of a woman sewing colorful fabric yo-yos on a porch.',
+   'Ilustración de una mujer cosiendo rosetas de tela de colores en un balcón.',
+   'Minha avó dizia que pano nenhum se joga fora. Ela me ensinou a fazer fuxico com os retalhos da costureira da rua. Hoje faço colcha, bolsa e flor, e cada peça tem um pedaço da roupa de alguém.',
+   'My grandmother used to say no fabric should ever be thrown away. She taught me to make fuxico with scraps from the seamstress down the street. Today I make quilts, bags and flowers, and every piece holds a bit of someone''s clothes.',
+   'Mi abuela decía que ningún trapo se tira. Me enseñó a hacer fuxico con los retazos de la costurera de la calle. Hoy hago colchas, bolsos y flores, y cada pieza tiene un pedazo de la ropa de alguien.',
+   'Faz fuxico com retalho desde menina e ensina na varanda de casa.',
+   'She has made fuxico from fabric scraps since she was a girl and teaches it on her porch.',
+   'Hace fuxico con retazos desde niña y lo enseña en el balcón de su casa.',
+   'ainda_nao', true, true),
+  ('066', 'Dona Lia', 'Itapuã', 'artesanato',
+   'Ilustração de uma mulher enfiando sementes vermelhas e pretas num fio, com colares no pescoço.',
+   'Illustration of a woman threading red and black seeds onto a string, wearing necklaces.',
+   'Ilustración de una mujer ensartando semillas rojas y negras en un hilo, con collares al cuello.',
+   'Comecei catando semente no quintal da minha tia: mulungu, olho-de-cabra, lágrima-de-nossa-senhora. Com agulha e linha encerada, virou colar, virou pulseira, virou o sustento da casa. Cada semente tem um nome, e eu ensino todos.',
+   'I started by picking seeds in my aunt''s backyard: mulungu, olho-de-cabra, Job''s tears. With a needle and waxed thread, they became necklaces, bracelets, and what kept our house going. Every seed has a name, and I teach them all.',
+   'Empecé recogiendo semillas en el patio de mi tía: mulungu, ojo de cabra, lágrimas de Job. Con aguja e hilo encerado, se volvieron collares, pulseras y el sustento de la casa. Cada semilla tiene un nombre, y yo los enseño todos.',
+   'Transforma sementes do quintal em colares e pulseiras e ensina o nome de cada uma.',
+   'She turns backyard seeds into necklaces and bracelets and teaches the name of each one.',
+   'Convierte semillas del patio en collares y pulseras y enseña el nombre de cada una.',
+   'sim', true, true),
+  ('075', 'Dona Detinha', 'Santo Antônio', 'historias',
+   'Ilustração de uma senhora sentada na porta de um sobrado azul, com uma xícara de café.',
+   'Illustration of an elderly woman sitting at the door of a blue colonial house, holding a cup of coffee.',
+   'Ilustración de una señora sentada en la puerta de una casona azul, con una taza de café.',
+   'Nasci neste sobrado e daqui nunca saí. Vi a festa de Santo Antônio crescer, vi as vizinhas irem embora e os netos delas voltarem. Quem senta comigo na porta ouve o que não está nos livros.',
+   'I was born in this house and never left. I watched the Santo Antônio festival grow, watched the neighbors move away and their grandchildren come back. Whoever sits with me at the door hears what isn''t in the books.',
+   'Nací en esta casona y nunca me fui. Vi crecer la fiesta de San Antonio, vi a las vecinas irse y a sus nietos volver. Quien se sienta conmigo en la puerta oye lo que no está en los libros.',
+   'Mora no mesmo sobrado há 70 anos e guarda as histórias das vizinhas e das festas do bairro.',
+   'She has lived in the same house for 70 years and keeps the stories of the neighbors and the neighborhood festivals.',
+   'Vive en la misma casona hace 70 años y guarda las historias de las vecinas y las fiestas del barrio.',
+   'ainda_nao', true, true),
+  ('084', 'Dona Iraci', 'Lapinha', 'historias',
+   'Ilustração de uma avó contando história para duas crianças sentadas no chão.',
+   'Illustration of a grandmother telling a story to two children sitting on the floor.',
+   'Ilustración de una abuela contando un cuento a dos niños sentados en el suelo.',
+   'Minha avó veio do Recôncavo e trouxe na cabeça um baú de histórias. Toda noite tinha uma: de bicho que fala, de santo, de gente que fugiu e fez quilombo. Eu guardei todas e agora conto para quem quiser ouvir.',
+   'My grandmother came from the Recôncavo carrying a chest full of stories in her head. Every night there was one: about talking animals, about saints, about people who escaped and built a quilombo. I kept them all, and now I tell them to anyone who wants to listen.',
+   'Mi abuela vino del Recôncavo con un baúl de historias en la cabeza. Cada noche había una: de animales que hablan, de santos, de gente que huyó y formó un quilombo. Yo las guardé todas y ahora las cuento a quien quiera escuchar.',
+   'Conta as histórias e cantigas que ouviu da avó, que veio do Recôncavo.',
+   'She tells the stories and songs she heard from her grandmother, who came from the Recôncavo.',
+   'Cuenta las historias y canciones que oyó de su abuela, que vino del Recôncavo.',
+   'mais_ou_menos', true, true),
+  ('093', 'Dona Nice', 'Brotas', 'culinaria',
+   'Ilustração de uma mulher sorrindo com um tabuleiro de cocadas na cabeça.',
+   'Illustration of a smiling woman carrying a tray of cocadas on her head.',
+   'Ilustración de una mujer sonriente con una bandeja de cocadas en la cabeza.',
+   'Botei o tabuleiro na rua quando fiquei sozinha com três filhos. Cocada branca, cocada preta, bolinho de estudante: foi assim que paguei a faculdade da minha caçula. Hoje ensino as receitas para quem quiser aprender.',
+   'I set up my tray on the street when I was left alone with three children. White cocada, dark cocada, bolinho de estudante: that''s how I paid for my youngest daughter''s college. Today I teach the recipes to anyone who wants to learn.',
+   'Puse la bandeja en la calle cuando me quedé sola con tres hijos. Cocada blanca, cocada negra, bolinho de estudante: así pagué la universidad de mi hija menor. Hoy enseño las recetas a quien quiera aprender.',
+   'Vendeu doce de tabuleiro por 30 anos e ensina a cocada que pagou a faculdade da filha.',
+   'She sold sweets from a street tray for 30 years and teaches the cocada that paid for her daughter''s college.',
+   'Vendió dulces en bandeja por 30 años y enseña la cocada que pagó la universidad de su hija.',
+   'sim', true, true)
+on conflict (codigo) do nothing;
+
+-- Pergunta 6 das 3 do seed (só se ainda estiver vazia)
+update anfitrias a set se_ve_empreendedora = v.resposta
+from (values ('012', 'mais_ou_menos'), ('021', 'sim'), ('030', 'sim')) as v(codigo, resposta)
+where a.codigo = v.codigo and a.se_ve_empreendedora is null;
+
+-- Uma experiência por mulher ------------------------------------------------------
+insert into experiencias (anfitria_id, onde, titulo_pt, titulo_en, titulo_es,
+  descricao_pt, descricao_en, descricao_es, duracao_min, preco_pessoa, max_pessoas,
+  local_desc, lat, lng, acessibilidade, passos_pt)
+select a.id, v.onde, v.titulo_pt, v.titulo_en, v.titulo_es, v.descricao_pt, v.descricao_en,
+  v.descricao_es, v.duracao_min, v.preco_pessoa, v.max_pessoas, v.local_desc, v.lat, v.lng,
+  v.acessibilidade, v.passos_pt
+from (values
+  ('039', 'no_espaco_dela',
+   'Samba de roda no quintal da Tia Bete', 'Samba de roda in Tia Bete''s backyard', 'Samba de roda en el patio de Tia Bete',
+   'Você aprende o samba miudinho, toca prato e faca e canta as chulas com o grupo dela, no quintal.',
+   'You learn the samba miudinho, play plate and knife and sing the chulas with her group in the backyard.',
+   'Aprendes el samba miudinho, tocas plato y cuchillo y cantas las chulas con su grupo, en el patio.',
+   120, 70.00, 12, 'Quintal dela, em Plataforma', -12.897::double precision, -38.488::double precision,
+   array['sem_degraus']::text[],
+   array['Ela conta como a mãe começou a roda no quintal', 'Você aprende o passo miudinho, sem tirar o pé do chão', 'Todo mundo toca prato e faca, pandeiro e palmas', 'Roda final com as cantigas do grupo']::text[]),
+  ('048', 'vai_ate_voce',
+   'Samba de roda onde você estiver', 'Samba de roda wherever you are', 'Samba de roda donde estés',
+   'A Dona Nalva vai até o seu Airbnb ou hotel com pandeiro e prato e ensina o samba miudinho e as cantigas da roda.',
+   'Dona Nalva comes to your Airbnb or hotel with a pandeiro and a plate and teaches you the samba miudinho and the songs of the roda.',
+   'Dona Nalva va a tu Airbnb u hotel con pandero y plato y te enseña el samba miudinho y las canciones de la rueda.',
+   90, 60.00, 15, 'No seu Airbnb ou hotel', null::double precision, null::double precision,
+   array['surdos']::text[],
+   array['Ela chega com o pandeiro e conta das festas de caruru do bairro', 'Você aprende o passo miudinho', 'Ela ensina as cantigas e as palmas', 'Roda de samba com todo mundo']::text[]),
+  ('057', 'no_espaco_dela',
+   'Oficina de fuxico na varanda', 'Fuxico workshop on the porch', 'Taller de fuxico en el balcón',
+   'Você aprende a fazer fuxico com retalhos e leva para casa a peça que fez, enquanto a Rosinha conta a história de cada pano.',
+   'You learn to make fuxico from fabric scraps and take home the piece you made, while Rosinha tells the story of each fabric.',
+   'Aprendes a hacer fuxico con retazos y te llevas la pieza que hiciste, mientras Rosinha cuenta la historia de cada tela.',
+   150, 80.00, 6, 'Varanda dela, na Ribeira', -12.917::double precision, -38.501::double precision,
+   array['ambiente_calmo', 'surdos']::text[],
+   array['Você escolhe os retalhos e ouve de onde veio cada pano', 'Ela ensina a cortar, alinhavar e franzir o fuxico', 'Você monta uma flor ou um chaveiro', 'Café na varanda, e a peça vai com você']::text[]),
+  ('066', 'vai_ate_voce',
+   'Biojoias: colar de sementes da Bahia', 'Seed jewelry: a necklace of Bahian seeds', 'Biojoyas: collar de semillas de Bahía',
+   'A Dona Lia vai até o seu Airbnb ou hotel com as sementes e ensina você a montar um colar ou uma pulseira para levar.',
+   'Dona Lia comes to your Airbnb or hotel with her seeds and teaches you to make a necklace or bracelet to take home.',
+   'Dona Lia va a tu Airbnb u hotel con sus semillas y te enseña a armar un collar o una pulsera para llevarte.',
+   120, 70.00, 8, 'No seu Airbnb ou hotel', null::double precision, null::double precision,
+   array['ambiente_calmo', 'audiodescricao']::text[],
+   array['Ela mostra as sementes e conta o nome de cada uma', 'Você escolhe as cores e desenha o seu colar', 'Com agulha e linha encerada, vocês montam a peça', 'Você leva o colar ou a pulseira que fez']::text[]),
+  ('075', 'no_espaco_dela',
+   'Café e histórias na porta da Dona Detinha', 'Coffee and stories at Dona Detinha''s door', 'Café e historias en la puerta de Dona Detinha',
+   'Você senta com ela na porta do sobrado, toma café com bolo de aipim e ouve as histórias do bairro e das mulheres que viveram nele.',
+   'You sit with her at the door of her house, have coffee with cassava cake and hear the stories of the neighborhood and the women who lived there.',
+   'Te sientas con ella en la puerta de la casona, tomas café con torta de yuca y escuchas las historias del barrio y de las mujeres que vivieron en él.',
+   90, 60.00, 6, 'Porta do sobrado dela, no Santo Antônio', -12.966::double precision, -38.509::double precision,
+   array['ambiente_calmo', 'audiodescricao']::text[],
+   array['Café com bolo de aipim na porta do sobrado', 'Ela conta como era o bairro quando era menina', 'Histórias das vizinhas, das festas e da trezena de Santo Antônio', 'Você pergunta o que quiser']::text[]),
+  ('084', 'vai_ate_voce',
+   'Histórias de avó para a família toda', 'Grandma''s stories for the whole family', 'Historias de abuela para toda la familia',
+   'A Dona Iraci vai até o seu Airbnb ou hotel e conta as histórias e cantigas que ouviu da avó. É boa para fazer com crianças.',
+   'Dona Iraci comes to your Airbnb or hotel and tells the stories and songs she heard from her grandmother. Great to do with children.',
+   'Dona Iraci va a tu Airbnb u hotel y cuenta las historias y canciones que oyó de su abuela. Ideal para hacer con niños.',
+   90, 60.00, 10, 'No seu Airbnb ou hotel', null::double precision, null::double precision,
+   array['audiodescricao']::text[],
+   array['Ela chega e pergunta de onde vocês vêm', 'Histórias de bicho que fala, de santo e de quilombo', 'Cantigas de roda para cantar junto', 'Cada um conta uma história da sua terra']::text[]),
+  ('093', 'no_espaco_dela',
+   'Cocada e doces de tabuleiro', 'Cocada and Bahian street sweets', 'Cocada y dulces de bandeja',
+   'Na cozinha dela, você faz cocada branca, cocada preta e bolinho de estudante e ouve como o tabuleiro sustentou a família.',
+   'In her kitchen, you make white cocada, dark cocada and bolinho de estudante, and hear how the street tray supported her family.',
+   'En su cocina, haces cocada blanca, cocada negra y bolinho de estudante, y escuchas cómo la bandeja sostuvo a su familia.',
+   150, 90.00, 6, 'Cozinha dela, em Brotas', -12.988::double precision, -38.495::double precision,
+   array['sem_degraus', 'banheiro_adaptado']::text[],
+   array['Ela mostra o tabuleiro e conta os 30 anos de rua', 'Você rala o coco e apura a cocada no tacho', 'Juntos, vocês fritam o bolinho de estudante', 'Você leva uma caixinha de doces para casa']::text[])
+) as v(codigo, onde, titulo_pt, titulo_en, titulo_es, descricao_pt, descricao_en, descricao_es,
+       duracao_min, preco_pessoa, max_pessoas, local_desc, lat, lng, acessibilidade, passos_pt)
+join anfitrias a on a.codigo = v.codigo
+where not exists (select 1 from experiencias e where e.anfitria_id = a.id);
+
+-- Pedidos já realizados (painel dela e Impacto). Valor = preço por pessoa x pessoas
+insert into pedidos (experiencia_id, turista_nome, turista_tel, idioma_turista, pessoas,
+  valor_total, status, data_desejada, criado_em)
+select e.id, v.turista, v.tel, v.idioma, v.pessoas, e.preco_pessoa * v.pessoas, 'realizado',
+  v.data::date, v.criado::timestamptz
+from (values
+  ('021', 'Emma', 'demo-emma-021', 'en', 4, '2026-11-14', '2026-11-11 10:12-03'),
+  ('012', 'Lucía', 'demo-lucia-012', 'es', 6, '2026-11-21', '2026-11-17 19:40-03'),
+  ('030', 'Aisha', 'demo-aisha-030', 'en', 2, '2026-10-18', '2026-10-15 09:05-03'),
+  ('039', 'Camille', 'demo-camille-039', 'en', 8, '2026-11-08', '2026-11-04 16:22-03'),
+  ('048', 'Martina', 'demo-martina-048', 'es', 10, '2026-11-27', '2026-11-24 21:03-03'),
+  ('057', 'Hannah', 'demo-hannah-057', 'en', 3, '2026-10-25', '2026-10-22 11:47-03'),
+  ('066', 'Juliana', 'demo-juliana-066', 'pt', 4, '2026-11-02', '2026-10-30 08:31-03'),
+  ('075', 'Carmen', 'demo-carmen-075', 'es', 2, '2026-11-16', '2026-11-13 14:18-03'),
+  ('084', 'Olivia', 'demo-olivia-084', 'en', 5, '2026-11-22', '2026-11-19 18:55-03'),
+  ('093', 'Fernanda', 'demo-fernanda-093', 'pt', 4, '2026-11-29', '2026-11-26 12:09-03'),
+  ('012', 'James', 'demo-james-012', 'en', 3, '2026-10-11', '2026-10-08 20:26-03'),
+  ('021', 'Mateo', 'demo-mateo-021', 'es', 7, '2026-12-05', '2026-12-02 15:37-03'),
+  ('039', 'Laura', 'demo-laura-039', 'pt', 6, '2026-11-29', '2026-11-25 10:50-03'),
+  ('030', 'Daniela', 'demo-daniela-030', 'es', 3, '2026-12-03', '2026-11-30 17:14-03'),
+  ('066', 'Grace', 'demo-grace-066', 'en', 6, '2026-12-01', '2026-11-28 09:42-03'),
+  ('093', 'Isabel', 'demo-isabel-093', 'es', 2, '2026-10-30', '2026-10-27 13:25-03')
+) as v(codigo, turista, tel, idioma, pessoas, data, criado)
+join anfitrias a on a.codigo = v.codigo
+join experiencias e on e.anfitria_id = a.id and e.publicada
+where not exists (select 1 from pedidos p where p.turista_tel = v.tel);
+
+-- Conversas de exemplo de 3 pedidos (aparecem no pedido, no painel dela)
+insert into mensagens (pedido_id, direcao, tipo, idioma_original, texto_original,
+  texto_traduzido, transcricao, criado_em)
+select p.id, m.direcao, m.tipo, m.idioma, m.original, m.traduzido, m.transcricao,
+  p.criado_em + make_interval(mins => m.minutos)
+from (values
+  ('demo-emma-021', 'turista_para_anfitria', 'texto', 'en',
+   'Hi! My friends and I are visiting Salvador, 4 of us. Can we join your capoeira circle on Saturday? (#021)',
+   'Oi! Eu e meus amigos estamos visitando Salvador, somos 4. Podemos participar da sua roda de capoeira no sábado? (#021)',
+   null, 0),
+  ('demo-emma-021', 'anfitria_para_turista', 'audio', 'pt',
+   'Pode sim! Sábado às 16h, no Pelourinho. Venham de roupa leve, que a gente joga descalço.',
+   'Yes, you can! Saturday at 4 pm, in Pelourinho. Wear light clothes, we play barefoot.',
+   'Pode sim! Sábado às 16h, no Pelourinho. Venham de roupa leve, que a gente joga descalço.', 6),
+  ('demo-emma-021', 'turista_para_anfitria', 'texto', 'en',
+   'Perfect, see you there!',
+   'Perfeito, até lá!',
+   null, 9),
+  ('demo-martina-048', 'turista_para_anfitria', 'texto', 'es',
+   '¡Hola! Somos 10 de un grupo de danza de Montevideo. ¿Podés venir a nuestro Airbnb en la Barra el viernes? (#048)',
+   'Olá! Somos 10 de um grupo de dança de Montevidéu. Você pode vir ao nosso Airbnb na Barra na sexta? (#048)',
+   null, 0),
+  ('demo-martina-048', 'anfitria_para_turista', 'audio', 'pt',
+   'Posso, sim! Sexta às 19h eu chego com o pandeiro. Arrastem os móveis da sala, que a roda precisa de espaço.',
+   '¡Sí, puedo! El viernes a las 19 llego con el pandero. Muevan los muebles de la sala, que la rueda necesita espacio.',
+   'Posso, sim! Sexta às 19h eu chego com o pandeiro. Arrastem os móveis da sala, que a roda precisa de espaço.', 12),
+  ('demo-olivia-084', 'turista_para_anfitria', 'texto', 'en',
+   'Hello! We''re a family of 5 with three kids (6, 9 and 12). Would the stories work for them? (#084)',
+   'Olá! Somos uma família de 5, com três crianças (6, 9 e 12 anos). As histórias funcionam para elas? (#084)',
+   null, 0),
+  ('demo-olivia-084', 'anfitria_para_turista', 'texto', 'pt',
+   'Funcionam sim! Tenho história para cada idade, e as cantigas eles aprendem rapidinho. Domingo à tarde está bom para vocês?',
+   'They do! I have a story for every age, and kids pick up the songs quickly. Does Sunday afternoon work for you?',
+   null, 20),
+  ('demo-olivia-084', 'turista_para_anfitria', 'texto', 'en',
+   'Sunday at 3 pm would be great. Thank you!',
+   'Domingo às 15h seria ótimo. Obrigada!',
+   null, 25)
+) as m(tel, direcao, tipo, idioma, original, traduzido, transcricao, minutos)
+join pedidos p on p.turista_tel = m.tel
+where not exists (select 1 from mensagens x where x.pedido_id = p.id);

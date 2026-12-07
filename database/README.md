@@ -12,9 +12,10 @@ Supabase → **SQL Editor** → cole o arquivo inteiro → **Run**, nesta ordem:
 | 2 | `seed.sql` | As 3 mulheres de exemplo e a conversa da Sofía | sim |
 | 3 | `traducoes_exemplo.sql` | Inglês e espanhol das 3 mulheres de exemplo | sim |
 | 4 | `migracao_telas.sql` | Mapa, acessibilidade, passos, pedido rápido e pergunta 6 (telas de 06/12, 22h) | sim (07/12, 6h50) |
+| 5 | `povoamento.sql` | Mais 7 mulheres fictícias, 16 pedidos realizados e 3 conversas (documento "Povoamento do banco") | sim (07/12, pela API) |
 
-Depois confira em **Table Editor**: `anfitrias` com 3 linhas (Dona Cida #012, Mestra Dandara #021,
-Neide #030) e `experiencias` com 3. Em **Storage** aparece o bucket `historias`.
+Depois confira em **Table Editor**: `anfitrias` com 10 linhas e `experiencias` com 10. Em **Storage**
+aparece o bucket `historias`.
 
 Todos **podem rodar de novo** sem apagar nada: só criam o que falta. Sem o 4, o site funciona completando
 as 3 mulheres com os dados de `apps/web/lib/demo.ts`, mas filtros de acessibilidade, pin no mapa e a % de
@@ -126,9 +127,18 @@ db().from("experiencias").select("id").eq("anfitria_id", id).eq("publicada", tru
 
 ## Dados da demo (seed)
 
-- 3 mulheres (Dona Cida #012, Mestra Dandara #021, Neide #030) com história em primeira pessoa
-  e uma experiência cada (todas com `exemplo = true`). O documento "Povoamento do banco" pede 8 a 10
-  no total: faltam 5 a 7, e alguns pedidos realizados para o painel e o Impacto não mostrarem R$ 0.
+- 10 mulheres fictícias, todas com `exemplo = true`, história em primeira pessoa, PT/EN/ES e uma
+  experiência cada. As 3 do `seed.sql`: Dona Cida #012, Mestra Dandara #021, Neide #030. As 7 do
+  `povoamento.sql`: Tia Bete #039 (samba, Plataforma), Dona Nalva #048 (samba, Engenho Velho da
+  Federação), Rosinha #057 (artesanato, Ribeira), Dona Lia #066 (artesanato, Itapuã), Dona Detinha #075
+  (histórias, Santo Antônio), Dona Iraci #084 (histórias, Lapinha) e Dona Nice #093 (culinária, Brotas).
+  Códigos 0xx são de exemplo; as mulheres reais ganham de 100 a 999 em `/api/publicar`.
+- 16 pedidos `realizado` simulados (`turista_tel = demo-<nome>-<código>`), de outubro a 5 de dezembro:
+  somam R$ 5.620 no Impacto. A pergunta 6 das 10 dá 50% de empreendedoras. Na apresentação, digam que
+  são números simulados. Três desses pedidos têm conversa traduzida (Emma com a Mestra Dandara, Martina
+  com a Dona Nalva, Olivia com a Dona Iraci), que aparece no pedido, no painel dela.
+- Os passos das 7 novas estão só em português (`passos_pt`): nas páginas em inglês e espanhol eles
+  aparecem em português, como acontece com quem se cadastra de verdade.
 - Telefone fictício da Dona Cida em `anfitrias_privado`. Para a demo com WhatsApp de verdade, troque
   pelo celular de quem faz a "anfitriã" (comando no fim do `seed.sql`).
 - Conversa simulada da Sofía (Argentina, espanhol, 6 pessoas) com a Dona Cida: uma mensagem e uma

@@ -153,6 +153,7 @@ export function useConversa(
           base.pessoas = String(rascunho.pessoas);
           if (rascunho.data) base.data_desejada = rascunho.data;
           if (rascunho.necessidades) base.necessidades = rascunho.necessidades;
+          if (rascunho.interprete) base.interprete = rascunho.interprete;
         }
       }
       let r: Response;

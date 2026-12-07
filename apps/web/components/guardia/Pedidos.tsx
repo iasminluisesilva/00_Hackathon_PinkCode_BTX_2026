@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import type { PedidoGuardia } from "@/lib/painel";
 import type { StatusPedido } from "@/lib/tipos";
+import { NOME_IDIOMA_INTERPRETE } from "@/lib/precos";
 import { STATUS_PEDIDO, dataDoPedido, linguaDa, pessoasTexto, rota } from "./util";
 
 // Pílula de status do pedido: novo · aceito · realizado · recusado
@@ -27,6 +28,7 @@ export function CartaoPedido({ pedido, codigo, mostrarTitulo }: { pedido: Pedido
     maiuscula(dataDoPedido(pedido)),
     pessoasTexto(pedido.pessoas),
     lingua && lingua !== "português" ? `fala ${lingua}` : null,
+    pedido.interprete_idioma ? `com intérprete de ${NOME_IDIOMA_INTERPRETE[pedido.interprete_idioma]}` : null,
   ].filter(Boolean);
 
   return (

@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { connection, type NextRequest } from "next/server";
 import { ErroApi, exigir, lerJson, tratar } from "@/lib/api";
 import { carregarConversa, pedidoAbertoDaTurista, processarMensagem, type Papel } from "@/lib/conversa";
+import { idiomaInterprete } from "@/lib/precos";
 
 export const maxDuration = 60;
 
@@ -12,7 +13,7 @@ export const maxDuration = 60;
 // POST /api/chat                 JSON ou FormData:
 //   turista começando:  { papel: "turista", codigo: "012", nome?: "Sofía", texto: "¡Hola! ..." }
 //                       + do pedido rápido (T5), opcionais: pessoas: 4, data_desejada: "2026-12-12",
-//                         necessidades: "uso cadeira de rodas"
+//                         necessidades: "uso cadeira de rodas", interprete: "en" | "es" | "libras"
 //   continuando:        { papel: "turista" | "anfitria", pedido_id, texto }
 //   áudio:              FormData com "audio" (Blob) + os mesmos campos
 
@@ -84,6 +85,7 @@ export async function POST(req: Request) {
       pessoas: pessoasValidas(campos.pessoas),
       dataDesejada: dataValida(campos.data_desejada),
       necessidades: textoCurto(campos.necessidades),
+      interprete: idiomaInterprete(campos.interprete) ?? undefined,
     });
     if (saida.status !== "ok") return Response.json(saida, { status: 422 });
     return Response.json(saida);

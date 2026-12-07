@@ -1,5 +1,7 @@
 import "server-only";
 import { VITRINE_DEMO } from "./demo";
+import { vagasDosPedidos, type InterpreteDoPedido } from "./interpretes";
+import { idiomaInterprete, type IdiomaInterprete } from "./precos";
 import { checar, db, supabaseConfigurado } from "./supabase";
 import { idiomaSuportado } from "./textos";
 import {
@@ -60,6 +62,10 @@ export type PedidoGuardia = {
   valor_total: number | null;
   status: StatusPedido;
   criado_em: string;
+  // Intérprete (database/migracao_interpretes.sql; null enquanto não roda)
+  interprete_idioma: IdiomaInterprete | null;
+  valor_experiencia: number | null; // o que ela recebe: 100% do preço dela × pessoas
+  interprete: InterpreteDoPedido | null; // a vaga: procurando (aberta) ou quem vai (preenchida)
 };
 
 export type DadosGuardia = {
@@ -130,6 +136,9 @@ function paraPedido(l: Linha, exps: Map<string, ExperienciaGuardia>): PedidoGuar
     valor_total: numero(l.valor_total),
     status: STATUS.includes(status) ? status : "novo",
     criado_em: String(l.criado_em ?? ""),
+    interprete_idioma: idiomaInterprete(l.interprete_idioma),
+    valor_experiencia: numero(l.valor_experiencia),
+    interprete: null,
   };
 }
 
@@ -222,7 +231,11 @@ export async function carregarGuardia(codigo: string): Promise<DadosGuardia | nu
     "pedidos da guardiã",
   ) ?? []) as Linha[];
 
-  return { guardia, experiencias, pedidos: linhasPed.map((l) => paraPedido(l, porId)), origem: "supabase" };
+  const pedidos = linhasPed.map((l) => paraPedido(l, porId));
+  // A intérprete de cada pedido que pediu uma (vaga aberta = procurando; preenchida = quem vai)
+  const vagas = await vagasDosPedidos(pedidos.filter((p) => p.interprete_idioma).map((p) => p.id));
+  for (const p of pedidos) p.interprete = vagas.get(p.id) ?? null;
+  return { guardia, experiencias, pedidos, origem: "supabase" };
 }
 
 // Um pedido dela, com a conversa. null no pedido = não existe ou é de outra guardiã.

@@ -1,5 +1,7 @@
 import { ErroApi, lerJson, tratar } from "@/lib/api";
+import { faltaMigracao } from "@/lib/interpretes";
 import { uuidValido } from "@/lib/painel";
+import { ANTECEDENCIA_HORAS, idiomaInterprete } from "@/lib/precos";
 import { checar, db } from "@/lib/supabase";
 import type { StatusPedido } from "@/lib/tipos";
 
@@ -9,7 +11,8 @@ import type { StatusPedido } from "@/lib/tipos";
 //   → { pedido: { id, status, valor_total } }
 // Caminhos possíveis: novo → aceito | recusado · aceito → realizado (409 nos outros).
 // valor_total só vai com "realizado" (é o que ela recebeu: entra na renda do painel e no impacto).
-// Sem valor_total, usa a sugestão: preço por pessoa × pessoas (quando dá para calcular).
+// Sem valor_total, usa a sugestão: o valor da experiência gravado no pedido ou preço por pessoa × pessoas.
+// Aceitar um pedido com intérprete abre a vaga no mural das intérpretes (vagas_interprete).
 //
 // Sem login (demo): qualquer pessoa com o id do pedido consegue mudar o status. Na versão final,
 // conferir que a guardiã logada é dona da experiência do pedido antes de mudar.
@@ -25,10 +28,15 @@ const TRANSICOES: Record<StatusPedido, StatusPedido[]> = {
 const VALOR_MAXIMO = 99_999_999.99; // numeric(10,2)
 const CAMPOS = new Set(["status", "valor_total"]);
 
+// Lido com "*": as colunas da intérprete (database/migracao_interpretes.sql) podem ainda não existir
 type Linha = {
   id: string;
   status: StatusPedido | null;
   pessoas: number | null;
+  data_desejada?: string | null;
+  interprete_idioma?: string | null;
+  valor_interprete?: number | string | null;
+  valor_experiencia?: number | string | null;
   experiencia: { preco_pessoa: number | string | null } | null;
 };
 
@@ -62,7 +70,7 @@ export async function PATCH(req: Request, ctx: RouteContext<"/api/pedidos/[id]">
     const atual = checar(
       await db()
         .from("pedidos")
-        .select("id, status, pessoas, experiencia:experiencias(preco_pessoa)")
+        .select("*, experiencia:experiencias(preco_pessoa)")
         .eq("id", id)
         .maybeSingle(),
       "buscar pedido",
@@ -77,7 +85,9 @@ export async function PATCH(req: Request, ctx: RouteContext<"/api/pedidos/[id]">
     const mudanca: { status: StatusPedido; valor_total?: number | null } = { status };
     if (status === "realizado") {
       const preco = Number(atual.experiencia?.preco_pessoa);
-      const sugestao = preco > 0 && atual.pessoas ? Math.round(preco * atual.pessoas * 100) / 100 : null;
+      const gravado = Number(atual.valor_experiencia);
+      const sugestao =
+        gravado > 0 ? gravado : preco > 0 && atual.pessoas ? Math.round(preco * atual.pessoas * 100) / 100 : null;
       mudanca.valor_total = valor ?? sugestao;
     }
 
@@ -91,6 +101,8 @@ export async function PATCH(req: Request, ctx: RouteContext<"/api/pedidos/[id]">
     } | null;
     if (!linha) throw new ErroApi(409, "O pedido mudou enquanto você mexia. Atualize a página.");
 
+    if (status === "aceito") await abrirVaga(atual);
+
     return Response.json({
       pedido: {
         id: linha.id,
@@ -99,4 +111,22 @@ export async function PATCH(req: Request, ctx: RouteContext<"/api/pedidos/[id]">
       },
     });
   });
+}
+
+// Pedido com intérprete: ao aceitar, a vaga entra no mural (uma por pedido). A vaga expira 48h
+// antes da data; sem data combinada, fica aberta até alguém aceitar.
+async function abrirVaga(p: Linha) {
+  const idioma = idiomaInterprete(p.interprete_idioma);
+  const valor = Number(p.valor_interprete);
+  if (!idioma || !(valor > 0)) return;
+  const expira = p.data_desejada
+    ? new Date(new Date(`${p.data_desejada}T09:00:00-03:00`).getTime() - ANTECEDENCIA_HORAS * 3600_000).toISOString()
+    : null;
+  const ja = await db().from("vagas_interprete").select("id").eq("pedido_id", p.id).limit(1);
+  if (faltaMigracao(ja.error)) return; // migração não rodou: o pedido não tem intérprete gravada mesmo
+  if (checar(ja, "vaga do pedido")?.length) return;
+  checar(
+    await db().from("vagas_interprete").insert({ pedido_id: p.id, idioma, valor, expira_em: expira }),
+    "abrir vaga de intérprete",
+  );
 }

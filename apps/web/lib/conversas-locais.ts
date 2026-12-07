@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import type { Idioma, Saber } from "./tipos";
+import { idiomaInterprete, type IdiomaInterprete } from "./precos";
 
 // T6 · Conversas: as conversas que a turista abriu neste navegador (sem login), guardadas pelo
 // chat (/conversa) depois de cada envio e ao abrir ?pedido=. Mesmo padrão de lib/salvas.ts:
@@ -89,6 +90,7 @@ export type Rascunho = {
   pessoas: number;
   data?: string; // YYYY-MM-DD
   necessidades?: string;
+  interprete?: IdiomaInterprete; // R2: intérprete de inglês, espanhol ou Libras (sem: tradução pelo app)
   mensagem: string;
 };
 
@@ -116,6 +118,7 @@ function lerRascunho(codigo: string): Rascunho | null {
         mensagem: v.mensagem,
         data: typeof v.data === "string" ? v.data : undefined,
         necessidades: typeof v.necessidades === "string" ? v.necessidades : undefined,
+        interprete: idiomaInterprete(v.interprete) ?? undefined,
       };
     }
   } catch {

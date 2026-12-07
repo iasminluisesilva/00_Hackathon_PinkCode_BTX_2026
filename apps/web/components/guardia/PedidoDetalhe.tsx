@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ArrowLeft, Check, CircleCheck, Languages, LoaderCircle, Mic, RotateCcw, Send, Square, Trash2, X } from "lucide-react";
 import type { PedidoGuardia } from "@/lib/painel";
+import { NOME_IDIOMA_INTERPRETE } from "@/lib/precos";
 import type { Mensagem, StatusPedido } from "@/lib/tipos";
 import { BotaoOuvir } from "../BotaoOuvir";
 import { Folha } from "../Folha";
@@ -67,7 +68,9 @@ export function PedidoDetalhe({
   // Idioma da turista: o do pedido ou o da primeira mensagem dela
   const lingua =
     linguaDa(pedido.idioma_turista) ?? linguaDa(mensagens.find(daTurista)?.idioma_original ?? null) ?? null;
-  const sugestao = valorSugerido(pedido.preco_pessoa, pedido.pessoas);
+  // Com o valor gravado no pedido (reserva com valor dividido), a sugestão é ele
+  const sugestao = pedido.valor_experiencia ?? valorSugerido(pedido.preco_pessoa, pedido.pessoas);
+  const idiomaInterprete = pedido.interprete_idioma ? NOME_IDIOMA_INTERPRETE[pedido.interprete_idioma] : null;
 
   // Conversa ao vivo: pedidos e mensagens não são públicos no Supabase, então pergunta à API
   // a cada poucos segundos (como o chat da T6). Para quando a aba fica escondida.
@@ -114,7 +117,9 @@ export function PedidoDetalhe({
       setStatus(j.pedido?.status ?? novo);
       if (j.pedido && "valor_total" in j.pedido) setValor(j.pedido.valor_total ?? null);
       setRetorno(
-        novo === "aceito"
+        novo === "aceito" && idiomaInterprete
+          ? `Pedido aceito. A gente já está procurando uma intérprete de ${idiomaInterprete} para ir com vocês.`
+          : novo === "aceito"
           ? `Pedido aceito. Combine os detalhes com ${nome} na conversa aqui embaixo.`
           : novo === "recusado"
             ? "Pedido recusado."
@@ -182,7 +187,12 @@ export function PedidoDetalhe({
         : `${nome} fala português.`,
     ],
   ];
+  // Intérprete: ela fica sabendo quem vai junto (RESERVA_E_INTERPRETES.md, "Ajustes no lado da guardiã")
+  if (idiomaInterprete) dados.push(["Intérprete", textoInterprete(pedido, status, idiomaInterprete)]);
+  // Ela vê só o valor dela: 100% do preço dela × pessoas (a intérprete e a taxa são pagas à parte)
+  const recebe = sugestao;
   if (status === "realizado" && valor !== null) dados.push(["Valor recebido", reais(valor)]);
+  else if (status !== "recusado" && recebe !== null) dados.push(["Você recebe", reais(recebe)]);
 
   const leitura = [
     `Pedido de ${nome}. Situação: ${STATUS_PEDIDO[status].rotulo}.`,
@@ -373,6 +383,17 @@ export function PedidoDetalhe({
       </Folha>
     </>
   );
+}
+
+// "Júlia vai com vocês" · "Procurando" · aviso antes de aceitar
+function textoInterprete(p: PedidoGuardia, status: StatusPedido, idioma: string): string {
+  if (status === "novo") return `A turista pediu intérprete de ${idioma}. Quando você aceitar, a gente procura uma intérprete.`;
+  if (p.interprete?.status === "preenchida") {
+    return `${p.interprete.nome ?? "Uma intérprete"} vai com vocês (intérprete de ${idioma}).`;
+  }
+  if (p.interprete?.status === "expirada") return `Nenhuma intérprete de ${idioma} pôde ir. A conversa segue com a tradução do app.`;
+  if (status === "recusado") return `A turista tinha pedido intérprete de ${idioma}.`;
+  return `Com intérprete de ${idioma}: procurando.`;
 }
 
 // Pergunta o valor recebido (sugestão: preço × pessoas). Vai para valor_total, a renda e o impacto.

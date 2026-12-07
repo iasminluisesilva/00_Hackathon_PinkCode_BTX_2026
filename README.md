@@ -49,7 +49,7 @@ combinado na conversa, com Pix direto para ela. Detalhes em `docs/Modelagem_de_N
 **Falta para o Demoday** (em ordem)
 - [x] Rodar `database/migracao_telas.sql` no Supabase: liga filtros de acessibilidade, pin no mapa, passos e a % de empreendedoras (feito 07/12, 6h50)
 - [ ] Gravar o áudio da história da Dona Cida (20 a 40 s, voz de alguém da equipe, marcado como exemplo) e subir no bucket `historias`
-- [ ] Cadastrar mais 5 a 7 mulheres fictícias (documento "Povoamento do banco") e alguns pedidos realizados, para o painel e o Impacto não mostrarem R$ 0
+- [x] Cadastrar mais 5 a 7 mulheres fictícias (documento "Povoamento do banco") e alguns pedidos realizados: 10 mulheres no ar, 16 pedidos simulados, Impacto com R$ 5.620 e 50% (`database/povoamento.sql`, feito 07/12). Na apresentação, dizer que os números são simulados
 - [ ] Decidir sobre a chave da OpenAI: sem ela, o cadastro devolve sempre a Dona Cida de exemplo e o áudio não vira texto
 - [ ] Juntar a branch `feat/animacoes-e-pitch` na `main`
 - [ ] WhatsApp de verdade não está configurado: a demo usa o `/pitch` (plano B), o que já basta

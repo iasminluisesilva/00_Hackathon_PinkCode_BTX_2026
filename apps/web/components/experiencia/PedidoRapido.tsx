@@ -7,15 +7,17 @@ import { Folha } from "@/components/Folha";
 import { usePreferencias } from "@/components/Preferencias";
 import { guardarRascunho } from "@/lib/conversas-locais";
 import { campo, formatarPreco } from "@/lib/i18n";
+import { ANTECEDENCIA_HORAS, IDIOMAS_INTERPRETE, calcularValor, type IdiomaInterprete } from "@/lib/precos";
 import type { ItemVitrine } from "@/lib/tipos";
-import { hojeISO, linkWhatsapp, montarMensagem } from "./mensagem";
+import { formatarData, hojeISO, linkWhatsapp, montarMensagem } from "./mensagem";
 import { TEXTOS } from "./textos";
 
 // Sem máximo informado, o contador para aqui
 const MAXIMO_PADRAO = 20;
 
-// T5 · Pedido rápido (painel que sobe de baixo). Antes de falar com ela: nome, data, pessoas e
-// necessidade de acessibilidade. Com o número da plataforma, abre o WhatsApp com a mensagem pronta;
+// T5 · Pedido rápido (painel que sobe de baixo). Antes de falar com ela: nome, data, pessoas,
+// necessidade de acessibilidade e, desde 07/12, como vão conversar (R2: tradução pelo app ou
+// intérprete da comunidade) com o valor dividido (R3, RESERVA_E_INTERPRETES.md). Com o número da plataforma, abre o WhatsApp com a mensagem pronta;
 // sem ele, continua no chat do site (/conversa) com tudo preenchido.
 export function PedidoRapido({
   item,
@@ -39,12 +41,18 @@ export function PedidoRapido({
   const [data, setData] = useState("");
   const [pessoas, setPessoas] = useState(1);
   const [necessidades, setNecessidades] = useState("");
+  const [interprete, setInterprete] = useState<IdiomaInterprete | null>(null);
   const [erros, setErros] = useState<{ nome?: string; data?: string }>({});
 
   const maximo = Math.max(1, item.max_pessoas ?? MAXIMO_PADRAO);
   const titulo = campo(item, "titulo", lang);
-  const mensagem = montarMensagem({ lang, titulo, codigo: item.codigo, pessoas, data, necessidades });
-  const total = item.preco_pessoa != null ? formatarPreco(item.preco_pessoa * pessoas, lang) : "";
+  const mensagem = montarMensagem({ lang, titulo, codigo: item.codigo, pessoas, data, necessidades, interprete });
+  // R3: o mesmo cálculo do servidor (lib/precos.ts). Sem preço dela, não dá para mostrar o total.
+  const valor = item.preco_pessoa != null ? calcularValor(item.preco_pessoa, pessoas, item.duracao_min, interprete) : null;
+  const precoInterprete = (i: IdiomaInterprete) => calcularValor(0, pessoas, item.duracao_min, i).valorInterprete;
+  const r$ = (v: number) => formatarPreco(v, lang);
+  // Intérprete precisa de 48h: a data mínima passa a ser depois de amanhã
+  const minimoInterprete = hojeISO(Math.ceil(ANTECEDENCIA_HORAS / 24));
   const ids = {
     form: `${id}-form`,
     nome: `${id}-nome`,
@@ -66,7 +74,12 @@ export function PedidoRapido({
     e.preventDefault();
     const novos = {
       nome: nome.trim() ? undefined : T.nomeFalta,
-      data: data && data < hojeISO() ? T.dataPassada : undefined,
+      data:
+        data && data < hojeISO()
+          ? T.dataPassada
+          : interprete && data && data < minimoInterprete
+            ? T.dataInterprete(formatarData(minimoInterprete, lang))
+            : undefined,
     };
     setErros(novos);
     if (novos.nome) return refNome.current?.focus();
@@ -84,6 +97,7 @@ export function PedidoRapido({
       pessoas,
       data: data || undefined,
       necessidades: necessidades.trim() || undefined,
+      interprete: interprete ?? undefined,
       mensagem,
     });
     router.push(`/conversa?codigo=${encodeURIComponent(item.codigo)}`);
@@ -211,11 +225,6 @@ export function PedidoRapido({
           <p id={ids.maximo} className="text-base text-tinta-suave">
             {T.maximo(maximo)}
           </p>
-          {total && (
-            <p className="text-base text-tinta">
-              {T.totalEstimado}: <span className="text-lg font-extrabold">{total}</span>
-            </p>
-          )}
         </div>
 
         {/* Necessidade de acessibilidade (opcional, texto livre) */}
@@ -237,6 +246,55 @@ export function PedidoRapido({
           </p>
         </div>
 
+        {/* R2 · Como vocês vão conversar? Um só: tradução pelo app (grátis) ou uma intérprete */}
+        <fieldset className="flex flex-col gap-3">
+          <legend className="mb-3 text-lg font-bold text-tinta">{T.conversar}</legend>
+          <OpcaoConversa
+            nome={`${id}-conversa`}
+            marcada={interprete === null}
+            aoMarcar={() => setInterprete(null)}
+            rotulo={T.porApp}
+            preco={T.gratis}
+            texto={T.porAppTexto}
+          />
+          {IDIOMAS_INTERPRETE.map((i) => (
+            <OpcaoConversa
+              key={i}
+              nome={`${id}-conversa`}
+              marcada={interprete === i}
+              aoMarcar={() => {
+                setInterprete(i);
+                if (erros.data) setErros((x) => ({ ...x, data: undefined }));
+              }}
+              rotulo={T.interpreteDe[i]}
+              preco={`+ ${r$(precoInterprete(i))}`}
+              texto={T.interpreteTexto}
+            />
+          ))}
+          <p className="text-base text-tinta-suave">{T.aviso48h}</p>
+        </fieldset>
+
+        {/* R3 · Valor: quanto custa e quem recebe o quê */}
+        {valor && (
+          <section aria-labelledby={`${id}-valor`} className="flex flex-col gap-3 rounded-2xl bg-tinta/[0.06] p-4 sm:p-5">
+            <h3 id={`${id}-valor`} className="text-lg font-bold text-tinta">
+              {T.valor}
+            </h3>
+            <dl className="flex flex-col gap-1.5 text-tinta">
+              <LinhaValor rotulo={T.linhaExperiencia(r$(item.preco_pessoa ?? 0), T.pessoas(pessoas))} valor={r$(valor.experiencia)} />
+              {interprete && (
+                <LinhaValor rotulo={T.linhaInterprete(T.interpreteDe[interprete], valor.horas)} valor={r$(valor.valorInterprete)} />
+              )}
+              <LinhaValor rotulo={T.taxa} valor={r$(valor.taxa)} />
+              <LinhaValor rotulo={T.total} valor={r$(valor.total)} destaque />
+            </dl>
+            <p className="text-base text-tinta">
+              {T.quemRecebe(item.nome, r$(valor.experiencia), interprete ? r$(valor.valorInterprete) : undefined)}
+            </p>
+            <p className="text-base font-bold text-mata">{T.pagaDepois}</p>
+          </section>
+        )}
+
         {/* Prévia: a turista vê exatamente o que vai mandar */}
         <div className="flex flex-col gap-2 border-t border-tinta/10 pt-5">
           <p className="font-bold text-tinta">{T.previa}</p>
@@ -247,6 +305,55 @@ export function PedidoRapido({
         </div>
       </form>
     </Folha>
+  );
+}
+
+// Um cartão de escolha da R2: rádio nativo (teclado e leitor de tela de graça) dentro do rótulo inteiro
+function OpcaoConversa({
+  nome,
+  marcada,
+  aoMarcar,
+  rotulo,
+  preco,
+  texto,
+}: {
+  nome: string;
+  marcada: boolean;
+  aoMarcar: () => void;
+  rotulo: string;
+  preco: string;
+  texto: string;
+}) {
+  return (
+    <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-tinta/[0.06] p-4 ring-2 ring-transparent transition-colors hover:bg-tinta/[0.1] has-[:checked]:bg-mata-clara has-[:checked]:ring-mata has-[:focus-visible]:outline has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-tinta">
+      <input
+        type="radio"
+        name={nome}
+        checked={marcada}
+        onChange={aoMarcar}
+        className="mt-1 size-5 shrink-0 accent-mata focus-visible:outline-none"
+      />
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span className="flex flex-wrap items-baseline justify-between gap-x-3 font-bold text-tinta">
+          <span>{rotulo}</span>
+          <span className="tabular-nums">{preco}</span>
+        </span>
+        <span className="text-base text-tinta-suave">{texto}</span>
+      </span>
+    </label>
+  );
+}
+
+function LinhaValor({ rotulo, valor, destaque }: { rotulo: string; valor: string; destaque?: boolean }) {
+  return (
+    <div
+      className={`flex items-baseline justify-between gap-4 ${
+        destaque ? "mt-1 border-t border-tinta/15 pt-2 text-xl font-extrabold" : "text-base"
+      }`}
+    >
+      <dt>{rotulo}</dt>
+      <dd className="shrink-0 tabular-nums">{valor}</dd>
+    </div>
   );
 }
 
