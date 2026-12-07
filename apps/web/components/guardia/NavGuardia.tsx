@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
-import { House, Inbox, LayoutList, UserRound, type LucideIcon } from "lucide-react";
+import { House, Inbox, LayoutList, UserRound, Wallet, type LucideIcon } from "lucide-react";
 import { MarcaAba } from "../BarraInferior";
 import { Logo } from "../Cabecalho";
 import { CHAVE_GUARDIA, CODIGO_VALIDO, rota } from "./util";
 
-// Navegação da guardiã: Início · Pedidos · Experiências · Perfil.
+// Navegação da guardiã: Início · Pedidos · Experiências · Ganhos · Perfil.
 // No celular, barra fixa embaixo (mesmo visual da BarraInferior); no computador, no cabeçalho.
 // Os links levam o ?codigo= junto. A BarraInferior compara o pathname com o href inteiro, então
 // com "?codigo=" no href ela não marcaria a aba atual: por isso a barra é montada aqui.
@@ -17,6 +17,7 @@ const ITENS: { caminho: string; rotulo: string; icone: LucideIcon }[] = [
   { caminho: "/guardia/painel", rotulo: "Início", icone: House },
   { caminho: "/guardia/pedidos", rotulo: "Pedidos", icone: Inbox },
   { caminho: "/guardia/experiencias", rotulo: "Experiências", icone: LayoutList },
+  { caminho: "/guardia/ganhos", rotulo: "Ganhos", icone: Wallet },
   { caminho: "/guardia/perfil", rotulo: "Perfil", icone: UserRound },
 ];
 
@@ -120,14 +121,15 @@ export function NavGuardia() {
       aria-label={ROTULO_NAV}
       className="fixed inset-x-0 bottom-0 z-30 border-t border-tinta/10 bg-creme/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
     >
-      {/* "Experiências" é a palavra mais longa: ganha mais espaço para caber em 16 px num celular de 360 px */}
-      <ul className="mx-auto grid max-w-xl grid-cols-[1fr_1fr_1.4fr_0.9fr]">
+      {/* Cinco abas num celular de 360 px: cada aba parte do tamanho do rótulo e divide a sobra
+          ("Experiências" é a palavra mais longa). Abaixo de 380 px o rótulo cai para 15 px para não colar */}
+      <ul className="mx-auto flex max-w-xl px-1">
         {itens.map(({ href, rotulo, icone: Icone, ativo }) => (
-          <li key={href} className="min-w-0">
+          <li key={href} className="min-w-0 flex-auto">
             <Link
               href={href}
               aria-current={ativo ? "page" : undefined}
-              className={`relative flex min-h-16 flex-col items-center justify-center gap-0.5 text-base leading-tight transition-colors ${
+              className={`relative flex min-h-16 flex-col items-center justify-center gap-0.5 px-0.5 text-[15px] leading-tight transition-colors min-[380px]:text-base ${
                 ativo ? "font-bold text-urucum" : "font-medium text-tinta-suave hover:text-tinta"
               }`}
             >

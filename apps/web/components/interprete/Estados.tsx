@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
-import { Info } from "lucide-react";
 import { Carregando } from "../guardia/Estados";
 import { Sol } from "../Padroes";
 import { CHAVE_INTERPRETE, ID_VALIDO } from "./util";
@@ -54,18 +53,5 @@ export function NaoEncontrada({ oQue = "perfil" }: { oQue?: "perfil" | "vaga" })
         {oQue === "perfil" ? "Escolher perfil" : "Ver vagas"}
       </Link>
     </div>
-  );
-}
-
-// Migração ainda não rodou (ou sem Supabase): nada do que ela fizer fica salvo
-export function AvisoDemoInterprete() {
-  return (
-    <p className="flex items-start gap-3 rounded-2xl bg-ambar-claro px-4 py-3 text-tinta">
-      <Info className="mt-1 size-5 shrink-0" aria-hidden />
-      <span>
-        Modo de demonstração: as vagas são de exemplo e aceitar uma vaga muda só esta tela. (Equipe: rodar
-        database/migracao_interpretes.sql para as vagas de verdade.)
-      </span>
-    </p>
   );
 }

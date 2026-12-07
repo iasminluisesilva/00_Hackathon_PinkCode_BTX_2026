@@ -14,11 +14,5 @@ export function Nota({ children, tom = "neutro" }: { children: React.ReactNode; 
   );
 }
 
-// Supabase não configurado: as telas mostram a reserva da demo (lib/demo.ts), sem pedidos
-export function AvisoDemo() {
-  return (
-    <Nota tom="ambar">
-      Modo de demonstração sem banco de dados: os pedidos não aparecem e nada do que você mudar fica salvo.
-    </Nota>
-  );
-}
+// Supabase não configurado: as telas mostram a reserva da demo (lib/demo.ts)
+export { AvisoDemo } from "../AvisoDemo";

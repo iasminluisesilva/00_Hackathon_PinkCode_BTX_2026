@@ -5,7 +5,7 @@ import { NOME_IDIOMA_INTERPRETE } from "@/lib/precos";
 import { Rabisco } from "../Padroes";
 import { Retrato } from "../Retrato";
 import { reais } from "../guardia/util";
-import { AvisoDemoInterprete } from "./Estados";
+import { AvisoDemo } from "../AvisoDemo";
 import { dataLonga, duracaoTexto, idiomasTexto, maiuscula, rota } from "./util";
 
 // I2 · Mural de vagas: só as compatíveis com ela (idioma, data livre, rodízio justo), da mais próxima
@@ -28,7 +28,7 @@ export function Mural({ dados }: { dados: DadosInterprete }) {
         </p>
       </header>
 
-      {dados.origem === "demo" && <AvisoDemoInterprete />}
+      {dados.origem === "demo" && <AvisoDemo />}
 
       <section aria-labelledby="t-vagas" className="flex flex-col gap-4">
         <h2 id="t-vagas" className="font-display text-3xl text-tinta sm:text-4xl">

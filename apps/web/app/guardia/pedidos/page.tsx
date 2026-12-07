@@ -4,6 +4,7 @@ import { Carregando, ErroCarregar, NaoEncontrada, SemCodigo } from "@/components
 import { ListaPedidos } from "@/components/guardia/ListaPedidos";
 import { CLASSE_MAIN, abaDaUrl } from "@/components/guardia/util";
 import { carregarGuardia, codigoDaUrl } from "@/lib/painel";
+import { relancarCorte } from "@/lib/prerender";
 
 export const metadata: Metadata = { title: "Pedidos" };
 
@@ -26,6 +27,7 @@ async function Conteudo({ searchParams }: { searchParams: PageProps<"/guardia/pe
   try {
     dados = await carregarGuardia(codigo);
   } catch (e) {
+    relancarCorte(e);
     console.error("pedidos:", e);
     return <ErroCarregar />;
   }

@@ -17,7 +17,7 @@ export default function Page() {
         <Suspense fallback={<PainelImpactoEsqueleto />}>
           <Conteudo />
         </Suspense>
-        <div className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+        <div className="mx-auto max-w-6xl px-4 pb-10 sm:px-6">
           <ChamadaAnfitria />
         </div>
       </main>

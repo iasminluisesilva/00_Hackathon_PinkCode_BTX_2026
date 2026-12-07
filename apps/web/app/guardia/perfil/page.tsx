@@ -4,6 +4,7 @@ import { Carregando, ErroCarregar, NaoEncontrada, SemCodigo } from "@/components
 import { Perfil } from "@/components/guardia/Perfil";
 import { CLASSE_MAIN } from "@/components/guardia/util";
 import { carregarGuardia, codigoDaUrl, resumir } from "@/lib/painel";
+import { relancarCorte } from "@/lib/prerender";
 
 export const metadata: Metadata = { title: "Perfil" };
 
@@ -25,6 +26,7 @@ async function Conteudo({ searchParams }: { searchParams: PageProps<"/guardia/pe
   try {
     dados = await carregarGuardia(codigo);
   } catch (e) {
+    relancarCorte(e);
     console.error("perfil:", e);
     return <ErroCarregar />;
   }

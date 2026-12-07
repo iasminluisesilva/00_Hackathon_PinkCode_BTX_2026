@@ -4,6 +4,7 @@ import { Carregando, ErroCarregar, NaoEncontrada, SemCodigo } from "@/components
 import { PedidoDetalhe } from "@/components/guardia/PedidoDetalhe";
 import { CLASSE_MAIN } from "@/components/guardia/util";
 import { carregarPedido, codigoDaUrl } from "@/lib/painel";
+import { relancarCorte } from "@/lib/prerender";
 
 export const metadata: Metadata = { title: "Pedido" };
 
@@ -29,6 +30,7 @@ async function Conteudo({
   try {
     r = await carregarPedido(codigo, decodeURIComponent(id));
   } catch (e) {
+    relancarCorte(e);
     console.error("pedido:", e);
     return <ErroCarregar />;
   }

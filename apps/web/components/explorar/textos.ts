@@ -19,7 +19,7 @@ export const TEXTOS = {
     experiencias: (n: number) => (n === 1 ? "1 experiência" : `${n} experiências`),
     vazio: "Nenhuma experiência com esses filtros.",
     limparFiltros: "Limpar filtros",
-    exemplo: "Perfis fictícios para demonstração.",
+    exemplo: "Dados de demonstração",
 
     // Card
     ate: (n: number) => (n === 1 ? "até 1 pessoa" : `até ${n} pessoas`),
@@ -92,7 +92,7 @@ export const TEXTOS = {
     experiencias: (n: number) => (n === 1 ? "1 experience" : `${n} experiences`),
     vazio: "No experiences match these filters.",
     limparFiltros: "Clear filters",
-    exemplo: "Fictional profiles for demonstration.",
+    exemplo: "Demo data",
 
     ate: (n: number) => (n === 1 ? "up to 1 person" : `up to ${n} people`),
     porPessoa: "per person",
@@ -162,7 +162,7 @@ export const TEXTOS = {
     experiencias: (n: number) => (n === 1 ? "1 experiencia" : `${n} experiencias`),
     vazio: "Ninguna experiencia con estos filtros.",
     limparFiltros: "Quitar filtros",
-    exemplo: "Perfiles ficticios para demostración.",
+    exemplo: "Datos de demostración",
 
     ate: (n: number) => (n === 1 ? "hasta 1 persona" : `hasta ${n} personas`),
     porPessoa: "por persona",

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, House, Info, LoaderCircle, MapPin, Pencil, Wallet } from "lucide-react";
+import { Check, House, LoaderCircle, MapPin, Pencil, Wallet } from "lucide-react";
 import { horasCurtas, partesDoPreco, sugestaoPara, type Resposta } from "@/lib/cadastro";
 import { formatarPreco, nomeAcessibilidade, UI, type Textos } from "@/lib/i18n";
 import {
@@ -13,6 +13,7 @@ import {
   type Saber,
 } from "@/lib/tipos";
 import { ICONE_ACESSIBILIDADE } from "../Acessibilidade";
+import { AvisoDemo } from "../AvisoDemo";
 import { BotaoOuvir } from "../BotaoOuvir";
 import { Padrao } from "../Padroes";
 import { PlayerHistoria } from "../PlayerHistoria";
@@ -235,10 +236,7 @@ export function Revisao({
         </div>
 
         {sugestao.exemplo && (
-          <p className="flex items-start gap-2 rounded-2xl bg-mata-clara px-4 py-3 text-base font-medium text-mata">
-            <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
-            Modo demonstração: a IA ainda não está ligada, então esta é uma sugestão de exemplo.
-          </p>
+          <AvisoDemo />
         )}
       </section>
 

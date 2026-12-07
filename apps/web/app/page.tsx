@@ -13,7 +13,7 @@ export default function Home() {
       <Cabecalho />
       <main id="conteudo" className="flex-1">
         <Hero />
-        <div id="vitrine" className="mx-auto flex max-w-6xl scroll-mt-20 flex-col gap-16 px-4 pb-20 pt-14 sm:px-6">
+        <div id="vitrine" className="mx-auto flex max-w-6xl scroll-mt-20 flex-col gap-16 px-4 pb-10 pt-14 sm:px-6">
           <Suspense fallback={<ExplorarEsqueleto />}>
             <ListaExplorar />
           </Suspense>

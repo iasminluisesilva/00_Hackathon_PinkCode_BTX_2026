@@ -4,6 +4,7 @@ import { Carregando, ErroCarregar, NaoEncontrada, SemCodigo } from "@/components
 import { Painel } from "@/components/guardia/Painel";
 import { CLASSE_MAIN } from "@/components/guardia/util";
 import { carregarGuardia, codigoDaUrl, resumir } from "@/lib/painel";
+import { relancarCorte } from "@/lib/prerender";
 
 export const metadata: Metadata = { title: "Meu painel" };
 
@@ -25,6 +26,7 @@ async function Conteudo({ searchParams }: { searchParams: PageProps<"/guardia/pa
   try {
     dados = await carregarGuardia(codigo);
   } catch (e) {
+    relancarCorte(e);
     console.error("painel:", e);
     return <ErroCarregar />;
   }

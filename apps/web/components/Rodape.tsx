@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { Mic } from "lucide-react";
+import { ChevronRight, HeartHandshake, Languages, Mic, type LucideIcon } from "lucide-react";
 import { Logo } from "./Cabecalho";
-import { Faixa, Padrao } from "./Padroes";
+import { Padrao } from "./Padroes";
 import { usePreferencias } from "./Preferencias";
 import { Retrato } from "./Retrato";
 
@@ -36,28 +36,43 @@ export function ChamadaAnfitria() {
   );
 }
 
+// Fim da página com cara de app, e não rodapé de site: em vez da faixa escura com links sublinhados,
+// uma lista agrupada (como a de ajustes de um app) com ícone, nome, uma linha de explicação e a seta.
+// Embaixo, só a assinatura pequena. No computador, a lista vira três colunas.
 export function Rodape() {
   const { t } = usePreferencias();
+  const itens: { href: string; rotulo: string; texto: string; icone: LucideIcon }[] = [
+    { href: "/impacto", rotulo: t.impacto, texto: t.impactoAtalho, icone: HeartHandshake },
+    // As áreas da guardiã e da intérprete são só em português (a linha de explicação avisa)
+    { href: "/guardia", rotulo: t.souAnfitria, texto: t.guardiaAtalho, icone: Mic },
+    { href: "/interprete", rotulo: t.souInterprete, texto: t.interpreteAtalho, icone: Languages },
+  ];
   return (
-    <footer className="escuro bg-tinta text-areia">
-      <Faixa />
-      <div className="mx-auto flex max-w-6xl flex-col items-start gap-4 px-4 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <span className="rounded-full bg-creme px-4 py-2">
-          <Logo className="!h-7" />
-        </span>
-        <p className="font-display text-xl text-ambar sm:text-2xl">{t.rodape}</p>
-        <nav aria-label="Rodapé" className="flex flex-wrap gap-x-4">
-          <Link href="/impacto" className="inline-flex min-h-11 items-center font-bold underline">
-            {t.impacto}
-          </Link>
-          <Link href="/guardia" lang="pt-BR" className="inline-flex min-h-11 items-center font-bold underline">
-            {t.souAnfitria}
-          </Link>
-          {/* Terceiro perfil (RESERVA_E_INTERPRETES.md): a área dela é só em português, como a da guardiã */}
-          <Link href="/interprete" lang="pt-BR" className="inline-flex min-h-11 items-center font-bold underline">
-            Sou intérprete
-          </Link>
-        </nav>
+    <footer className="mx-auto w-full max-w-6xl px-4 pb-10 sm:px-6">
+      <nav aria-label={t.mais}>
+        <ul className="cartao divide-y divide-tinta/10 overflow-hidden lg:grid lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+          {itens.map(({ href, rotulo, texto, icone: Icone }) => (
+            <li key={href}>
+              <Link
+                href={href}
+                className="group flex min-h-16 items-center gap-4 px-5 py-4 transition-colors hover:bg-tinta/[0.04]"
+              >
+                <Icone className="size-6 shrink-0 text-urucum" aria-hidden />
+                <span className="flex min-w-0 flex-1 flex-col">
+                  <span className="font-bold text-tinta decoration-urucum decoration-2 underline-offset-4 group-hover:underline">
+                    {rotulo}
+                  </span>
+                  <span className="text-base text-tinta-suave">{texto}</span>
+                </span>
+                <ChevronRight className="size-5 shrink-0 text-tinta-suave" aria-hidden />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div className="mt-8 flex flex-col items-center gap-1.5 text-center">
+        <Logo className="!h-6" />
+        <p className="text-base text-tinta-suave">{t.rodape}</p>
       </div>
     </footer>
   );

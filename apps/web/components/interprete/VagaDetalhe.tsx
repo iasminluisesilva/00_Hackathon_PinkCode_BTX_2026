@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, CircleCheck } from "lucide-react";
 import type { DadosInterprete, Vaga } from "@/lib/interpretes";
 import { NOME_IDIOMA_INTERPRETE } from "@/lib/precos";
 import { Padrao } from "../Padroes";
 import { Retrato } from "../Retrato";
 import { reais } from "../guardia/util";
 import { AceitarVaga } from "./Acoes";
-import { AvisoDemoInterprete } from "./Estados";
+import { AvisoDemo } from "../AvisoDemo";
 import { dataLonga, duracaoTexto, maiuscula, quandoTexto, rota } from "./util";
 
 // I3 · Detalhe da vaga: o que é, quando, quanto ela recebe e a história da guardiã, para ela já
@@ -15,6 +15,7 @@ export function VagaDetalhe({ dados, vaga: v }: { dados: DadosInterprete; vaga: 
   const ela = dados.interprete;
   const quando = dataLonga(v.data_desejada);
   const estado = v.interprete_id === ela.id ? "minha" : v.status === "aberta" ? "aberta" : "outra";
+  const feita = estado === "minha" && v.pedido_status === "realizado";
 
   const info: [string, string][] = [
     ["Data", quando ? maiuscula(quando) : "Ainda não combinada com a guardiã"],
@@ -51,10 +52,12 @@ export function VagaDetalhe({ dados, vaga: v }: { dados: DadosInterprete; vaga: 
             {v.guardia.bairro && `, ${v.guardia.bairro}`}
           </span>
         </div>
-        <p className="text-2xl font-extrabold text-mata">Você recebe {reais(v.valor)}</p>
+        <p className="text-2xl font-extrabold text-mata">
+          {feita ? "Você recebeu" : "Você recebe"} {reais(v.valor)}
+        </p>
       </div>
 
-      {dados.origem === "demo" && <AvisoDemoInterprete />}
+      {dados.origem === "demo" && <AvisoDemo />}
 
       <section aria-labelledby="t-dados" className="cartao p-5 sm:p-6">
         <h2 id="t-dados" className="sr-only">
@@ -70,18 +73,25 @@ export function VagaDetalhe({ dados, vaga: v }: { dados: DadosInterprete; vaga: 
         </dl>
       </section>
 
-      <section aria-label="Aceitar a vaga">
-        <AceitarVaga
-          vagaId={v.id}
-          interpreteId={ela.id}
-          estado={estado}
-          demo={dados.origem === "demo"}
-          guardia={v.guardia.nome}
-          quando={quandoTexto(v.data_desejada)}
-          agenda={rota("/interprete/agenda", ela.id)}
-          vagas={rota("/interprete/vagas", ela.id)}
-        />
-      </section>
+      {feita ? (
+        <p className="flex items-start gap-3 rounded-2xl bg-mata-clara px-4 py-3 text-lg font-bold text-mata">
+          <CircleCheck className="mt-1 size-5 shrink-0" aria-hidden />
+          Trabalho realizado com {v.guardia.nome}.
+        </p>
+      ) : (
+        <section aria-label="Aceitar a vaga">
+          <AceitarVaga
+            vagaId={v.id}
+            interpreteId={ela.id}
+            estado={estado}
+            demo={dados.origem === "demo"}
+            guardia={v.guardia.nome}
+            quando={quandoTexto(v.data_desejada)}
+            agenda={rota("/interprete/agenda", ela.id)}
+            vagas={rota("/interprete/vagas", ela.id)}
+          />
+        </section>
+      )}
 
       {(v.guardia.resumo || v.guardia.historia) && (
         <section

@@ -9,7 +9,8 @@ import { SABERES, type Onde, type Saber } from "./tipos";
 // necessidades da turista não são públicos (RLS), então usam a service role.
 //
 // Enquanto database/migracao_interpretes.sql não roda (ou sem Supabase), tudo vem da demonstração
-// abaixo: duas intérpretes e três vagas fictícias, e aceitar uma vaga muda só a tela.
+// abaixo: duas intérpretes, três vagas abertas e alguns trabalhos delas (para a agenda e os ganhos
+// não ficarem vazios). Aceitar uma vaga muda só a tela.
 
 export type OrigemInterprete = "supabase" | "demo";
 
@@ -121,6 +122,8 @@ function diaDemo(dias: number, agora: Date): string {
 
 function vagasDemo(agora: Date): Vaga[] {
   const de = (codigo: string) => VITRINE_DEMO.find((i) => i.codigo === codigo)!;
+  const [julia, rita] = INTERPRETES_DEMO;
+  const passado = (dias: number) => hojeEmSalvador(new Date(agora.getTime() - dias * 86_400_000));
   const montar = (
     n: number,
     codigo: string,
@@ -129,6 +132,7 @@ function vagasDemo(agora: Date): Vaga[] {
     dia: string,
     necessidades: string | null,
     abertaHaHoras: number,
+    dela?: { ela: Interprete; pedido: "aceito" | "realizado" },
   ): Vaga => {
     const i = de(codigo);
     const horas = Math.ceil((i.duracao_min ?? 120) / 60);
@@ -137,12 +141,12 @@ function vagasDemo(agora: Date): Vaga[] {
       pedido_id: `7d1e5a10-0000-4000-8000-0000000002${String(n).padStart(2, "0")}`,
       idioma,
       valor: (idioma === "libras" ? 60 : 40) * horas,
-      status: "aberta",
-      interprete_id: null,
-      interprete_nome: null,
+      status: dela ? "preenchida" : "aberta",
+      interprete_id: dela?.ela.id ?? null,
+      interprete_nome: dela?.ela.nome ?? null,
       aberta_em: new Date(agora.getTime() - abertaHaHoras * 3600_000).toISOString(),
       expira_em: null,
-      pedido_status: "aceito",
+      pedido_status: dela?.pedido ?? "aceito",
       pessoas,
       data_desejada: dia,
       necessidades,
@@ -166,6 +170,18 @@ function vagasDemo(agora: Date): Vaga[] {
     montar(1, "030", "en", 2, diaDemo(0, agora), null, 2),
     montar(2, "012", "libras", 4, diaDemo(1, agora), "Duas pessoas surdas no grupo. Preferem ficar de frente para a cozinha.", 10),
     montar(3, "021", "es", 3, diaDemo(7, agora), null, 20),
+    // Já são delas: confirmadas (agenda e "a receber") e realizadas (ganhos)
+    montar(4, "021", "es", 2, diaDemo(3, agora), null, 40, { ela: julia, pedido: "aceito" }),
+    montar(5, "030", "en", 3, passado(2), null, 200, { ela: julia, pedido: "realizado" }),
+    montar(6, "012", "en", 4, passado(13), null, 400, { ela: julia, pedido: "realizado" }),
+    montar(7, "021", "es", 2, passado(27), null, 700, { ela: julia, pedido: "realizado" }),
+    montar(8, "030", "en", 2, passado(41), null, 1000, { ela: julia, pedido: "realizado" }),
+    montar(9, "012", "libras", 5, diaDemo(5, agora), "Uma pessoa surda e uma ouvinte que não fala português.", 50, {
+      ela: rita,
+      pedido: "aceito",
+    }),
+    montar(10, "012", "libras", 3, passado(6), "Duas pessoas surdas no grupo.", 300, { ela: rita, pedido: "realizado" }),
+    montar(11, "030", "libras", 2, passado(20), null, 600, { ela: rita, pedido: "realizado" }),
   ];
 }
 
@@ -342,18 +358,6 @@ export async function carregarVaga(
   const r = await db().from("vagas_interprete").select(SELECT_VAGA).eq("id", vagaId).maybeSingle();
   const outra = paraVaga((checar(r, "vaga") ?? {}) as Linha);
   return { dados, vaga: outra && dados.interprete.idiomas.includes(outra.idioma) ? outra : null };
-}
-
-// Ganhos (I4): recebidos no mês (pedido realizado) e a receber (aceitas, ainda não realizadas)
-export function ganhos(minhas: Vaga[], agora: Date = new Date()) {
-  const mes = hojeEmSalvador(agora).slice(0, 7);
-  const recebido = minhas
-    .filter((v) => v.pedido_status === "realizado" && mesDe(v.data_desejada) === mes)
-    .reduce((s, v) => s + v.valor, 0);
-  const aReceber = minhas
-    .filter((v) => !["realizado", "cancelado", "recusado"].includes(v.pedido_status))
-    .reduce((s, v) => s + v.valor, 0);
-  return { recebido, aReceber };
 }
 
 // ── Lado da guardiã (E6): a intérprete de cada pedido ───────────────────────────────────────────

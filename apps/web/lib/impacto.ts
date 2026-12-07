@@ -1,5 +1,6 @@
 import "server-only";
 import { VITRINE_DEMO } from "./demo";
+import { cortadoNoPrerender } from "./prerender";
 import { supabasePublico } from "./supabase-publico";
 
 // P1 · Impacto: a view "impacto" do Supabase (database/schema.sql), lida com a chave pública.
@@ -30,7 +31,7 @@ export async function lerImpacto(): Promise<Impacto | null> {
   }
   const { data, error } = await supabasePublico().from("impacto").select("*").single();
   if (error || !data) {
-    console.error("impacto:", error?.message);
+    if (!cortadoNoPrerender(error)) console.error("impacto:", error?.message);
     return null;
   }
   return {

@@ -1,5 +1,6 @@
 import "server-only";
 import { VITRINE_DEMO, completarComDemo } from "./demo";
+import { cortadoNoPrerender } from "./prerender";
 import { supabasePublico } from "./supabase-publico";
 import type { ItemVitrine } from "./tipos";
 
@@ -15,7 +16,7 @@ export async function listarVitrine(): Promise<{ itens: ItemVitrine[]; origem: O
   if (!configurado()) return { itens: VITRINE_DEMO, origem: "demo" };
   const { data, error } = await supabasePublico().from("vitrine").select("*").order("nome");
   if (error) {
-    console.error("vitrine:", error.message);
+    if (!cortadoNoPrerender(error)) console.error("vitrine:", error.message);
     return { itens: VITRINE_DEMO, origem: "demo" };
   }
   return { itens: ((data ?? []) as ItemVitrine[]).map(completarComDemo), origem: "supabase" };
@@ -30,7 +31,7 @@ export async function buscarAnfitria(codigo: string): Promise<ItemVitrine | null
     .limit(1)
     .maybeSingle();
   if (error) {
-    console.error("vitrine:", error.message);
+    if (!cortadoNoPrerender(error)) console.error("vitrine:", error.message);
     return VITRINE_DEMO.find((i) => i.codigo === codigo) ?? null;
   }
   return data ? completarComDemo(data as ItemVitrine) : null;

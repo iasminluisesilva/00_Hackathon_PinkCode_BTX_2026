@@ -4,6 +4,7 @@ import { Carregando, ErroCarregar, NaoEncontrada, SemCodigo } from "@/components
 import { Experiencias } from "@/components/guardia/Experiencias";
 import { CLASSE_MAIN } from "@/components/guardia/util";
 import { carregarGuardia, codigoDaUrl } from "@/lib/painel";
+import { relancarCorte } from "@/lib/prerender";
 
 export const metadata: Metadata = { title: "Minhas experiências" };
 
@@ -25,6 +26,7 @@ async function Conteudo({ searchParams }: { searchParams: PageProps<"/guardia/ex
   try {
     dados = await carregarGuardia(codigo);
   } catch (e) {
+    relancarCorte(e);
     console.error("experiências:", e);
     return <ErroCarregar />;
   }

@@ -5,6 +5,7 @@ import { NaoEncontrada, SemId } from "@/components/interprete/Estados";
 import { VagaDetalhe } from "@/components/interprete/VagaDetalhe";
 import { CLASSE_MAIN } from "@/components/interprete/util";
 import { carregarVaga } from "@/lib/interpretes";
+import { relancarCorte } from "@/lib/prerender";
 
 export const metadata: Metadata = { title: "Vaga" };
 
@@ -31,6 +32,7 @@ async function Conteudo({
   try {
     r = await carregarVaga(interprete, decodeURIComponent(id));
   } catch (e) {
+    relancarCorte(e);
     console.error("vaga:", e);
     return <ErroCarregar />;
   }

@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from "react";
 import { Accessibility, List, Map as IconeMapa, Search, SlidersHorizontal, X } from "lucide-react";
 import { nomeAcessibilidade } from "@/lib/i18n";
 import type { Acessibilidade, ItemVitrine } from "@/lib/tipos";
+import { AvisoDemo } from "../AvisoDemo";
 import { Rabisco } from "../Padroes";
 import { usePreferencias } from "../Preferencias";
 import { CardExperiencia, CardExperienciaEsqueleto } from "./CardExperiencia";
@@ -164,7 +165,7 @@ export function Explorar({ itens, demo }: { itens: ItemVitrine[]; demo: boolean 
         </ul>
       )}
 
-      {demo && <p className="text-center text-base text-tinta-suave">{T.exemplo}</p>}
+      {demo && <AvisoDemo texto={T.exemplo} className="mx-auto" />}
 
       <PainelFiltros
         aberta={painelAberto}

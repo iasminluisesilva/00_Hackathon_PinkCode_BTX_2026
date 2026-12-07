@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { Carregando, ErroCarregar } from "@/components/guardia/Estados";
 import { Entrar } from "@/components/interprete/Entrar";
 import { listarInterpretes } from "@/lib/interpretes";
+import { relancarCorte } from "@/lib/prerender";
 
 export const metadata: Metadata = { title: "Entrar" };
 
@@ -22,6 +23,7 @@ async function Conteudo() {
   try {
     r = await listarInterpretes();
   } catch (e) {
+    relancarCorte(e);
     console.error("intérpretes:", e);
     return <ErroCarregar />;
   }

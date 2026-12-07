@@ -5,6 +5,7 @@ import { NaoEncontrada, SemId } from "@/components/interprete/Estados";
 import { Mural } from "@/components/interprete/Mural";
 import { CLASSE_MAIN } from "@/components/interprete/util";
 import { carregarInterprete } from "@/lib/interpretes";
+import { relancarCorte } from "@/lib/prerender";
 
 export const metadata: Metadata = { title: "Vagas" };
 
@@ -27,6 +28,7 @@ async function Conteudo({ searchParams }: { searchParams: PageProps<"/interprete
   try {
     dados = await carregarInterprete(id);
   } catch (e) {
+    relancarCorte(e);
     console.error("mural:", e);
     return <ErroCarregar />;
   }

@@ -78,7 +78,7 @@ export function Painel({ dados, resumo }: { dados: DadosGuardia; resumo: Resumo 
             <Frase
               valor={reais(resumo.rendaMes)}
               rotulo="de renda este mês"
-              nota="Soma do que você recebeu nas experiências realizadas."
+              href={rota("/guardia/ganhos", codigo)}
             />
           ) : (
             <li className="border-t border-creme/15 pt-5 text-lg text-areia">{SEM_RENDA}</li>

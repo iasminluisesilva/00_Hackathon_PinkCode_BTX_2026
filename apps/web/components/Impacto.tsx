@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import { LOCALE, formatarPreco, nomeSaber } from "@/lib/i18n";
 import type { Idioma, ItemVitrine } from "@/lib/tipos";
 import type { Impacto } from "@/lib/impacto";
+import { AvisoDemo } from "./AvisoDemo";
 import { Padrao, Rabisco } from "./Padroes";
 import { usePreferencias } from "./Preferencias";
 import { Retrato } from "./Retrato";
@@ -40,6 +41,7 @@ export function PainelImpacto({ numeros, mulheres }: { numeros: Impacto | null; 
         <h1 className="text-balance font-display text-4xl leading-[1.05] text-tinta sm:text-6xl">{t.impactoTitulo}</h1>
         <Rabisco className="h-3 w-48" cor="#a12104" />
         <p className="text-pretty text-lg text-tinta-suave sm:text-xl">{t.impactoSub}</p>
+        {numeros && <AvisoDemo texto={t.exemplo} />}
       </header>
 
       {/* Os números viram frases num só bloco verde, como o "Como funciona" da home: número pintado em

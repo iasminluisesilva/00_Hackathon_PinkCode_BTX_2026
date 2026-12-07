@@ -3,17 +3,18 @@
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
-import { CalendarDays, Megaphone, type LucideIcon } from "lucide-react";
+import { CalendarDays, Megaphone, Wallet, type LucideIcon } from "lucide-react";
 import { MarcaAba } from "../BarraInferior";
 import { Logo } from "../Cabecalho";
 import { CHAVE_INTERPRETE, ID_VALIDO, rota } from "./util";
 
-// Navegação da intérprete: Vagas · Agenda. Mesmo desenho da navegação da guardiã:
+// Navegação da intérprete: Vagas · Agenda · Ganhos. Mesmo desenho da navegação da guardiã:
 // no celular, barra fixa embaixo; no computador, no cabeçalho. Os links levam o ?interprete= junto.
 
 const ITENS: { caminho: string; rotulo: string; icone: LucideIcon }[] = [
   { caminho: "/interprete/vagas", rotulo: "Vagas", icone: Megaphone },
   { caminho: "/interprete/agenda", rotulo: "Minha agenda", icone: CalendarDays },
+  { caminho: "/interprete/ganhos", rotulo: "Ganhos", icone: Wallet },
 ];
 
 const ROTULO_NAV = "Menu da intérprete";
@@ -109,7 +110,7 @@ export function NavInterprete() {
       aria-label={ROTULO_NAV}
       className="fixed inset-x-0 bottom-0 z-30 border-t border-tinta/10 bg-creme/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
     >
-      <ul className="mx-auto grid max-w-md grid-cols-2">
+      <ul className="mx-auto grid max-w-lg grid-cols-3">
         {itens.map(({ href, rotulo, icone: Icone, ativo }) => (
           <li key={href} className="min-w-0">
             <Link

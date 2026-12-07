@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown, Info, Languages, LoaderCircle, RefreshCw } from "lucide-react";
+import { AvisoDemo } from "../AvisoDemo";
 
 export type Ficha = {
   resumo: string;
@@ -191,11 +192,7 @@ export function PreviaTraducao({
             </div>
           )}
           {resultado?.traducao.exemplo && estado === "pronta" && (
-            <p className="flex items-start gap-2 rounded-2xl bg-mata-clara px-4 py-3 text-base font-medium text-mata">
-              <Info className="mt-0.5 size-4 shrink-0" aria-hidden />
-              Modo demonstração: sem a IA ligada, só os textos de exemplo vêm
-              traduzidos. O resto aparece em português.
-            </p>
+            <AvisoDemo />
           )}
         </div>
 

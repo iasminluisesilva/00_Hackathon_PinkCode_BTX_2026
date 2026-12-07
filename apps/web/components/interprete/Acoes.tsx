@@ -62,7 +62,6 @@ export function AceitarVaga({
           <CircleCheck className="mt-1 size-5 shrink-0" aria-hidden />
           <span>
             A vaga é sua. Você vai com {guardia} {quando}.
-            {demo && <span className="block font-medium">Demonstração: nada foi salvo.</span>}
           </span>
         </p>
         {!demo && (
