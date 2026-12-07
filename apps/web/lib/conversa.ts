@@ -25,7 +25,14 @@ export type Entrada = {
   waId?: string; // WhatsApp: id da mensagem recebida
   papel?: Papel; // chat simulado: quem fala (pula a identificação pelo telefone)
   pedidoId?: string; // chat simulado: conversa já aberta
+  // T5 · Pedido rápido: só valem para o pedido novo
+  pessoas?: number;
+  dataDesejada?: string; // YYYY-MM-DD
+  necessidades?: string; // necessidade de acessibilidade, texto livre
 };
+
+// Coluna que ainda não existe no banco (database/migracao_telas.sql não rodou): PostgREST e Postgres
+const COLUNA_INEXISTENTE = ["PGRST204", "42703"];
 
 export type Saida =
   | { status: "ok"; pedido: Pedido; mensagem: Mensagem; novoPedido: boolean; aviso?: string }
@@ -114,17 +121,25 @@ async function abrirPedido(e: Entrada, codigo: string, idioma: Idioma, texto: st
   );
   if (existente) return { pedido: existente, novo: false };
 
-  const pessoas = Number(texto.match(/(\d{1,3})\s*(pessoas|people|persons|personas|pax|amigas|amigos|friends)/i)?.[1]);
-  const criado = checarLinha(
-    await db().from("pedidos").insert({
-      experiencia_id: exp.id,
-      turista_nome: e.nome?.trim() || null,
-      turista_tel: e.de,
-      idioma_turista: idioma,
-      pessoas: pessoas > 0 ? pessoas : null,
-    }).select("id").single(),
-    "criar pedido",
-  );
+  const pessoasNoTexto = Number(texto.match(/(\d{1,3})\s*(pessoas|people|persons|personas|pax|amigas|amigos|friends)/i)?.[1]);
+  const pessoas = e.pessoas ?? (pessoasNoTexto > 0 ? pessoasNoTexto : null);
+  const linha = {
+    experiencia_id: exp.id,
+    turista_nome: e.nome?.trim() || null,
+    turista_tel: e.de,
+    idioma_turista: idioma,
+    pessoas,
+  };
+  // T5: data e necessidades são colunas novas. Se o banco ainda não as tiver, grava sem elas.
+  const extras = {
+    ...(e.dataDesejada && { data_desejada: e.dataDesejada }),
+    ...(e.necessidades && { necessidades: e.necessidades }),
+  };
+  let r = await db().from("pedidos").insert({ ...linha, ...extras }).select("id").single();
+  if (r.error && Object.keys(extras).length && COLUNA_INEXISTENTE.includes(r.error.code)) {
+    r = await db().from("pedidos").insert(linha).select("id").single();
+  }
+  const criado = checarLinha(r, "criar pedido");
   return { pedido: (await pedidoPorId(criado.id))!, novo: true };
 }
 

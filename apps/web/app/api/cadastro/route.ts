@@ -4,8 +4,9 @@ import { sugerirCadastro } from "@/lib/ia";
 
 export const maxDuration = 60;
 
-// A1 → A2: as 5 respostas (já transcritas) → nome, bairro, saber, resumo, história e experiência sugerida.
-// Não grava nada: a mulher confere e ajusta na A2, e só então chama /api/publicar.
+// E2 → E3: as 5 respostas (já transcritas) → nome, bairro, saber, resumo, história e experiência sugerida
+// (com experiencia.passos: 3 ou 4 passos do que a turista vai viver). A 6ª pergunta não vem para cá.
+// Não grava nada: a guardiã confere e ajusta na E3, e só então chama /api/publicar.
 // Corpo: { respostas: "texto livre" | [{ pergunta: 1, texto: "..." }, ...] }
 export async function POST(req: Request) {
   return tratar(async () => {

@@ -17,8 +17,9 @@ import {
 import { useGravador, type Gravacao } from "@/components/cadastro/useGravador";
 import { Padrao } from "@/components/Padroes";
 import { usePreferencias } from "@/components/Preferencias";
+import { limparRascunho, registrarConversa, useRascunho } from "@/lib/conversas-locais";
 import { LOCALE, campo } from "@/lib/i18n";
-import type { Idioma, ItemVitrine, Mensagem, Pedido } from "@/lib/tipos";
+import type { Idioma, ItemVitrine, Mensagem, Pedido, Saber } from "@/lib/tipos";
 
 type Papel = "turista" | "anfitria";
 type Dados = { pedido: Pedido; mensagens: Mensagem[] };
@@ -137,6 +138,20 @@ function juntar(atual: Mensagem[], novas: Mensagem[]): Mensagem[] {
   );
 }
 
+// T6: guarda a conversa na lista do aparelho (/conversas), com a hora da última mensagem
+function lembrar(d: Dados, saber?: Saber) {
+  const e = d.pedido.experiencia;
+  registrarConversa({
+    pedidoId: d.pedido.id,
+    codigo: d.pedido.anfitria.codigo,
+    titulo: e.titulo_pt,
+    titulos: { pt: e.titulo_pt, en: e.titulo_en ?? undefined, es: e.titulo_es ?? undefined },
+    nomeDela: d.pedido.anfitria.nome,
+    saber,
+    atualizadoEm: d.mensagens.at(-1)?.criado_em ?? d.pedido.criado_em,
+  });
+}
+
 function urlInicial(inicio: Inicio): string | null {
   if (inicio.tipo === "demo") return "/api/chat?turista=demo-sofia";
   if (inicio.tipo === "pedido")
@@ -156,8 +171,13 @@ export function Conversa({ inicio }: { inicio: Inicio }) {
   const [dados, setDados] = useState<Dados | null>(null);
   const [pendentes, setPendentes] = useState<Pendente[]>([]);
   const [lado, setLado] = useState<Papel>("turista");
-  const [nomeTurista, setNomeTurista] = useState("");
+  // T5 · Pedido rápido: nome, pessoas, data, necessidades e a mensagem pronta vêm da aba (sessionStorage)
+  const rascunho = useRascunho(inicio.tipo === "nova" ? inicio.item.codigo : null);
+  const [nomeDigitado, setNomeTurista] = useState<string | null>(null);
+  const nomeTurista = nomeDigitado ?? rascunho?.nome ?? "";
   const pedidoId = dados?.pedido.id ?? null;
+  // A conversa de exemplo já aparece na lista (/conversas); as outras entram quando abrem ou mandam
+  const lembrarAoAbrir = inicio.tipo === "pedido";
 
   const receber = useCallback((novo: Dados) => {
     setDados((d) => ({
@@ -178,13 +198,14 @@ export function Conversa({ inicio }: { inicio: Inicio }) {
           throw new Error(j.erro ?? "");
         }
         receber(j as Dados);
+        if (lembrarAoAbrir) lembrar(j as Dados);
         setEstado("pronta");
       })
       .catch(() => {
         if (!controle.signal.aborted) setEstado("erro");
       });
     return () => controle.abort();
-  }, [url, tentativa, receber]);
+  }, [url, tentativa, receber, lembrarAoAbrir]);
 
   // Tempo real: pedidos e mensagens não são públicos no Supabase, então pergunta a cada 2 s (API.md)
   useEffect(() => {
@@ -219,6 +240,12 @@ export function Conversa({ inicio }: { inicio: Inicio }) {
       else if (inicio.tipo === "nova") {
         base.codigo = inicio.item.codigo;
         if (nomeTurista.trim()) base.nome = nomeTurista.trim();
+        // T5: os dados do pedido rápido vão junto da 1ª mensagem e ficam gravados no pedido
+        if (rascunho) {
+          base.pessoas = String(rascunho.pessoas);
+          if (rascunho.data) base.data_desejada = rascunho.data;
+          if (rascunho.necessidades) base.necessidades = rascunho.necessidades;
+        }
       }
       let r: Response;
       if (p.audio) {
@@ -242,6 +269,10 @@ export function Conversa({ inicio }: { inicio: Inicio }) {
           `/conversa?pedido=${j.pedido.id}`,
         );
       receber({ pedido: j.pedido, mensagens: [j.mensagem] });
+      if (inicio.tipo !== "demo") {
+        lembrar({ pedido: j.pedido, mensagens: [j.mensagem] }, inicio.tipo === "nova" ? inicio.item.saber : undefined);
+      }
+      if (!pedidoId && inicio.tipo === "nova") limparRascunho(inicio.item.codigo);
       setPendentes((lista) => lista.filter((x) => x.id !== p.id));
     } catch (e) {
       const erro = e instanceof Error && e.message ? e.message : undefined;
@@ -429,7 +460,9 @@ export function Conversa({ inicio }: { inicio: Inicio }) {
               nomeTurista={nomeTurista}
               setNomeTurista={setNomeTurista}
               textoInicial={
-                tela.papel === "turista" && !pedidoId && item ? t.mensagemWhats(titulo, codigo) : ""
+                tela.papel === "turista" && !pedidoId && item
+                  ? (rascunho?.mensagem ?? t.mensagemWhats(titulo, codigo))
+                  : ""
               }
               enviar={(texto, audio) =>
                 enviar({

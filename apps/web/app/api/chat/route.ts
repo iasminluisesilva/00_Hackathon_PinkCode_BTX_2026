@@ -11,6 +11,8 @@ export const maxDuration = 60;
 // GET  /api/chat?turista=demo-sofia → conversa aberta dessa turista simulada (a do seed abre a T3 com conteúdo)
 // POST /api/chat                 JSON ou FormData:
 //   turista começando:  { papel: "turista", codigo: "012", nome?: "Sofía", texto: "¡Hola! ..." }
+//                       + do pedido rápido (T5), opcionais: pessoas: 4, data_desejada: "2026-12-12",
+//                         necessidades: "uso cadeira de rodas"
 //   continuando:        { papel: "turista" | "anfitria", pedido_id, texto }
 //   áudio:              FormData com "audio" (Blob) + os mesmos campos
 
@@ -28,6 +30,22 @@ export async function GET(req: NextRequest) {
     const id = exigir(p.get("pedido_id"), "Mande pedido_id (ou turista=demo-...)");
     return Response.json(await carregarConversa(id));
   });
+}
+
+// T5: campos opcionais do pedido rápido. Valor estranho é ignorado (não derruba a mensagem).
+function pessoasValidas(v: unknown): number | undefined {
+  const n = Number(v);
+  return Number.isInteger(n) && n >= 1 && n <= 999 ? n : undefined;
+}
+
+function dataValida(v: unknown): string | undefined {
+  if (typeof v !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return undefined;
+  const d = new Date(`${v}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v ? v : undefined;
+}
+
+function textoCurto(v: unknown, max = 500): string | undefined {
+  return typeof v === "string" ? v.trim().slice(0, max) || undefined : undefined;
 }
 
 export async function POST(req: Request) {
@@ -63,6 +81,9 @@ export async function POST(req: Request) {
       texto: campos.texto,
       codigo: campos.codigo,
       audio,
+      pessoas: pessoasValidas(campos.pessoas),
+      dataDesejada: dataValida(campos.data_desejada),
+      necessidades: textoCurto(campos.necessidades),
     });
     if (saida.status !== "ok") return Response.json(saida, { status: 422 });
     return Response.json(saida);

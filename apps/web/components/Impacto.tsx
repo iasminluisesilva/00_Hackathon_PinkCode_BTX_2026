@@ -2,16 +2,33 @@
 
 import Link from "next/link";
 import { LOCALE, formatarPreco, nomeSaber } from "@/lib/i18n";
-import type { ItemVitrine } from "@/lib/tipos";
+import type { Idioma, ItemVitrine } from "@/lib/tipos";
 import type { Impacto } from "@/lib/impacto";
 import { Padrao, Rabisco } from "./Padroes";
 import { usePreferencias } from "./Preferencias";
 import { Retrato } from "./Retrato";
 
+// 4º número (% que passaram a se ver como empreendedoras). Fica aqui até entrar em lib/i18n.ts.
+const EMPREENDEDORAS: Record<Idioma, { rotulo: string; nota: string }> = {
+  pt: {
+    rotulo: "das guardiãs passaram a se ver como empreendedoras",
+    nota: "Entre as que responderam no app à pergunta “Você se considera empreendedora?”.",
+  },
+  en: {
+    rotulo: "of the women now see themselves as entrepreneurs",
+    nota: "Among those who answered “Do you see yourself as an entrepreneur?” in the app.",
+  },
+  es: {
+    rotulo: "de las mujeres ahora se ven como emprendedoras",
+    nota: "Entre las que respondieron en la app a “¿Te consideras emprendedora?”.",
+  },
+};
+
 // P1 · Impacto
 export function PainelImpacto({ numeros, mulheres }: { numeros: Impacto | null; mulheres: ItemVitrine[] }) {
   const { lang, t } = usePreferencias();
   const n = (v: number) => new Intl.NumberFormat(LOCALE[lang]).format(v);
+  const pct = numeros?.empreendedoras_pct ?? null; // null: a view ainda não tem o número (não inventa)
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-14 px-4 pb-20 pt-8 sm:px-6 sm:pt-12">
@@ -25,26 +42,35 @@ export function PainelImpacto({ numeros, mulheres }: { numeros: Impacto | null; 
       </header>
 
       {numeros ? (
-        <ul className="grid gap-6 sm:grid-cols-3">
-          <Numero
+        <ul className={`grid gap-6 ${pct === null ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+          <BlocoNumero
             valor={n(numeros.historias_registradas)}
             rotulo={t.historiasRegistradas}
             classe="escuro bg-urucum text-creme"
             padrao={<Padrao variante="pintas" cor="#b5300d" />}
           />
-          <Numero
+          <BlocoNumero
             valor={n(numeros.mulheres_ativas)}
             rotulo={t.mulheresAtivas}
             classe="escuro bg-mata text-creme"
             padrao={<Padrao variante="losangos" cor="#0c5a28" />}
           />
-          <Numero
+          <BlocoNumero
             valor={formatarPreco(numeros.renda_gerada, lang)}
             rotulo={t.rendaGerada}
             nota={t.rendaNota}
             classe="bg-ambar text-tinta"
             padrao={<Padrao variante="pontos" cor="#e9a02a" />}
           />
+          {pct !== null && (
+            <BlocoNumero
+              valor={new Intl.NumberFormat(LOCALE[lang], { style: "percent" }).format(pct / 100)}
+              rotulo={EMPREENDEDORAS[lang].rotulo}
+              nota={EMPREENDEDORAS[lang].nota}
+              classe="escuro bg-tinta text-areia"
+              padrao={<Padrao variante="triangulos" cor="#1f3038" />}
+            />
+          )}
         </ul>
       ) : (
         <p role="alert" className="cartao px-5 py-4 font-bold text-tinta">
@@ -83,24 +109,27 @@ export function PainelImpacto({ numeros, mulheres }: { numeros: Impacto | null; 
   );
 }
 
-function Numero({
+// Bloco de número grande com textura (impacto e painel da guardiã). Vai dentro de um <ul>.
+export function BlocoNumero({
   valor,
   rotulo,
   nota,
   classe,
   padrao,
+  classeValor = "text-6xl sm:text-5xl lg:text-6xl",
 }: {
   valor: string;
   rotulo: string;
   nota?: string;
   classe: string;
   padrao: React.ReactNode;
+  classeValor?: string;
 }) {
   return (
     <li className={`relative overflow-hidden rounded-card p-6 ${classe}`}>
       {padrao}
       <div className="relative flex flex-col gap-2">
-        <p className="font-display text-6xl leading-none tabular-nums sm:text-5xl lg:text-6xl">{valor}</p>
+        <p className={`font-display leading-none tabular-nums ${classeValor}`}>{valor}</p>
         <p className="text-lg font-bold leading-snug">{rotulo}</p>
         {nota && <p className="text-base font-medium">{nota}</p>}
       </div>

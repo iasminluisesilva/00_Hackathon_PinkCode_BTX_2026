@@ -50,7 +50,7 @@ export function Rodape() {
           <Link href="/impacto" className="inline-flex min-h-11 items-center font-bold underline">
             {t.impacto}
           </Link>
-          <Link href="/conte" lang="pt-BR" className="inline-flex min-h-11 items-center font-bold underline">
+          <Link href="/guardia" lang="pt-BR" className="inline-flex min-h-11 items-center font-bold underline">
             {t.souAnfitria}
           </Link>
         </nav>

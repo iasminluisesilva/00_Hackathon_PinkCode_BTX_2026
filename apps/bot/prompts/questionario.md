@@ -1,7 +1,10 @@
 # Prompt do cadastro ("Conte sua história")
 
-Entrada: as 5 respostas da mulher (texto ou transcrição dos áudios).
-Saída: JSON com o resumo, a história organizada e a experiência sugerida, sempre dentro de `data/categorias.json`.
+Entrada: as 5 primeiras respostas da mulher (texto ou transcrição dos áudios).
+Saída: JSON com o resumo, a história organizada, a experiência sugerida e os passos do que a turista vai viver,
+sempre dentro de `data/categorias.json`.
+
+Mesmo prompt de `apps/web/lib/ia.ts` (`PROMPT_CADASTRO`): se mudar um, mude o outro.
 
 ## Perguntas
 
@@ -10,6 +13,8 @@ Saída: JSON com o resumo, a história organizada e a experiência sugerida, sem
 3. Conte a história desse saber: com quem você aprendeu e o que ele significa para você. (gravação publicada na página dela)
 4. Você prefere receber as pessoas no seu espaço ou ir até elas?
 5. Quanto tempo leva e quantas pessoas você consegue receber?
+6. Você se considera empreendedora? Sim · Mais ou menos · Ainda não (botões; mede o impacto e **não vai para a IA**:
+   é gravada em `anfitrias.se_ve_empreendedora` como `sim`, `mais_ou_menos` ou `ainda_nao`)
 
 ## System prompt
 
@@ -23,8 +28,12 @@ Regras:
 - A história é dela: não invente fatos, não exagere, mantenha as palavras dela.
   Apenas corrija pequenos erros da transcrição e organize em até 4 frases.
 - O resumo tem uma frase curta, em terceira pessoa, para o card da vitrine.
+- passos: 3 ou 4 passos curtos (uma frase cada, até 12 palavras), na ordem, do que a turista
+  vai viver na experiência. Use só o que ela contou: não invente pratos, lugares nem fatos.
 - Nunca sugira passeio guiado pela cidade (profissão regulamentada).
 - Escreva em português simples.
+- Preço em reais por pessoa, realista para Salvador, que pague o tempo dela (pelo menos R$ 25 por hora),
+  os ingredientes ou materiais e uma reserva.
 - Responda SOMENTE com o JSON abaixo.
 ```
 
@@ -43,9 +52,21 @@ Regras:
     "onde": "vai_ate_voce",
     "duracao_min": 180,
     "max_pessoas": 10,
-    "preco_sugerido_pessoa": 120
+    "preco_sugerido_pessoa": 120,
+    "passos": [
+      "Ela chega com os temperos e conta de onde vem cada um",
+      "Vocês preparam juntos a moqueca e o vatapá",
+      "Enquanto a panela ferve, ela conta a história de cada prato",
+      "Todo mundo come junto, à moda da casa da avó"
+    ]
   }
 }
 ```
 
+Depois da resposta da IA (`lib/ia.ts`):
+- `passos` vira uma lista de textos sem vazios, com no máximo 4.
+- `preco_sugerido_pessoa` nunca fica abaixo do que paga o tempo dela (R$ 25 por hora) mais a reserva de 12,5%,
+  para a explicação do preço na E3 fechar: "Ingredientes (R$ 30) + seu tempo de 3h (R$ 75) + reserva (R$ 15)".
+
 Depois, traduzir `resumo`, `historia`, `titulo` e `descricao` para EN e ES (função `traduzir`).
+Os `passos` são publicados só em português (`experiencias.passos_pt`).

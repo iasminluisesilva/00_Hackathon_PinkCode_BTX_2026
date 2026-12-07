@@ -136,6 +136,40 @@
   }
 }
 
+/* Painel que sobe de baixo (Folha: T2 Filtros, T5 Pedido). No computador, abre no centro. */
+.folha {
+  margin: auto 0 0;
+  width: 100%;
+  max-width: 100%;
+  max-height: 92dvh;
+  padding: 0;
+  border-radius: 1.5rem 1.5rem 0 0;
+  background: var(--color-creme);
+  color: var(--color-tinta);
+}
+.folha[open] {
+  animation: folha-sobe 0.22s ease-out;
+}
+.folha::backdrop {
+  background: color-mix(in oklab, var(--color-tinta) 50%, transparent);
+}
+@media (min-width: 640px) {
+  .folha {
+    margin: auto;
+    max-width: 36rem;
+    max-height: 85dvh;
+    border-radius: var(--radius-card);
+  }
+}
+@keyframes folha-sobe {
+  from { transform: translateY(2rem); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+/* Com um painel aberto, a página de trás não rola */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
 html {
   background: var(--color-areia);
   color: var(--color-tinta);

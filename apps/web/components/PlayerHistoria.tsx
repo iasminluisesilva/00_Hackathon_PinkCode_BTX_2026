@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
-import { AudioLines, Pause, Play } from "lucide-react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { AudioLines, ChevronDown, Pause, Play } from "lucide-react";
 import type { Textos } from "@/lib/i18n";
 
 // Divide a história em frases para a legenda acompanhar o áudio
@@ -18,15 +18,24 @@ function mmss(s: number) {
   return `${m}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 }
 
-type Props = { audioUrl: string | null; texto: string; t: Textos; langTexto: string };
+type Props = {
+  audioUrl: string | null;
+  texto: string;
+  t: Textos;
+  langTexto: string;
+  // T4: a legenda mostra só a frase da vez e um botão abre a transcrição completa.
+  // Sem esta prop, a legenda mostra a história inteira (como antes).
+  transcricao?: { ver: string; esconder: string };
+};
 
 // "A história dela": a voz dela + legenda. Feito para o bloco verde (fundo escuro).
 // Sem marcação de tempo da transcrição, a frase atual é estimada pelo tamanho de cada frase.
-export function PlayerHistoria({ audioUrl, texto, t, langTexto }: Props) {
+export function PlayerHistoria({ audioUrl, texto, t, langTexto, transcricao }: Props) {
   const audio = useRef<HTMLAudioElement>(null);
   const [tocando, setTocando] = useState(false);
   const [tempo, setTempo] = useState(0);
   const [duracao, setDuracao] = useState(0);
+  const medindo = useRef(false);
   const lista = useMemo(() => frases(texto), [texto]);
 
   // Onde cada frase termina, de 0 a 1
@@ -57,7 +66,11 @@ export function PlayerHistoria({ audioUrl, texto, t, langTexto }: Props) {
           <AudioLines className="mt-0.5 size-4 shrink-0" aria-hidden />
           {t.semAudio}
         </p>
-        <Legenda lista={lista} atual={-1} lang={langTexto} titulo={t.legenda} />
+        {transcricao ? (
+          <LegendaETranscricao lista={lista} atual={-1} lang={langTexto} titulo={t.legenda} rotulos={transcricao} />
+        ) : (
+          <Legenda lista={lista} atual={-1} lang={langTexto} titulo={t.legenda} />
+        )}
       </div>
     );
   }
@@ -71,9 +84,28 @@ export function PlayerHistoria({ audioUrl, texto, t, langTexto }: Props) {
         onPlay={() => setTocando(true)}
         onPause={() => setTocando(false)}
         onEnded={() => setTocando(false)}
-        onTimeUpdate={(e) => setTempo(e.currentTarget.currentTime)}
-        onLoadedMetadata={(e) => setDuracao(e.currentTarget.duration)}
-        onDurationChange={(e) => setDuracao(e.currentTarget.duration)}
+        onTimeUpdate={(e) => {
+          if (!medindo.current) setTempo(e.currentTarget.currentTime);
+        }}
+        onLoadedMetadata={(e) => {
+          const a = e.currentTarget;
+          // Áudio gravado no Chrome (webm) chega sem duração: pular para o fim faz o navegador medir
+          if (a.duration === Infinity) {
+            medindo.current = true;
+            a.currentTime = 1e101;
+            return;
+          }
+          setDuracao(a.duration);
+        }}
+        onDurationChange={(e) => {
+          const a = e.currentTarget;
+          if (!Number.isFinite(a.duration)) return;
+          setDuracao(a.duration);
+          if (medindo.current) {
+            medindo.current = false;
+            a.currentTime = 0;
+          }
+        }}
       />
       <div className="flex items-center gap-4">
         <button
@@ -107,7 +139,67 @@ export function PlayerHistoria({ audioUrl, texto, t, langTexto }: Props) {
           </div>
         </div>
       </div>
-      <Legenda lista={lista} atual={atual} lang={langTexto} titulo={t.legenda} />
+      {transcricao ? (
+        <LegendaETranscricao lista={lista} atual={atual} lang={langTexto} titulo={t.legenda} rotulos={transcricao} />
+      ) : (
+        <Legenda lista={lista} atual={atual} lang={langTexto} titulo={t.legenda} />
+      )}
+    </div>
+  );
+}
+
+// Legenda sempre visível com a frase da vez (antes de tocar, a primeira) e, embaixo,
+// "Ver transcrição completa", que abre a história inteira com a frase da vez marcada.
+function LegendaETranscricao({
+  lista,
+  atual,
+  lang,
+  titulo,
+  rotulos,
+}: {
+  lista: string[];
+  atual: number;
+  lang: string;
+  titulo: string;
+  rotulos: { ver: string; esconder: string };
+}) {
+  const [aberta, setAberta] = useState(false);
+  const id = useId();
+  const frase = lista[Math.max(atual, 0)] ?? "";
+  return (
+    <div className="flex flex-col gap-4">
+      <figure className="flex flex-col gap-2">
+        <figcaption className="text-base font-extrabold uppercase tracking-[0.08em] text-ambar-claro">{titulo}</figcaption>
+        <blockquote lang={lang} className="text-xl font-medium leading-relaxed text-creme sm:text-2xl">
+          {frase}
+        </blockquote>
+      </figure>
+      {lista.length > 1 && (
+        <>
+          <button
+            type="button"
+            aria-expanded={aberta}
+            aria-controls={id}
+            onClick={() => setAberta((v) => !v)}
+            className="botao min-h-11 w-fit bg-creme/15 px-4 text-base text-creme hover:bg-creme/25"
+          >
+            <ChevronDown className={`size-5 transition-transform ${aberta ? "rotate-180" : ""}`} aria-hidden />
+            {aberta ? rotulos.esconder : rotulos.ver}
+          </button>
+          <div id={id} hidden={!aberta} className="rounded-2xl bg-mata-escura/60 p-4 sm:p-5">
+            <p lang={lang} className="text-lg leading-relaxed text-creme">
+              {lista.map((f, i) => (
+                <span
+                  key={i}
+                  className={`box-decoration-clone ${i === atual ? "rounded bg-ambar px-1 text-tinta" : ""}`}
+                >
+                  {f}{" "}
+                </span>
+              ))}
+            </p>
+          </div>
+        </>
+      )}
     </div>
   );
 }

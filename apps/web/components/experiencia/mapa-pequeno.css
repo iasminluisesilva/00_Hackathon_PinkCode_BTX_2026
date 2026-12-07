@@ -1,0 +1,31 @@
+/* Mapa pequeno da T4 (Onde). Só vale dentro de .mapa-pequeno: não mexe no mapa da T3. */
+.mapa-pequeno {
+  height: 100%;
+  width: 100%;
+  background: var(--color-areia-escura);
+  font-family: inherit;
+  /* Sem arrastar nem zoom: o cursor não promete o que o mapa não faz */
+  cursor: default;
+}
+
+.mapa-pequeno .leaflet-control-attribution {
+  padding: 0.125rem 0.625rem;
+  border-radius: 0.75rem 0 0 0;
+  background: color-mix(in oklab, var(--color-creme) 94%, transparent);
+  color: var(--color-tinta);
+  /* Mínimo do projeto: 16 px */
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.mapa-pequeno .leaflet-control-attribution a {
+  color: var(--color-urucum);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Pin desenhado em SVG: sem o fundo branco do divIcon padrão */
+.mapa-pequeno-pin {
+  background: none;
+  border: 0;
+}

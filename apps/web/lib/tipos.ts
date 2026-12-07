@@ -8,6 +8,14 @@ export type Saber = (typeof SABERES)[number];
 export const ONDE = ["vai_ate_voce", "no_espaco_dela"] as const;
 export type Onde = (typeof ONDE)[number];
 
+// Acessibilidade que a experiência oferece (TELAS.md: filtro T2, selos T1/T4, checklist E3)
+export const ACESSIBILIDADE = ["sem_degraus", "banheiro_adaptado", "surdos", "audiodescricao", "ambiente_calmo"] as const;
+export type Acessibilidade = (typeof ACESSIBILIDADE)[number];
+
+// Resposta da pergunta 6 da guardiã (E2) e do perfil (E8): mede o impacto
+export const EMPREENDEDORA = ["sim", "mais_ou_menos", "ainda_nao"] as const;
+export type Empreendedora = (typeof EMPREENDEDORA)[number];
+
 export type StatusPedido = "novo" | "aceito" | "recusado" | "realizado";
 export type Canal = "whatsapp" | "simulado";
 
@@ -25,6 +33,7 @@ export type ResultadoCadastro = {
     duracao_min: number;
     max_pessoas: number | null;
     preco_sugerido_pessoa: number;
+    passos?: string[]; // "O que você vai viver" (T4): 3 ou 4 passos curtos
   };
   exemplo?: boolean; // true quando a IA não está configurada e a resposta é fixa
 };
@@ -59,6 +68,13 @@ export type ItemVitrine = {
   preco_pessoa: number | null;
   max_pessoas: number | null;
   local_desc: string | null;
+  // Campos novos (database/migracao_telas.sql). Opcionais: o banco pode ainda não ter.
+  lat?: number | null;
+  lng?: number | null;
+  acessibilidade?: Acessibilidade[] | null;
+  passos_pt?: string[] | null;
+  passos_en?: string[] | null; // só na reserva da demo (o banco guarda passos_pt)
+  passos_es?: string[] | null;
 };
 
 export type Mensagem = {
@@ -79,6 +95,9 @@ export type Pedido = {
   turista_nome: string | null;
   idioma_turista: Idioma;
   pessoas: number | null;
+  data_desejada?: string | null; // T5 (coluna nova, opcional)
+  necessidades?: string | null; // T5: necessidade de acessibilidade, texto livre
+  valor_total?: number | null; // E6: valor recebido quando ela marca como realizada
   status: StatusPedido;
   criado_em: string;
   canal: Canal; // calculado: turista com telefone de verdade = whatsapp

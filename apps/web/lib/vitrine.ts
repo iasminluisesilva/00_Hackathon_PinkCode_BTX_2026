@@ -1,5 +1,5 @@
 import "server-only";
-import { VITRINE_DEMO } from "./demo";
+import { VITRINE_DEMO, completarComDemo } from "./demo";
 import { supabasePublico } from "./supabase-publico";
 import type { ItemVitrine } from "./tipos";
 
@@ -18,7 +18,7 @@ export async function listarVitrine(): Promise<{ itens: ItemVitrine[]; origem: O
     console.error("vitrine:", error.message);
     return { itens: VITRINE_DEMO, origem: "demo" };
   }
-  return { itens: (data ?? []) as ItemVitrine[], origem: "supabase" };
+  return { itens: ((data ?? []) as ItemVitrine[]).map(completarComDemo), origem: "supabase" };
 }
 
 export async function buscarAnfitria(codigo: string): Promise<ItemVitrine | null> {
@@ -33,5 +33,5 @@ export async function buscarAnfitria(codigo: string): Promise<ItemVitrine | null
     console.error("vitrine:", error.message);
     return VITRINE_DEMO.find((i) => i.codigo === codigo) ?? null;
   }
-  return (data as ItemVitrine | null) ?? null;
+  return data ? completarComDemo(data as ItemVitrine) : null;
 }

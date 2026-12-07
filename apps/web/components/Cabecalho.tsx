@@ -75,8 +75,24 @@ export function Cabecalho() {
           <Logo />
         </Link>
         <div className="flex items-center gap-2">
+          {/* No computador, os mesmos destinos da barra inferior do celular */}
+          <nav aria-label={t.navegacao} className="hidden items-center lg:flex">
+            {[
+              ["/", t.explorar],
+              ["/salvas", t.salvas],
+              ["/conversas", t.conversas],
+            ].map(([href, rotulo]) => (
+              <Link
+                key={href}
+                href={href}
+                className="inline-flex min-h-11 items-center rounded-full px-3 text-base font-bold text-tinta underline-offset-4 hover:underline"
+              >
+                {rotulo}
+              </Link>
+            ))}
+          </nav>
           <Link
-            href="/conte"
+            href="/guardia"
             className="hidden min-h-11 items-center rounded-full px-3 text-base font-bold text-urucum underline-offset-4 hover:underline md:inline-flex"
           >
             {t.souAnfitria}

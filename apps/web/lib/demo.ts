@@ -40,6 +40,25 @@ export const VITRINE_DEMO: ItemVitrine[] = [
     preco_pessoa: 120,
     max_pessoas: 10,
     local_desc: "No seu Airbnb ou hotel",
+    acessibilidade: ["surdos", "audiodescricao"],
+    passos_pt: [
+      "Ela chega com os temperos e conta de onde vem cada um",
+      "Vocês preparam juntos a moqueca e o vatapá",
+      "Enquanto a panela ferve, ela conta a história de cada prato",
+      "Todo mundo come junto, à moda da casa da avó",
+    ],
+    passos_en: [
+      "She arrives with the spices and tells where each one comes from",
+      "You cook the moqueca and the vatapá together",
+      "While the pot simmers, she tells the story of each dish",
+      "Everyone eats together, the way grandma did",
+    ],
+    passos_es: [
+      "Llega con los condimentos y cuenta de dónde viene cada uno",
+      "Preparan juntos la moqueca y el vatapá",
+      "Mientras hierve la olla, cuenta la historia de cada plato",
+      "Todos comen juntos, como en casa de la abuela",
+    ],
   },
   {
     ...base,
@@ -70,6 +89,27 @@ export const VITRINE_DEMO: ItemVitrine[] = [
     preco_pessoa: 60,
     max_pessoas: 15,
     local_desc: "Pelourinho",
+    lat: -12.9714,
+    lng: -38.5101,
+    acessibilidade: ["sem_degraus", "banheiro_adaptado", "surdos"],
+    passos_pt: [
+      "Roda de conversa sobre a capoeira como resistência",
+      "Primeiros movimentos: ginga, esquiva e meia-lua",
+      "Aula de berimbau, pandeiro e atabaque",
+      "Roda final com as crianças da comunidade",
+    ],
+    passos_en: [
+      "A conversation about capoeira as resistance",
+      "First moves: ginga, dodge and half-moon kick",
+      "A lesson on berimbau, pandeiro and atabaque drums",
+      "A closing roda with the community's children",
+    ],
+    passos_es: [
+      "Charla sobre la capoeira como resistencia",
+      "Primeros movimientos: ginga, esquiva y media luna",
+      "Clase de berimbau, pandeiro y atabaque",
+      "Rueda final con los niños de la comunidad",
+    ],
   },
   {
     ...base,
@@ -100,8 +140,42 @@ export const VITRINE_DEMO: ItemVitrine[] = [
     preco_pessoa: 80,
     max_pessoas: 3,
     local_desc: "Liberdade",
+    lat: -12.9455,
+    lng: -38.4985,
+    acessibilidade: ["sem_degraus", "ambiente_calmo"],
+    passos_pt: [
+      "Você escolhe o desenho e ouve o que ele significa",
+      "A Neide trança o seu cabelo enquanto conta histórias do bairro",
+      "Ela ensina a amarrar um turbante",
+    ],
+    passos_en: [
+      "You choose a pattern and hear what it means",
+      "Neide braids your hair while telling stories of the neighborhood",
+      "She teaches you how to tie a head wrap",
+    ],
+    passos_es: [
+      "Eliges el diseño y escuchas lo que significa",
+      "Neide te trenza el cabello mientras cuenta historias del barrio",
+      "Te enseña a atar un turbante",
+    ],
   },
 ];
+
+// Os perfis do seed.sql são os mesmos da demo (mesmos códigos). Enquanto o banco não tiver as
+// colunas novas (database/migracao_telas.sql), completa acessibilidade, passos e lugar com a demo.
+const CAMPOS_NOVOS = ["lat", "lng", "acessibilidade", "passos_pt", "passos_en", "passos_es"] as const;
+
+export function completarComDemo(item: ItemVitrine): ItemVitrine {
+  const demo = VITRINE_DEMO.find((d) => d.codigo === item.codigo);
+  if (!demo) return { ...item, acessibilidade: item.acessibilidade ?? [] };
+  const completo = { ...item };
+  for (const c of CAMPOS_NOVOS) {
+    const atual = completo[c];
+    const vazio = atual == null || (Array.isArray(atual) && atual.length === 0);
+    if (vazio && demo[c] != null) (completo as Record<string, unknown>)[c] = demo[c];
+  }
+  return completo;
+}
 
 // Traduções já conhecidas dos textos de exemplo. Sem a IA ligada, a prévia da A2 usa estas
 // para a sugestão de exemplo (Dona Cida) aparecer em inglês e espanhol de verdade.

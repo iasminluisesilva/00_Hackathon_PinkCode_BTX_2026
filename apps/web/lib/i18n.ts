@@ -1,4 +1,4 @@
-import type { Idioma, ItemVitrine, Onde, Saber } from "./tipos";
+import type { Acessibilidade, Idioma, ItemVitrine, Onde, Saber } from "./tipos";
 
 // Mesmos nomes de data/categorias.json (o Next não importa arquivos de fora de apps/web)
 const SABER: Record<Saber, Record<Idioma, string>> = {
@@ -15,15 +15,54 @@ const ONDE: Record<Onde, Record<Idioma, string>> = {
   no_espaco_dela: { pt: "No espaço dela", en: "At her place", es: "En su espacio" },
 };
 
+// Acessibilidade: nome curto (selo do card) e completo (filtro T2, lista da T4, checklist E3)
+const ACESS: Record<Acessibilidade, Record<Idioma, [string, string]>> = {
+  sem_degraus: {
+    pt: ["Sem degraus", "Acesso sem degraus (cadeirante)"],
+    en: ["Step-free", "Step-free access (wheelchair)"],
+    es: ["Sin escalones", "Acceso sin escalones (silla de ruedas)"],
+  },
+  banheiro_adaptado: {
+    pt: ["Banheiro adaptado", "Banheiro adaptado"],
+    en: ["Accessible restroom", "Accessible restroom"],
+    es: ["Baño adaptado", "Baño adaptado"],
+  },
+  surdos: {
+    pt: ["Para surdos", "Atendimento para surdos (por texto ou Libras)"],
+    en: ["Deaf-friendly", "Deaf-friendly (by text or sign language)"],
+    es: ["Para personas sordas", "Atención para personas sordas (por texto o lengua de señas)"],
+  },
+  audiodescricao: {
+    pt: ["Descrição em áudio", "Descrição em áudio (cegos e baixa visão)"],
+    en: ["Audio description", "Audio description (blind and low vision)"],
+    es: ["Audiodescripción", "Audiodescripción (ciegos y baja visión)"],
+  },
+  ambiente_calmo: {
+    pt: ["Ambiente calmo", "Ambiente calmo e grupo pequeno (autismo, TDAH, sensibilidade a barulho)"],
+    en: ["Calm setting", "Calm setting and small group (autism, ADHD, noise sensitivity)"],
+    es: ["Ambiente tranquilo", "Ambiente tranquilo y grupo pequeño (autismo, TDAH, sensibilidad al ruido)"],
+  },
+};
+
+export function nomeAcessibilidade(a: Acessibilidade, lang: Idioma, completo = false): string {
+  return ACESS[a]?.[lang]?.[completo ? 1 : 0] ?? a;
+}
+
 // Textos fixos do lado da turista (T1, T2). O lado da mulher (A1, A2) é só em português.
 export const UI = {
   pt: {
-    vitrineTitulo: "Quem você quer conhecer?",
     pularConteudo: "Pular para o conteúdo",
     idioma: "Idioma",
     fonteMaior: "Aumentar o texto",
     fonteNormal: "Voltar o texto ao normal",
-    souAnfitria: "Sou anfitriã",
+    souAnfitria: "Sou guardiã",
+    explorar: "Explorar",
+    salvas: "Salvas",
+    conversas: "Conversas",
+    navegacao: "Navegação principal",
+    salvar: (titulo: string) => `Salvar ${titulo}`,
+    tirarDasSalvas: (titulo: string) => `Tirar ${titulo} das salvas`,
+    fechar: "Fechar",
     olho: "Descubra a Bahia por quem faz a Bahia",
     tituloAntes: "Salvador contada pelas ",
     tituloDestaque: "mulheres",
@@ -36,14 +75,8 @@ export const UI = {
     ] as [string, string][],
     subtitulo:
       "Ouça, na voz delas, a história de cada saber. Depois, viva a experiência com quem aprendeu com a avó, a mãe e a comunidade.",
-    filtro: "Filtrar por saber",
-    todos: "Todos",
-    mulheres: (n: number) => (n === 1 ? "1 mulher" : `${n} mulheres`),
-    vazio: "Ainda não tem ninguém com esse saber.",
-    verTodos: "Ver todos os saberes",
     porPessoa: "por pessoa",
     ouvirHistoria: "Ouvir as histórias",
-    temVoz: "Na voz dela",
     exemplo: "Perfis fictícios para demonstração.",
     rodape: "Turismo feito de encontros, territórios e histórias locais.",
     voltar: "Voltar para a vitrine",
@@ -94,12 +127,18 @@ export const UI = {
     mensagemWhats: (titulo: string, codigo: string) => `Olá! Quero viver: ${titulo} (#${codigo})`,
   },
   en: {
-    vitrineTitulo: "Who would you like to meet?",
     pularConteudo: "Skip to content",
     idioma: "Language",
     fonteMaior: "Make text bigger",
     fonteNormal: "Reset text size",
     souAnfitria: "I'm a host",
+    explorar: "Explore",
+    salvas: "Saved",
+    conversas: "Chats",
+    navegacao: "Main navigation",
+    salvar: (titulo: string) => `Save ${titulo}`,
+    tirarDasSalvas: (titulo: string) => `Remove ${titulo} from saved`,
+    fechar: "Close",
     olho: "Discover Bahia through the people who make Bahia",
     tituloAntes: "Salvador, told by its ",
     tituloDestaque: "women",
@@ -112,14 +151,8 @@ export const UI = {
     ] as [string, string][],
     subtitulo:
       "Hear, in their own voices, the story behind each craft. Then live the experience with women who learned it from their grandmothers, mothers and community.",
-    filtro: "Filter by craft",
-    todos: "All",
-    mulheres: (n: number) => (n === 1 ? "1 woman" : `${n} women`),
-    vazio: "No one with this craft yet.",
-    verTodos: "See all crafts",
     porPessoa: "per person",
     ouvirHistoria: "Hear their stories",
-    temVoz: "In her voice",
     exemplo: "Fictional profiles for demonstration.",
     rodape: "Travel made of encounters, neighborhoods and local stories.",
     voltar: "Back to all women",
@@ -170,12 +203,18 @@ export const UI = {
     mensagemWhats: (titulo: string, codigo: string) => `Hi! I want: ${titulo} (#${codigo})`,
   },
   es: {
-    vitrineTitulo: "¿A quién quieres conocer?",
     pularConteudo: "Saltar al contenido",
     idioma: "Idioma",
     fonteMaior: "Agrandar el texto",
     fonteNormal: "Volver el texto al tamaño normal",
     souAnfitria: "Soy anfitriona",
+    explorar: "Explorar",
+    salvas: "Guardadas",
+    conversas: "Chats",
+    navegacao: "Navegación principal",
+    salvar: (titulo: string) => `Guardar ${titulo}`,
+    tirarDasSalvas: (titulo: string) => `Quitar ${titulo} de guardadas`,
+    fechar: "Cerrar",
     olho: "Descubre Bahía a través de quienes hacen Bahía",
     tituloAntes: "Salvador contada por sus ",
     tituloDestaque: "mujeres",
@@ -188,14 +227,8 @@ export const UI = {
     ] as [string, string][],
     subtitulo:
       "Escucha, en su propia voz, la historia de cada saber. Después, vive la experiencia con quienes lo aprendieron de su abuela, su madre y su comunidad.",
-    filtro: "Filtrar por saber",
-    todos: "Todos",
-    mulheres: (n: number) => (n === 1 ? "1 mujer" : `${n} mujeres`),
-    vazio: "Todavía no hay nadie con este saber.",
-    verTodos: "Ver todos los saberes",
     porPessoa: "por persona",
     ouvirHistoria: "Escuchar sus historias",
-    temVoz: "En su voz",
     exemplo: "Perfiles ficticios para demostración.",
     rodape: "Turismo hecho de encuentros, barrios e historias locales.",
     voltar: "Volver a todas",

@@ -7,10 +7,12 @@ import { buscarAnfitria } from "@/lib/vitrine";
 
 export const metadata: Metadata = { title: "Conversa" };
 
-// T3 · Chat simulado (plano B)
+// T6 · Chat simulado (plano B)
 //   /conversa                → conversa de exemplo da Sofía com a Dona Cida (seed)
-//   /conversa?codigo=012     → turista começa uma conversa com ela (botão da T2 sem WhatsApp)
-//   /conversa?pedido=<id>    → uma conversa já aberta
+//   /conversa?codigo=012     → turista começa uma conversa com ela (T5 sem WhatsApp). O nome, as
+//                              pessoas, a data, as necessidades e a mensagem pronta do pedido rápido
+//                              vêm pelo sessionStorage da aba (lib/conversas-locais.ts), não pela URL.
+//   /conversa?pedido=<id>    → uma conversa já aberta (lista em /conversas)
 export default function Page({ searchParams }: PageProps<"/conversa">) {
   return (
     <>

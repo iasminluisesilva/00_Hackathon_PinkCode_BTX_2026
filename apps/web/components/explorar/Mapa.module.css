@@ -1,0 +1,85 @@
+/*
+ * T3 · Mapa: ajustes do Leaflet para a identidade do Conectaê.
+ * Os seletores do Leaflet são globais (:global); tudo fica preso à classe .mapa do contêiner.
+ * Especificidade maior que a do leaflet.css de propósito, para não depender da ordem de carga.
+ */
+
+.mapa:global(.leaflet-container) {
+  background: var(--color-areia-escura, #e7e2da);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+/* Puxa o tom do mapa para a paleta (papel, terra): menos saturação e um toque de sépia,
+   sem apagar as ruas nem os nomes */
+.mapa :global(.leaflet-tile-pane) {
+  filter: grayscale(0.45) sepia(0.22) contrast(0.96) brightness(1.02);
+}
+
+/* Zoom: pílula creme, sem sombra nem contorno, botões de 44 px */
+.mapa :global(.leaflet-bar.leaflet-control) {
+  border: 0;
+  border-radius: 9999px;
+  box-shadow: none;
+  overflow: hidden;
+  background: var(--color-creme, #fffcf7);
+}
+.mapa :global(.leaflet-bar.leaflet-control a) {
+  width: 44px;
+  height: 44px;
+  font: 700 1.5rem/44px var(--font-sans, system-ui, sans-serif);
+  color: var(--color-tinta, #0d1b22);
+  background: var(--color-creme, #fffcf7);
+  border-bottom: 1px solid rgb(13 27 34 / 0.1);
+}
+.mapa :global(.leaflet-bar.leaflet-control a:last-child) {
+  border-bottom: 0;
+}
+.mapa :global(.leaflet-bar.leaflet-control a:hover) {
+  background: var(--color-areia-escura, #e7e2da);
+}
+/* O contêiner corta o que passa da borda: o foco fica por dentro */
+.mapa :global(.leaflet-bar.leaflet-control a:focus-visible) {
+  outline-offset: -4px;
+  border-radius: 9999px;
+}
+.mapa :global(.leaflet-bar.leaflet-control a.leaflet-disabled) {
+  color: rgb(13 27 34 / 0.35);
+  background: var(--color-creme, #fffcf7);
+}
+
+/* Atribuição do OpenStreetMap: obrigatória, legível (16 px) e com link em urucum */
+/* Pílula afastada do canto: o canto arredondado do mapa não corta o texto */
+.mapa :global(.leaflet-control-attribution.leaflet-control) {
+  margin: 10px 10px 0 0;
+  padding: 2px 12px;
+  border-radius: 9999px;
+  background: rgb(255 252 247 / 0.92);
+  color: var(--color-tinta, #0d1b22);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+.mapa :global(.leaflet-control-attribution.leaflet-control a) {
+  color: var(--color-urucum, #a12104);
+  text-decoration: underline;
+}
+
+/* Pin (L.divIcon): sem a caixa branca padrão; cresce no hover e quando está escolhido */
+.pin {
+  background: none;
+  border: 0;
+}
+.pin > svg {
+  display: block;
+  overflow: visible;
+  transform-origin: 50% 100%;
+  transition: transform 0.15s ease;
+}
+.pin:hover > svg {
+  transform: scale(1.08);
+}
+.pinAtivo > svg,
+.pinAtivo:hover > svg {
+  transform: scale(1.2);
+}
