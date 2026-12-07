@@ -38,10 +38,11 @@ export function Carregando({ texto = "Carregando..." }: { texto?: string }) {
       <span className="sr-only">{texto}</span>
       <div aria-hidden className="h-12 w-2/3 animate-pulsar rounded-lg bg-areia-escura" />
       <div aria-hidden className="h-6 w-1/2 animate-pulsar rounded bg-areia-escura" />
-      <div aria-hidden className="grid gap-4 sm:grid-cols-2">
-        <div className="h-40 animate-pulsar rounded-card bg-areia-escura sm:col-span-2" />
-        <div className="h-32 animate-pulsar rounded-card bg-areia-escura" />
-        <div className="h-32 animate-pulsar rounded-card bg-areia-escura" />
+      {/* Um bloco e duas linhas de cartão: o desenho do painel novo (e perto das listas) */}
+      <div aria-hidden className="flex flex-col gap-3">
+        <div className="h-48 animate-pulsar rounded-[1.75rem] bg-areia-escura" />
+        <div className="h-20 animate-pulsar rounded-card bg-areia-escura" />
+        <div className="h-20 animate-pulsar rounded-card bg-areia-escura" />
       </div>
     </div>
   );

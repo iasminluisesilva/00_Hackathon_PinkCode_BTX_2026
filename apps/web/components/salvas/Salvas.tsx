@@ -70,8 +70,10 @@ export function ListaSalvas({ itens }: { itens: ItemVitrine[] }) {
     );
   }
 
+  // grid-cols-1 (e não a coluna automática): a coluna não pode esticar até o texto mais largo
+  // do card, senão o card passa da tela no celular
   return (
-    <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+    <ul className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
       {lista.map((item) => (
         <li key={item.codigo}>
           <CardSalva item={item} />
@@ -88,16 +90,24 @@ function CardSalva({ item }: { item: ItemVitrine }) {
   const preco = formatarPreco(item.preco_pessoa, lang);
   return (
     <article className="cartao relative flex h-full items-center gap-4 p-3 pr-4">
-      <div className="size-24 shrink-0 overflow-hidden rounded-2xl sm:size-28">
-        <Retrato
-          nome={item.nome}
-          saber={item.saber}
-          fotoUrl={item.foto_url}
-          alt={campo(item, "foto_desc", lang) || item.nome}
-          semIcone
-        />
+      <div className="relative shrink-0">
+        <div className="size-24 overflow-hidden rounded-2xl sm:size-28">
+          <Retrato
+            nome={item.nome}
+            saber={item.saber}
+            fotoUrl={item.foto_url}
+            alt={campo(item, "foto_desc", lang) || item.nome}
+            semIcone
+          />
+        </div>
+        {/* ♡ no canto da miniatura, como no card do Explorar: o texto fica com a largura toda.
+            Sai um pouco para fora, para cobrir o fundo da ilustração e não o rosto. */}
+        <div className="absolute -right-2 -top-2 z-10">
+          <BotaoSalvar codigo={item.codigo} titulo={titulo} />
+        </div>
       </div>
-      <div className="flex min-w-0 flex-1 flex-col gap-1 self-stretch py-1">
+      {/* Com o texto aumentado num celular estreito, palavra que não cabe sozinha na linha quebra em vez de ser cortada */}
+      <div className="flex min-w-0 flex-1 flex-col gap-1 self-stretch py-1 wrap-break-word">
         <h2 lang={idiomaDoCampo(item, "titulo", lang)} className="line-clamp-2 font-display text-2xl leading-tight text-tinta">
           {/* O link cobre o card inteiro: um alvo grande e um só item no leitor de tela */}
           <Link
@@ -107,7 +117,8 @@ function CardSalva({ item }: { item: ItemVitrine }) {
             {titulo}
           </Link>
         </h2>
-        <p className="truncate font-bold text-urucum">
+        {/* Quebra linha em vez de cortar: no celular o espaço é curto e o bairro sumiria */}
+        <p className="font-bold leading-snug text-urucum">
           {item.nome}
           {item.bairro && ` · ${item.bairro}`}
         </p>
@@ -118,14 +129,13 @@ function CardSalva({ item }: { item: ItemVitrine }) {
           </p>
         )}
       </div>
-      <BotaoSalvar codigo={item.codigo} titulo={titulo} className="self-start" />
     </article>
   );
 }
 
 export function ListaSalvasEsqueleto() {
   return (
-    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3" role="status" aria-label="Carregando">
+    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3" role="status" aria-label="Carregando">
       {[0, 1, 2].map((i) => (
         <div key={i} className="cartao flex items-center gap-4 p-3">
           <div className="size-24 shrink-0 animate-pulsar rounded-2xl bg-areia-escura sm:size-28" />

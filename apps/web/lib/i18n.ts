@@ -125,6 +125,13 @@ export const UI = {
     rendaNota: "Soma das experiências já realizadas. Cada encontro entra na conta quando acontece.",
     quemEsta: "Quem já está na vitrine",
     mensagemWhats: (titulo: string, codigo: string) => `Olá! Quero viver: ${titulo} (#${codigo})`,
+    // Modo pitch (/pitch): os dois celulares com cara de WhatsApp
+    pitchTitulo: "Cada uma escreve na sua língua",
+    pitchSub: "Simulação do WhatsApp: de um lado, a turista; do outro, a anfitriã. O Conectaê traduz texto e áudio no meio do caminho.",
+    pitchPonte: "Conectaê traduz",
+    pitchNova: "Começar conversa nova",
+    pitchFrases: "Frases prontas",
+    pitchFrasesDica: "Toque numa frase para escrever no celular.",
   },
   en: {
     pularConteudo: "Skip to content",
@@ -201,6 +208,12 @@ export const UI = {
     rendaNota: "Total from experiences that already happened. Each meeting counts once it takes place.",
     quemEsta: "Who's already here",
     mensagemWhats: (titulo: string, codigo: string) => `Hi! I want: ${titulo} (#${codigo})`,
+    pitchTitulo: "Everyone writes in their own language",
+    pitchSub: "WhatsApp simulation: the traveler on one side, the host on the other. Conectaê translates text and voice notes along the way.",
+    pitchPonte: "Conectaê translates",
+    pitchNova: "Start a new chat",
+    pitchFrases: "Ready-made lines",
+    pitchFrasesDica: "Tap a line to type it on the phone.",
   },
   es: {
     pularConteudo: "Saltar al contenido",
@@ -277,6 +290,12 @@ export const UI = {
     rendaNota: "Suma de las experiencias ya realizadas. Cada encuentro cuenta cuando sucede.",
     quemEsta: "Quiénes ya están aquí",
     mensagemWhats: (titulo: string, codigo: string) => `¡Hola! Quiero vivir: ${titulo} (#${codigo})`,
+    pitchTitulo: "Cada una escribe en su idioma",
+    pitchSub: "Simulación de WhatsApp: de un lado, la turista; del otro, la anfitriona. Conectaê traduce texto y audios en el camino.",
+    pitchPonte: "Conectaê traduce",
+    pitchNova: "Empezar una conversación nueva",
+    pitchFrases: "Frases listas",
+    pitchFrasesDica: "Toca una frase para escribirla en el celular.",
   },
 } satisfies Record<Idioma, Record<string, unknown>>;
 
