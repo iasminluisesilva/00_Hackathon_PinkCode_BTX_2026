@@ -1,4 +1,4 @@
-# Telas e fluxo de navegação · PinkCode
+# Telas e fluxo de navegação · Conectaê
 
 Hackathon BTX26: Elas em Campo · versão de 06/12, 22h · referência: Airbnb Experiências
 
@@ -27,7 +27,7 @@ Barra inferior: Explorar · Salvas · Conversas
 
 ### T0 · Boas-vindas (P2)
 Só na primeira vez.
-- Logo PinkCode + frase: "Viva a cultura afro-baiana com quem a guarda"
+- Logo Conectaê + frase: "Descubra a Bahia por quem faz a Bahia"
 - Idioma: PT / EN / ES (troca o `lang` da página)
 - Dois botões: **Quero viver uma experiência** → T1 · **Sou guardiã de um saber** → E0
 

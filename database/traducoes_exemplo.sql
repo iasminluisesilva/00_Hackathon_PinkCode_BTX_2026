@@ -1,4 +1,4 @@
--- PinkCode · traduções EN/ES das 3 mulheres de exemplo do seed.sql
+-- Conectaê · traduções EN/ES das 3 mulheres de exemplo do seed.sql
 -- Sem isto, a página dela em inglês ou espanhol mostra a história em português.
 -- Rodar uma vez no Supabase: SQL Editor → colar → Run. Pode rodar de novo sem problema.
 
