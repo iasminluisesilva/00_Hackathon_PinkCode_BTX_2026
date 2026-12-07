@@ -1,4 +1,4 @@
--- PinkCode · dados de exemplo (fictícios). A equipe de dados completa até 8 a 10 mulheres.
+-- Conectaê · dados de exemplo (fictícios). A equipe de dados completa até 8 a 10 mulheres.
 -- Para a demo, grave a história da Dona Cida com a voz de alguém da equipe (marcada como exemplo)
 -- e coloque a URL do áudio em historia_audio_url.
 

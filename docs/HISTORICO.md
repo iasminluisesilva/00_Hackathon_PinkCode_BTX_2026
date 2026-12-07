@@ -1,0 +1,55 @@
+# Como a ideia chegou até aqui
+
+A ideia mudou seis vezes entre 03/12 e 07/12. Este arquivo existe para ninguém se perder: **só a última fase vale**.
+O resto é histórico. Os PDFs das fases antigas ficam fora do repositório, na pasta `_arquivo` do computador da equipe.
+
+| Fase | Quando | Ideia | O que aconteceu |
+| --- | --- | --- | --- |
+| 0 | 03/12 | Tema 3 (saúde no futebol feminino de base) e Tema 1 (criança perdida na Fonte Nova) | Descartadas |
+| 1 | 03/12 | **Da Fonte Nova ao Rolê**: rotas acessíveis para torcedoras até o estádio e os bares, com reserva de mesa | Virou a fase 2 |
+| 2 | 04/12 | **+ Vitrine Delas**: negócios de mulheres no caminho, cardápio em 3 idiomas, WhatsApp traduzido | Bares e reservas saíram |
+| 3 | 06/12, manhã | **PinkCode, regularização assistida**: roteiros, mapa, checklist de MEI e licença, alertas de edital, selo, pedidos coletivos | Saíram rotas; o checklist ficou em `data/regras.json` |
+| 4 | 06/12, 12h | **Experiências culturais**: o saber dela vira experiência paga ("elas vêm até você" ou "vá até elas") | Escopo grande demais |
+| 5 | 06/12, 16h | **"A história delas, na voz delas"** (depois dos mentores): ela conta, a turista escuta, elas conversam | Base do produto atual |
+| **6** | **06/12, noite → hoje** | **Conectaê**: a fase 5 com o mapa e o painel da guardiã de volta (`apps/web/TELAS.md`, 22h), Canvas e modelagem de negócio | **Versão atual** |
+
+## O que foi abandonado (não volta para o pitch)
+
+- Rotas, metrô, ônibus, bares, reservas de mesa
+- Cardápio trilíngue e leitura de cardápio por foto
+- Regularização: perguntas de MEI e licença, checklist, alertas de edital, selo "Credenciada"
+- Pedidos coletivos e rede de cooperação entre empreendedoras
+- Rede pro bono, intérpretes, catálogo para hotéis com QR code, categoria Futebol
+- Selo Mulheres Seguras, Ligue 180, compartilhar localização
+- Questionário de 7 perguntas com 2 ou 3 experiências sugeridas
+- Persona antiga: Dona Cida baiana de acarajé no Rio Vermelho. **Hoje ela é cozinheira do Curuzu.**
+
+## O que mudou da fase 5 para a 6
+
+| Assunto | Fase 5 (Requisitos e Fundamentação em `docs/`) | Fase 6 (o que está no site) |
+| --- | --- | --- |
+| Nome | PinkCode | Conectaê (PinkCode é a equipe) |
+| Mapa | Fora do escopo | Dentro (P1), só para quem recebe no espaço dela |
+| Perguntas do cadastro | 5 | 6 (a 6ª, "você se considera empreendedora?", mede o impacto) |
+| Telas | A1, A2, T1, T2, T3 | T0 a T7 e E0 a E8 |
+| Guardiã | Só cadastro | Cadastro + painel, pedidos, experiências e perfil |
+| Acessibilidade | Do site | Do site + filtro de experiências acessíveis |
+
+## Números: conferir antes de pôr no slide
+
+| Dado | Onde aparece | Cuidado |
+| --- | --- | --- |
+| 46,5% (renda das mulheres negras sobre a dos homens brancos) | Fundamentação | A fonte diz Agência Brasil, mas o link é de outro site e fala de desemprego. Conferir |
+| R$ 2.645,93 (mulheres negras na Bahia) | Fundamentação | Não misturar com o próximo: são recortes diferentes |
+| R$ 2.090,16 (empreendedoras negras no Brasil) | Modelagem | Agência Sebrae |
+| 79,5% de população negra | Fundamentação | Bahia (SEI) |
+| 82% de população negra | Modelagem | Salvador (BID). Não é o mesmo número da linha de cima |
+| 79% das donas de negócio da Bahia são negras | Fundamentação | Sebrae Bahia |
+| Jogos em Salvador | Fundamentação: Copa de 24/06 a 25/07 · Modelagem: 7 jogos entre 25/06 e 12/07 | Escolher uma versão |
+| "90% dos viajantes" | Modelagem | O próprio documento diz que não confirmou. Não usar |
+
+## Concorrente que a banca pode citar
+
+A **Diaspora.Black** (afroturismo, mais de 800 fornecedores, já traduz com IA). Então o diferencial do Conectaê não é
+a tradução: é **a história na voz dela**, o cadastro feito por quem nunca se viu como empreendedora e o preço que
+paga o tempo dela.

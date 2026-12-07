@@ -1,16 +1,24 @@
-# Banco de dados · PinkCode (Supabase)
+# Banco de dados · Conectaê (Supabase)
 
 Modelo focado no problema: **a história delas, na voz delas**, e a conversa traduzida com a turista.
 
 ## Como rodar
 
-1. Supabase → **SQL Editor** → cole `schema.sql` inteiro → **Run**.
-2. Na mesma tela, cole `seed.sql` → **Run**.
-3. Confira em **Table Editor**: `anfitrias` com 3 linhas (Dona Cida #012, Mestra Dandara #021,
-   Neide #030) e `experiencias` com 3. Em **Storage** aparece o bucket `historias`.
+Supabase → **SQL Editor** → cole o arquivo inteiro → **Run**, nesta ordem:
 
-Os dois arquivos **podem rodar de novo** sem apagar nada: só criam o que falta. Se você rodou uma versão
-anterior do `schema.sql`, rode a nova por cima: ela tira o telefone de `anfitrias` e cria o que mudou.
+| # | Arquivo | O que faz | Rodado no Supabase? |
+| --- | --- | --- | --- |
+| 1 | `schema.sql` | Tabelas, views, permissões e o bucket `historias` | sim |
+| 2 | `seed.sql` | As 3 mulheres de exemplo e a conversa da Sofía | sim |
+| 3 | `traducoes_exemplo.sql` | Inglês e espanhol das 3 mulheres de exemplo | sim |
+| 4 | `migracao_telas.sql` | Mapa, acessibilidade, passos, pedido rápido e pergunta 6 (telas de 06/12, 22h) | **não** (conferido em 07/12, 6h) |
+
+Depois confira em **Table Editor**: `anfitrias` com 3 linhas (Dona Cida #012, Mestra Dandara #021,
+Neide #030) e `experiencias` com 3. Em **Storage** aparece o bucket `historias`.
+
+Todos **podem rodar de novo** sem apagar nada: só criam o que falta. Enquanto o 4 não roda, o site
+funciona completando as 3 mulheres com os dados de `apps/web/lib/demo.ts`, mas filtros de acessibilidade,
+pin no mapa e a % de empreendedoras só valem para elas.
 
 ## Diagrama
 
@@ -58,13 +66,13 @@ erDiagram
 
 | Tabela | Para quê | Telas |
 | --- | --- | --- |
-| `anfitrias` | Perfil público: nome, bairro, saber, foto, **áudio e texto da história** em PT/EN/ES | T1, T2 |
+| `anfitrias` | Perfil público: nome, bairro, saber, foto, **áudio e texto da história** em PT/EN/ES | T1, T4 |
 | `anfitrias_privado` | Telefone (identifica ela no WhatsApp) e respostas brutas do cadastro. Só o back lê | bot |
-| `experiencias` | O que a turista contrata: título, descrição, onde, duração, preço | T1, T2 |
-| `pedidos` | Uma turista pedindo uma experiência. `turista_tel = demo-...` é o chat simulado | T3, bot |
-| `mensagens` | Conversa: original, tradução, transcrição do áudio, ids do WhatsApp | T3, bot |
-| `vitrine` (view) | Mulher + experiência publicada, numa linha só | T1, T2 |
-| `impacto` (view) | Histórias registradas, mulheres ativas, renda gerada | Impacto (P1) |
+| `experiencias` | O que a turista contrata: título, descrição, onde, duração, preço, acessibilidade | T1–T4, E3, E7 |
+| `pedidos` | Uma turista pedindo uma experiência. `turista_tel = demo-...` é o chat simulado | T5, T6, E6, bot |
+| `mensagens` | Conversa: original, tradução, transcrição do áudio, ids do WhatsApp | T6, E6, bot |
+| `vitrine` (view) | Mulher + experiência publicada, numa linha só | T1–T4 |
+| `impacto` (view) | Histórias registradas, mulheres ativas, renda gerada (+ % de empreendedoras depois da migração) | `/impacto` |
 
 Saberes e `onde` válidos: `data/categorias.json` (no código: `SABERES` e `ONDE` em `apps/web/lib/tipos.ts`).
 
@@ -98,7 +106,7 @@ Front (chave pública):
 ```ts
 supabasePublico().from("vitrine").select("*");                            // T1
 supabasePublico().from("vitrine").select("*").eq("saber", "capoeira");    // T1 com filtro
-supabasePublico().from("vitrine").select("*").eq("codigo", "012").single(); // T2
+supabasePublico().from("vitrine").select("*").eq("codigo", "012").single(); // T4
 supabasePublico().from("impacto").select("*").single();                   // impacto
 ```
 
@@ -119,10 +127,11 @@ db().from("experiencias").select("id").eq("anfitria_id", id).eq("publicada", tru
 ## Dados da demo (seed)
 
 - 3 mulheres (Dona Cida #012, Mestra Dandara #021, Neide #030) com história em primeira pessoa
-  e uma experiência cada. A equipe de conteúdo completa até 8 a 10 e as traduções.
+  e uma experiência cada (todas com `exemplo = true`). O documento "Povoamento do banco" pede 8 a 10
+  no total: faltam 5 a 7, e alguns pedidos realizados para o painel e o Impacto não mostrarem R$ 0.
 - Telefone fictício da Dona Cida em `anfitrias_privado`. Para a demo com WhatsApp de verdade, troque
   pelo celular de quem faz a "anfitriã" (comando no fim do `seed.sql`).
 - Conversa simulada da Sofía (Argentina, espanhol, 6 pessoas) com a Dona Cida: uma mensagem e uma
-  resposta em áudio já traduzidas. A T3 abre com ela (`GET /api/chat?turista=demo-sofia`).
+  resposta em áudio já traduzidas. A T6 abre com ela (`GET /api/chat?turista=demo-sofia`).
 - Áudio da história da Dona Cida: grave com a voz de alguém da equipe (marcada como exemplo), suba no
   bucket `historias` e coloque a URL em `anfitrias.historia_audio_url`.

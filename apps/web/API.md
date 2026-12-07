@@ -1,4 +1,4 @@
-# API do back · PinkCode
+# API do back · Conectaê
 
 Rotas em `app/api`, lógica em `lib/`. Todas respondem JSON. Em caso de erro: `{ "erro": "mensagem" }`.
 

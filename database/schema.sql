@@ -1,4 +1,4 @@
--- PinkCode · schema focado (Supabase / Postgres)
+-- Conectaê · schema focado (Supabase / Postgres)
 -- Rodar no SQL Editor do Supabase antes do seed.sql.
 -- Pode rodar de novo sem apagar nada: só cria o que falta.
 
