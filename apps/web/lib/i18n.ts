@@ -1,0 +1,287 @@
+import type { Idioma, ItemVitrine, Onde, Saber } from "./tipos";
+
+// Mesmos nomes de data/categorias.json (o Next não importa arquivos de fora de apps/web)
+const SABER: Record<Saber, Record<Idioma, string>> = {
+  culinaria: { pt: "Culinária", en: "Food", es: "Cocina" },
+  samba: { pt: "Samba de roda", en: "Samba de roda", es: "Samba de roda" },
+  capoeira: { pt: "Capoeira", en: "Capoeira", es: "Capoeira" },
+  trancas: { pt: "Tranças e turbantes", en: "Braids and head wraps", es: "Trenzas y turbantes" },
+  artesanato: { pt: "Artesanato", en: "Crafts", es: "Artesanía" },
+  historias: { pt: "Histórias e memória", en: "Stories and memory", es: "Historias y memoria" },
+};
+
+const ONDE: Record<Onde, Record<Idioma, string>> = {
+  vai_ate_voce: { pt: "Vai até você", en: "Comes to you", es: "Va a ti" },
+  no_espaco_dela: { pt: "No espaço dela", en: "At her place", es: "En su espacio" },
+};
+
+// Textos fixos do lado da turista (T1, T2). O lado da mulher (A1, A2) é só em português.
+export const UI = {
+  pt: {
+    vitrineTitulo: "Quem você quer conhecer?",
+    pularConteudo: "Pular para o conteúdo",
+    idioma: "Idioma",
+    fonteMaior: "Aumentar o texto",
+    fonteNormal: "Voltar o texto ao normal",
+    souAnfitria: "Sou anfitriã",
+    olho: "Descubra a Bahia por quem faz a Bahia",
+    tituloAntes: "Conheça Salvador pelas ",
+    tituloDestaque: "mulheres",
+    tituloDepois: " que guardam a sua cultura.",
+    comoTitulo: "Como funciona",
+    passos: [
+      ["Ela conta", "Grava, com a própria voz, a história do saber que aprendeu com a família e a comunidade."],
+      ["Você escuta", "Ouve a história dela com legenda no seu idioma e escolhe a experiência."],
+      ["Vocês conversam", "Pelo WhatsApp, cada uma no seu idioma. A gente traduz texto e áudio."],
+    ] as [string, string][],
+    subtitulo:
+      "Ouça, na voz delas, a história de cada saber. Depois, viva a experiência com quem aprendeu com a avó, a mãe e a comunidade.",
+    filtro: "Filtrar por saber",
+    todos: "Todos",
+    mulheres: (n: number) => (n === 1 ? "1 mulher" : `${n} mulheres`),
+    vazio: "Ainda não tem ninguém com esse saber.",
+    verTodos: "Ver todos os saberes",
+    porPessoa: "por pessoa",
+    ouvirHistoria: "Ouvir as histórias",
+    temVoz: "Na voz dela",
+    exemplo: "Perfis fictícios para demonstração.",
+    rodape: "Turismo feito de encontros, territórios e histórias locais.",
+    voltar: "Voltar para a vitrine",
+    historiaDela: "A história dela",
+    historiaDelaSub: "Contada por ela, com legenda.",
+    semAudio: "A gravação da voz dela ainda não foi enviada. Leia a história abaixo.",
+    tocar: "Tocar a história",
+    pausar: "Pausar",
+    legenda: "Legenda",
+    ouvirPagina: "Ouvir esta página",
+    pararLeitura: "Parar a leitura",
+    aExperiencia: "A experiência",
+    duracao: "Duração",
+    pessoas: "Pessoas",
+    ate: (n: number) => `até ${n}`,
+    preco: "Preço",
+    onde: "Onde",
+    quero: "Quero viver essa experiência",
+    queroSub: "Você fala com ela pelo WhatsApp, cada uma no seu idioma.",
+    queroSubSite: "Você conversa com ela aqui no site, cada uma no seu idioma.",
+    conversarAqui: "Sem WhatsApp? Converse por aqui",
+    conversaTitulo: "Conversa sem barreira de idioma",
+    conversaSub: "Cada uma escreve ou manda áudio na sua língua. A tradução chega na hora.",
+    simulacao: "Simulação do WhatsApp: aqui você vê os dois lados da conversa.",
+    verLado: "Ver a conversa de",
+    veEm: (nome: string, lingua: string) => `${nome} lê em ${lingua}`,
+    turista: "turista",
+    anfitria: "anfitriã",
+    pedidoNovo: "Pedido novo",
+    pedidoAceito: "Pedido aceito",
+    pedidoFechado: "Conversa encerrada",
+    semConversa: "Não encontramos essa conversa.",
+    naoEncontrada: "Não encontramos essa página.",
+    erroTitulo: "Não conseguimos carregar agora.",
+    erroTexto: "Verifique a sua conexão e tente de novo.",
+    tentar: "Tentar de novo",
+    chamadaAnfitria: "Você guarda um saber da sua família ou da sua comunidade?",
+    chamadaAnfitriaTexto: "Conte a sua história com a sua voz. Nós transformamos em uma experiência paga, em três idiomas.",
+    chamadaAnfitriaBotao: "Contar minha história",
+    impacto: "Nosso impacto",
+    impactoTitulo: "Cada história contada vira renda",
+    impactoSub: "O que já mudou para as mulheres que guardam a cultura de Salvador.",
+    historiasRegistradas: "histórias registradas na voz delas",
+    mulheresAtivas: "mulheres com experiência no ar",
+    rendaGerada: "de renda para elas",
+    rendaNota: "Soma das experiências já realizadas. Cada encontro entra na conta quando acontece.",
+    quemEsta: "Quem já está na vitrine",
+    mensagemWhats: (titulo: string, codigo: string) => `Olá! Quero viver: ${titulo} (#${codigo})`,
+  },
+  en: {
+    vitrineTitulo: "Who would you like to meet?",
+    pularConteudo: "Skip to content",
+    idioma: "Language",
+    fonteMaior: "Make text bigger",
+    fonteNormal: "Reset text size",
+    souAnfitria: "I'm a host",
+    olho: "Discover Bahia through the people who make Bahia",
+    tituloAntes: "Meet Salvador through the ",
+    tituloDestaque: "women",
+    tituloDepois: " who keep its culture alive.",
+    comoTitulo: "How it works",
+    passos: [
+      ["She tells", "She records, in her own voice, the story of the craft she learned from her family and community."],
+      ["You listen", "Hear her story with captions in your language and choose the experience."],
+      ["You talk", "On WhatsApp, each in your own language. We translate texts and voice messages."],
+    ] as [string, string][],
+    subtitulo:
+      "Hear, in their own voices, the story behind each craft. Then live the experience with women who learned it from their grandmothers, mothers and community.",
+    filtro: "Filter by craft",
+    todos: "All",
+    mulheres: (n: number) => (n === 1 ? "1 woman" : `${n} women`),
+    vazio: "No one with this craft yet.",
+    verTodos: "See all crafts",
+    porPessoa: "per person",
+    ouvirHistoria: "Hear their stories",
+    temVoz: "In her voice",
+    exemplo: "Fictional profiles for demonstration.",
+    rodape: "Travel made of encounters, neighborhoods and local stories.",
+    voltar: "Back to all women",
+    historiaDela: "Her story",
+    historiaDelaSub: "Told by her, with captions.",
+    semAudio: "Her voice recording hasn't been uploaded yet. Read her story below.",
+    tocar: "Play her story",
+    pausar: "Pause",
+    legenda: "Captions",
+    ouvirPagina: "Read this page aloud",
+    pararLeitura: "Stop reading",
+    aExperiencia: "The experience",
+    duracao: "Duration",
+    pessoas: "Group size",
+    ate: (n: number) => `up to ${n}`,
+    preco: "Price",
+    onde: "Where",
+    quero: "I want this experience",
+    queroSub: "You'll chat with her on WhatsApp, each in your own language.",
+    queroSubSite: "You chat with her right here on the site, each in your own language.",
+    conversarAqui: "No WhatsApp? Chat here",
+    conversaTitulo: "A conversation with no language barrier",
+    conversaSub: "Each person writes or sends voice notes in their own language. The translation arrives instantly.",
+    simulacao: "WhatsApp simulation: here you can see both sides of the conversation.",
+    verLado: "See the chat as",
+    veEm: (nome: string, lingua: string) => `${nome} reads it in ${lingua}`,
+    turista: "traveler",
+    anfitria: "host",
+    pedidoNovo: "New request",
+    pedidoAceito: "Request accepted",
+    pedidoFechado: "Conversation closed",
+    semConversa: "We couldn't find this conversation.",
+    naoEncontrada: "We couldn't find this page.",
+    erroTitulo: "We couldn't load this right now.",
+    erroTexto: "Check your connection and try again.",
+    tentar: "Try again",
+    chamadaAnfitria: "Você guarda um saber da sua família ou da sua comunidade?",
+    chamadaAnfitriaTexto: "Conte a sua história com a sua voz. Nós transformamos em uma experiência paga, em três idiomas.",
+    chamadaAnfitriaBotao: "Contar minha história",
+    impacto: "Our impact",
+    impactoTitulo: "Every story told becomes income",
+    impactoSub: "What has already changed for the women who keep Salvador's culture alive.",
+    historiasRegistradas: "stories recorded in their own voices",
+    mulheresAtivas: "women with a live experience",
+    rendaGerada: "in income for them",
+    rendaNota: "Total from experiences that already happened. Each meeting counts once it takes place.",
+    quemEsta: "Who's already here",
+    mensagemWhats: (titulo: string, codigo: string) => `Hi! I want: ${titulo} (#${codigo})`,
+  },
+  es: {
+    vitrineTitulo: "¿A quién quieres conocer?",
+    pularConteudo: "Saltar al contenido",
+    idioma: "Idioma",
+    fonteMaior: "Agrandar el texto",
+    fonteNormal: "Volver el texto al tamaño normal",
+    souAnfitria: "Soy anfitriona",
+    olho: "Descubre Bahía a través de quienes hacen Bahía",
+    tituloAntes: "Conoce Salvador a través de las ",
+    tituloDestaque: "mujeres",
+    tituloDepois: " que guardan su cultura.",
+    comoTitulo: "Cómo funciona",
+    passos: [
+      ["Ella cuenta", "Graba, con su propia voz, la historia del saber que aprendió de su familia y su comunidad."],
+      ["Tú escuchas", "Escucha su historia con subtítulos en tu idioma y elige la experiencia."],
+      ["Ustedes conversan", "Por WhatsApp, cada una en su idioma. Traducimos textos y audios."],
+    ] as [string, string][],
+    subtitulo:
+      "Escucha, en su propia voz, la historia de cada saber. Después, vive la experiencia con quienes lo aprendieron de su abuela, su madre y su comunidad.",
+    filtro: "Filtrar por saber",
+    todos: "Todos",
+    mulheres: (n: number) => (n === 1 ? "1 mujer" : `${n} mujeres`),
+    vazio: "Todavía no hay nadie con este saber.",
+    verTodos: "Ver todos los saberes",
+    porPessoa: "por persona",
+    ouvirHistoria: "Escuchar sus historias",
+    temVoz: "En su voz",
+    exemplo: "Perfiles ficticios para demostración.",
+    rodape: "Turismo hecho de encuentros, barrios e historias locales.",
+    voltar: "Volver a todas",
+    historiaDela: "Su historia",
+    historiaDelaSub: "Contada por ella, con subtítulos.",
+    semAudio: "Todavía no se subió la grabación de su voz. Lee su historia abajo.",
+    tocar: "Reproducir su historia",
+    pausar: "Pausar",
+    legenda: "Subtítulos",
+    ouvirPagina: "Escuchar esta página",
+    pararLeitura: "Detener la lectura",
+    aExperiencia: "La experiencia",
+    duracao: "Duración",
+    pessoas: "Personas",
+    ate: (n: number) => `hasta ${n}`,
+    preco: "Precio",
+    onde: "Dónde",
+    quero: "Quiero vivir esta experiencia",
+    queroSub: "Hablarás con ella por WhatsApp, cada una en su idioma.",
+    queroSubSite: "Conversas con ella aquí en el sitio, cada una en su idioma.",
+    conversarAqui: "¿Sin WhatsApp? Conversa aquí",
+    conversaTitulo: "Una conversación sin barrera de idioma",
+    conversaSub: "Cada una escribe o manda audios en su idioma. La traducción llega al instante.",
+    simulacao: "Simulación de WhatsApp: aquí ves los dos lados de la conversación.",
+    verLado: "Ver la conversación de",
+    veEm: (nome: string, lingua: string) => `${nome} lo lee en ${lingua}`,
+    turista: "turista",
+    anfitria: "anfitriona",
+    pedidoNovo: "Pedido nuevo",
+    pedidoAceito: "Pedido aceptado",
+    pedidoFechado: "Conversación cerrada",
+    semConversa: "No encontramos esta conversación.",
+    naoEncontrada: "No encontramos esta página.",
+    erroTitulo: "No pudimos cargar ahora.",
+    erroTexto: "Revisa tu conexión e inténtalo de nuevo.",
+    tentar: "Intentar de nuevo",
+    chamadaAnfitria: "Você guarda um saber da sua família ou da sua comunidade?",
+    chamadaAnfitriaTexto: "Conte a sua história com a sua voz. Nós transformamos em uma experiência paga, em três idiomas.",
+    chamadaAnfitriaBotao: "Contar minha história",
+    impacto: "Nuestro impacto",
+    impactoTitulo: "Cada historia contada se vuelve ingreso",
+    impactoSub: "Lo que ya cambió para las mujeres que guardan la cultura de Salvador.",
+    historiasRegistradas: "historias grabadas con su propia voz",
+    mulheresAtivas: "mujeres con una experiencia activa",
+    rendaGerada: "de ingresos para ellas",
+    rendaNota: "Suma de las experiencias ya realizadas. Cada encuentro cuenta cuando sucede.",
+    quemEsta: "Quiénes ya están aquí",
+    mensagemWhats: (titulo: string, codigo: string) => `¡Hola! Quiero vivir: ${titulo} (#${codigo})`,
+  },
+} satisfies Record<Idioma, Record<string, unknown>>;
+
+export type Textos = (typeof UI)["pt"];
+
+export const NOME_IDIOMA: Record<Idioma, string> = { pt: "Português", en: "English", es: "Español" };
+export const LOCALE: Record<Idioma, string> = { pt: "pt-BR", en: "en-US", es: "es-ES" };
+
+export function nomeSaber(saber: Saber, lang: Idioma): string {
+  return SABER[saber]?.[lang] ?? saber;
+}
+
+export function nomeOnde(onde: Onde, lang: Idioma): string {
+  return ONDE[onde]?.[lang] ?? onde;
+}
+
+type CampoTraduzido = "titulo" | "descricao" | "historia" | "resumo" | "foto_desc";
+
+// Texto no idioma escolhido, com o português como reserva (API.md)
+export function campo(item: ItemVitrine, nome: CampoTraduzido, lang: Idioma): string {
+  const v = item[`${nome}_${lang}` as keyof ItemVitrine] as string | null;
+  const pt = item[`${nome}_pt` as keyof ItemVitrine] as string | null;
+  return (v || pt || "").trim();
+}
+
+export function formatarPreco(valor: number | null, lang: Idioma): string {
+  if (valor == null) return "";
+  return new Intl.NumberFormat(LOCALE[lang], {
+    style: "currency",
+    currency: "BRL",
+    maximumFractionDigits: valor % 1 === 0 ? 0 : 2,
+  }).format(valor);
+}
+
+export function formatarDuracao(min: number | null): string {
+  if (!min) return "";
+  const h = Math.floor(min / 60);
+  const m = min % 60;
+  if (h === 0) return `${m} min`;
+  return m === 0 ? `${h} h` : `${h} h ${m}`;
+}

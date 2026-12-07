@@ -1,26 +1,178 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/*
+ * Tokens do Conectaê · paleta coolors.co/f1d1a4-094c21-de8f05-a12104-0d1b22
+ * Referências: arte afro-contemporânea, padrões geométricos, cor chapada, cara de feito à mão.
+ *
+ * Contraste conferido (WCAG AA, texto normal ≥ 4,5:1):
+ *   tinta/areia 12:1 · tinta/creme 16:1 · tinta/âmbar 6,7:1 · urucum/areia 5,3:1
+ *   creme/urucum 7:1 · creme/mata 9,3:1 · areia/mata 7:1 · âmbar/tinta 6,7:1
+ * O âmbar NÃO é cor de texto em fundo claro (1,8:1) nem no urucum (2,9:1):
+ * use em fundos, formas e destaques com texto tinta por cima.
+ */
+@theme {
+  --color-areia: #f1d1a4;
+  --color-areia-escura: #e6bc82;
+  --color-creme: #fff4e0;
+  --color-tinta: #0d1b22;
+  --color-tinta-suave: #4a3b2c;
+  --color-urucum: #a12104;
+  --color-urucum-escuro: #7e1903;
+  --color-urucum-claro: #f8d9cc;
+  --color-mata: #094c21;
+  --color-mata-escura: #063516;
+  --color-mata-clara: #d4e5ce;
+  --color-ambar: #de8f05;
+  --color-ambar-escuro: #b87503;
+  --color-ambar-claro: #fbe3b0;
+  /* Contorno de campos de formulário: 3:1 ou mais sobre areia, creme e o fundo do campo */
+  --color-linha: #8b7356;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-marker), var(--font-bricolage), cursive;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --radius-card: 1.5rem;
+
+  --animate-pulsar: pulsar 1.4s ease-in-out infinite;
+  --animate-onda: onda 1s ease-in-out infinite;
+  --animate-girar: girar 24s linear infinite;
+
+  @keyframes pulsar {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+  @keyframes onda {
+    0%, 100% { transform: scaleY(0.35); }
+    50% { transform: scaleY(1); }
+  }
+  @keyframes girar {
+    to { transform: rotate(360deg); }
   }
 }
 
+@layer components {
+  /* Superfícies limpas: cor chapada, sem contorno nem sombra.
+     O maximalismo fica nos blocos de cor, nos padrões, nas ilustrações e na fonte de marcador. */
+  .cartao {
+    background: var(--color-creme);
+    border-radius: var(--radius-card);
+  }
+
+  .botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0 1.5rem;
+    border-radius: 9999px;
+    font-weight: 700;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+  }
+  .botao:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .botao:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+  .botao-grande {
+    min-height: 3.5rem;
+    padding: 0 2rem;
+    font-size: 1.125rem;
+  }
+  .botao-urucum {
+    background: var(--color-urucum);
+    color: var(--color-creme);
+  }
+  .botao-urucum:hover:not(:disabled) {
+    background: var(--color-urucum-escuro);
+  }
+  .botao-mata {
+    background: var(--color-mata);
+    color: var(--color-creme);
+  }
+  .botao-mata:hover:not(:disabled) {
+    background: var(--color-mata-escura);
+  }
+  .botao-ambar {
+    background: var(--color-ambar);
+    color: var(--color-tinta);
+  }
+  .botao-ambar:hover:not(:disabled) {
+    background: #f09c0a;
+  }
+  /* Secundário: um véu da cor da tinta, funciona sobre areia e sobre creme */
+  .botao-claro {
+    background: color-mix(in oklab, var(--color-tinta) 7%, transparent);
+    color: var(--color-tinta);
+  }
+  .botao-claro:hover:not(:disabled) {
+    background: color-mix(in oklab, var(--color-tinta) 12%, transparent);
+  }
+
+  .campo {
+    width: 100%;
+    border: 1.5px solid var(--color-linha);
+    border-radius: 0.875rem;
+    background: #fffaf1;
+    padding: 0.75rem 1rem;
+    font-size: 1.125rem;
+    color: var(--color-tinta);
+    transition: border-color 0.15s ease;
+  }
+  .campo:hover:not(:disabled) {
+    border-color: var(--color-tinta-suave);
+  }
+  .campo:focus {
+    border-color: var(--color-tinta);
+  }
+  .campo::placeholder {
+    color: var(--color-tinta-suave);
+    opacity: 0.75;
+  }
+}
+
+html {
+  background: var(--color-areia);
+  color: var(--color-tinta);
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Botão "Aa": aumenta todo o texto (tudo usa rem) */
+html[data-fonte="grande"] {
+  font-size: 118.75%;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-tinta);
+  outline-offset: 3px;
+  border-radius: 0.5rem;
+}
+
+/* Em blocos escuros o foco fica âmbar */
+.escuro :focus-visible {
+  outline-color: var(--color-ambar);
+}
+
+::selection {
+  background: var(--color-ambar);
+  color: var(--color-tinta);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -11,10 +11,31 @@ export const maxDuration = 60;
 // A2 → Publicar: salva a mulher e a experiência, traduzidas para EN e ES, com o áudio da história.
 // Corpo: FormData com
 //   dados: JSON de /api/cadastro já conferido e ajustado por ela, mais
-//          { autorizou: true, telefone?: "71999990000", respostas?: [{ pergunta, texto }] }
+//          { autorizou: true, telefone?: "71999990000", respostas?: [{ pergunta, texto }],
+//            traducoes?: { fonte, en, es } }  ← a prévia de /api/traduzir que ela viu na A2
 //   audio: a gravação da pergunta 3 (opcional, mas é o coração da página)
 // Também aceita JSON puro (sem áudio) com os mesmos campos de "dados".
-type Dados = ResultadoCadastro & { autorizou?: boolean; telefone?: string; respostas?: Resposta[] };
+type Dados = ResultadoCadastro & {
+  autorizou?: boolean;
+  telefone?: string;
+  respostas?: Resposta[];
+  traducoes?: { fonte?: Record<string, unknown>; en?: Record<string, unknown>; es?: Record<string, unknown> };
+};
+
+// Usa a tradução que ela viu na prévia, se foi feita exatamente destes textos; senão traduz de novo
+function traducaoDaPrevia<K extends string>(t: Dados["traducoes"], pt: Record<K, string>) {
+  if (!t?.fonte || !t.en || !t.es) return null;
+  const chaves = Object.keys(pt) as K[];
+  if (chaves.some((k) => (t.fonte?.[k] ?? "") !== (pt[k] ?? ""))) return null;
+  const limpar = (o: Record<string, unknown>) =>
+    Object.fromEntries(
+      chaves.map((k) => {
+        const v = o[k];
+        return [k, typeof v === "string" && v.trim() ? v.slice(0, 6000) : null];
+      }),
+    ) as Record<K, string | null>;
+  return { en: limpar(t.en), es: limpar(t.es) };
+}
 
 export async function POST(req: Request) {
   return tratar(async () => {
@@ -59,9 +80,9 @@ export async function POST(req: Request) {
       }
     }
 
-    // 2. Traduções (uma chamada só)
+    // 2. Traduções (as da prévia da A2 ou uma chamada só)
     const pt = { resumo: dados.resumo, historia: dados.historia, titulo: exp.titulo, descricao: exp.descricao };
-    const { en, es } = await traduzirFicha(pt);
+    const { en, es } = traducaoDaPrevia(dados.traducoes, pt) ?? (await traduzirFicha(pt));
 
     // 3. A mulher: se o telefone já existe (ensaio da demo), atualiza em vez de duplicar
     const telefone = dados.telefone ? soDigitos(dados.telefone) : null;

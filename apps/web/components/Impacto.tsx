@@ -1,0 +1,123 @@
+"use client";
+
+import Link from "next/link";
+import { LOCALE, formatarPreco, nomeSaber } from "@/lib/i18n";
+import type { ItemVitrine } from "@/lib/tipos";
+import type { Impacto } from "@/lib/impacto";
+import { Padrao, Rabisco } from "./Padroes";
+import { usePreferencias } from "./Preferencias";
+import { Retrato } from "./Retrato";
+
+// P1 · Impacto
+export function PainelImpacto({ numeros, mulheres }: { numeros: Impacto | null; mulheres: ItemVitrine[] }) {
+  const { lang, t } = usePreferencias();
+  const n = (v: number) => new Intl.NumberFormat(LOCALE[lang]).format(v);
+
+  return (
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-14 px-4 pb-20 pt-8 sm:px-6 sm:pt-12">
+      <header className="flex max-w-3xl flex-col gap-4">
+        <p className="w-fit rounded-full bg-ambar px-4 py-1.5 text-base font-extrabold text-tinta">
+          {t.impacto}
+        </p>
+        <h1 className="text-balance font-display text-4xl leading-[1.05] text-tinta sm:text-6xl">{t.impactoTitulo}</h1>
+        <Rabisco className="h-3 w-48" cor="#a12104" />
+        <p className="text-pretty text-lg text-tinta-suave sm:text-xl">{t.impactoSub}</p>
+      </header>
+
+      {numeros ? (
+        <ul className="grid gap-6 sm:grid-cols-3">
+          <Numero
+            valor={n(numeros.historias_registradas)}
+            rotulo={t.historiasRegistradas}
+            classe="escuro bg-urucum text-creme"
+            padrao={<Padrao variante="pintas" cor="#b5300d" />}
+          />
+          <Numero
+            valor={n(numeros.mulheres_ativas)}
+            rotulo={t.mulheresAtivas}
+            classe="escuro bg-mata text-creme"
+            padrao={<Padrao variante="losangos" cor="#0c5a28" />}
+          />
+          <Numero
+            valor={formatarPreco(numeros.renda_gerada, lang)}
+            rotulo={t.rendaGerada}
+            nota={t.rendaNota}
+            classe="bg-ambar text-tinta"
+            padrao={<Padrao variante="pontos" cor="#e9a02a" />}
+          />
+        </ul>
+      ) : (
+        <p role="alert" className="cartao px-5 py-4 font-bold text-tinta">
+          {t.erroTitulo} {t.erroTexto}
+        </p>
+      )}
+
+      {mulheres.length > 0 && (
+        <section aria-labelledby="t-quem" className="flex flex-col gap-6">
+          <h2 id="t-quem" className="font-display text-3xl text-tinta sm:text-4xl">
+            {t.quemEsta}
+          </h2>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {mulheres.map((m) => (
+              <li key={m.codigo}>
+                <Link
+                  href={`/ela/${m.codigo}`}
+                  className="cartao flex items-center gap-4 p-3 pr-5 transition-transform hover:-translate-y-0.5"
+                >
+                  <span className="size-20 shrink-0 overflow-hidden rounded-full">
+                    <Retrato nome={m.nome} saber={m.saber} fotoUrl={m.foto_url} alt="" decorativo semIcone />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-display text-2xl leading-tight text-tinta">{m.nome}</span>
+                    <span className="block text-base font-bold text-urucum">
+                      {[nomeSaber(m.saber, lang), m.bairro].filter(Boolean).join(" · ")}
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+  );
+}
+
+function Numero({
+  valor,
+  rotulo,
+  nota,
+  classe,
+  padrao,
+}: {
+  valor: string;
+  rotulo: string;
+  nota?: string;
+  classe: string;
+  padrao: React.ReactNode;
+}) {
+  return (
+    <li className={`relative overflow-hidden rounded-card p-6 ${classe}`}>
+      {padrao}
+      <div className="relative flex flex-col gap-2">
+        <p className="font-display text-6xl leading-none tabular-nums sm:text-5xl lg:text-6xl">{valor}</p>
+        <p className="text-lg font-bold leading-snug">{rotulo}</p>
+        {nota && <p className="text-base font-medium">{nota}</p>}
+      </div>
+    </li>
+  );
+}
+
+export function PainelImpactoEsqueleto() {
+  return (
+    <div className="mx-auto w-full max-w-6xl px-4 pt-12 sm:px-6" role="status" aria-label="Carregando">
+      <div className="h-14 w-2/3 animate-pulsar rounded-lg bg-areia-escura" />
+      <div className="mt-4 h-5 w-1/2 animate-pulsar rounded bg-areia-escura" />
+      <div className="mt-14 grid gap-6 sm:grid-cols-3">
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="h-44 animate-pulsar rounded-card bg-areia-escura" />
+        ))}
+      </div>
+    </div>
+  );
+}

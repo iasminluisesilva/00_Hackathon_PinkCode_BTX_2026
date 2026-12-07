@@ -10,6 +10,7 @@ passa por estas rotas.
 | --- | --- | --- |
 | A1 | `POST /api/transcrever` | Áudio gravado no navegador → texto |
 | A1 → A2 | `POST /api/cadastro` | 5 respostas → nome, bairro, saber, resumo, história e experiência sugerida |
+| A2 | `POST /api/traduzir` | Prévia em EN e ES do resumo, história, título e descrição, antes de publicar |
 | A2 | `POST /api/publicar` | Salva tudo traduzido (EN, ES) + o áudio da história |
 | T3 | `POST /api/chat` | Chat simulado: mandar mensagem (texto ou áudio) |
 | T3 | `GET /api/chat?pedido_id=...` ou `?turista=demo-sofia` | Conversa do chat simulado |
@@ -56,6 +57,22 @@ const sugestao = await fetch("/api/cadastro", {
 Valores possíveis: `saber` em `SABERES` e `onde` em `ONDE` (`lib/tipos.ts`):
 `vai_ate_voce` (ela vai até a turista) ou `no_espaco_dela`.
 
+## A2 · Prévia em EN e ES
+
+```ts
+const previa = await fetch("/api/traduzir", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ resumo, historia, titulo, descricao }), // em português
+}).then((r) => r.json());
+// → { en: { resumo, historia, titulo, descricao }, es: { ... }, exemplo: boolean }
+```
+
+- Sem `OPENAI_API_KEY` (`exemplo: true`), só os textos de exemplo (Dona Cida) vêm traduzidos; o resto repete o português.
+- Mande o resultado no Publicar como `traducoes: { fonte, en, es }` (`fonte` = os textos em PT que foram traduzidos).
+  Se `fonte` for igual ao que está sendo publicado, a rota usa essa tradução (é a que ela viu); se ela mudou algo
+  depois, traduz de novo.
+
 ## A2 · Publicar
 
 ```ts
@@ -65,6 +82,7 @@ form.append("dados", JSON.stringify({
   autorizou: true,             // checkbox de autorização (obrigatório)
   telefone: "71999990000",     // opcional: identifica ela no WhatsApp (fica em tabela privada)
   respostas,                   // opcional: as 5 respostas brutas
+  traducoes,                   // opcional: { fonte, en, es } da prévia (/api/traduzir)
 }));
 form.append("audio", blobDaPergunta3, "historia.webm"); // opcional, mas é o coração da página
 
@@ -139,5 +157,8 @@ const { pedido, mensagens } = await fetch(`/api/chat?pedido_id=${id}`).then((r) 
   Chame `GET /api/chat?pedido_id=...` a cada 2 s enquanto a tela estiver aberta.
 - Bolhas: quem escreveu vê `texto_original`; quem recebe vê `texto_traduzido`, com "ver original".
   Áudio: `transcricao` como legenda.
+- Tela pronta em `/conversa` (`app/conversa/page.tsx`): sem parâmetro abre a conversa da Sofía; `?codigo=012`
+  começa uma conversa nova (é para onde o botão da T2 leva quando `NEXT_PUBLIC_WHATSAPP_NUMBER` está vazio);
+  `?pedido=<id>` abre uma conversa já aberta.
 - Demo pronta: o seed tem a conversa da Sofía com a Dona Cida. Para abrir a T3 com ela:
   `GET /api/chat?turista=demo-sofia` (só funciona com ids `demo-...`).
