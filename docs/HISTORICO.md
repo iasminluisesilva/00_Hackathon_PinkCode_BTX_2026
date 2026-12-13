@@ -1,6 +1,6 @@
 # Como a ideia chegou até aqui
 
-A ideia mudou seis vezes entre 03/12 e 07/12. Este arquivo existe para ninguém se perder: **só a última fase vale**.
+A ideia mudou seis vezes entre 03/12 e 07/12 (e ganhou ajustes em 07/12, abaixo). Este arquivo existe para ninguém se perder: **só a última fase vale**.
 O resto é histórico. Os PDFs das fases antigas ficam fora do repositório, na pasta `_arquivo` do computador da equipe.
 
 | Fase | Quando | Ideia | O que aconteceu |
@@ -79,11 +79,26 @@ Feedback da mentora: a home parecia um site educativo, não um serviço à venda
 - No site, a mulher que vende é **empreendedora**: botão "Sou empreendedora", "Área da empreendedora", "Primeira vez
   aqui?". "Guardiã" não dizia nada para quem vende. Nos documentos e no código o nome interno continua guardiã.
 
+## 07/12: não é só turista, pessoas e empresas compram
+
+Ideia trazida pela mentora: oficinas e rodas culturais são muito procuradas em eventos. Então quem compra pode ser
+**pessoa (CPF)**, como a turista ou o morador de Salvador, ou **empresa (CNPJ)**, como hotel, hostel, empresa, escola e
+produtora de evento cultural. Os produtos são dois: a **experiência** na vitrine (preço por pessoa) e o **evento** sob
+pedido (preço por evento). A regra do dinheiro não muda: 15% de quem compra, 5% para quem indicou, 100% para ela.
+
+Depois, o mentor pediu o pitch em 10 slides + 5 técnicos, com custo, lucro, ODS, ROI, equilíbrio e a agenda da Copa,
+e várias portas de entrada em vez de uma só (`docs/PITCH.md` e `docs/FINANCEIRO.md`).
+
+A Copa de 2027 deixa de ser o negócio inteiro e vira o pico; os eventos de empresa, a programação cultural e o calendário
+escolar sustentam o ano. Detalhes em `docs/PARCEIROS.md` ("Quem compra"); o pitch em `docs/PITCH.md`; mercado e
+concorrentes em `docs/MERCADO.md`.
+
 ## O que ajustar à mão nos PDFs
 
 | PDF | Onde | Trocar por |
 | --- | --- | --- |
 | Business Model Canvas | Custos: "Nuvem, IA e WhatsApp (por uso)" · Canais: "WhatsApp" · Recursos: "App e bot de WhatsApp" | "Nuvem e IA (por uso)" · "Chat do app" · "App com chat traduzido" |
+| Business Model Canvas | Segmentos de clientes: "Turistas e torcedoras da Copa 2027", "Hotéis, hostels e Airbnb", "Poder público e patrocinadores" | Acrescentar "Moradores de Salvador" e "Empresas, escolas e eventos culturais (contratam eventos)"; pessoa (CPF) ou empresa (CNPJ) |
 | Business Model Canvas | Receita: "Comissão por experiência" | "Taxa de 15% paga por quem compra (5% para o parceiro que indicou)" e "Eventos contratados por hotéis e escolas" |
 | Modelagem de Negócio | WhatsApp: pp. 5 a 8, 11, 12, 15 e 18, incluindo o custo de R$ 0,035 por mensagem (p. 6) e a fonte AiSensy (p. 18) | Conversa no app; tirar o custo por mensagem e a fonte |
 | Modelagem de Negócio | Comissão: p. 6 ("faixa inicial proposta: 10% a 20%"; hotel com "mensalidade fixa ou comissão"), p. 7 ("a plataforma retém um percentual", "quanto a mulher receberá líquido"), p. 8 ("a mulher recebe o valor líquido"), p. 9 (fórmula da receita) e p. 15 | Ela recebe 100%; taxa de 15% paga por quem compra; 5% para o parceiro que indicou; hotel não paga para divulgar |
@@ -91,21 +106,24 @@ Feedback da mentora: a home parecia um site educativo, não um serviço à venda
 | Fundamentação | WhatsApp: pp. 4 a 7 · Receita: "Comissão por experiência realizada" (p. 6) · p. 8: "Intérpretes, catálogo para hotéis" como futuro | Conversa no app · a regra dos 15%, 5% e 100% · já estão no site |
 | Requisitos | pp. 1 a 3 (WhatsApp) e p. 2 ("Intérpretes, catálogo para hotéis" fora do escopo) | Já está desatualizado (as telas valem por `apps/web/TELAS.md`) |
 
-## Números: conferir antes de pôr no slide
+## Números: conferidos em 07/12, 14h
 
-| Dado | Onde aparece | Cuidado |
+Conferidos com fonte; a lista completa e os links estão em `docs/MERCADO.md`.
+
+| Dado | Onde aparece | Veredito |
 | --- | --- | --- |
-| 46,5% (renda das mulheres negras sobre a dos homens brancos) | Fundamentação | A fonte diz Agência Brasil, mas o link é de outro site e fala de desemprego. Conferir |
-| R$ 2.645,93 (mulheres negras na Bahia) | Fundamentação | Não misturar com o próximo: são recortes diferentes |
-| R$ 2.090,16 (empreendedoras negras no Brasil) | Modelagem | Agência Sebrae |
-| 79,5% de população negra | Fundamentação | Bahia (SEI) |
-| 82% de população negra | Modelagem | Salvador (BID). Não é o mesmo número da linha de cima |
-| 79% das donas de negócio da Bahia são negras | Fundamentação | Sebrae Bahia |
-| Jogos em Salvador | Fundamentação: Copa de 24/06 a 25/07 · Modelagem: 7 jogos entre 25/06 e 12/07 | Escolher uma versão |
-| "90% dos viajantes" | Modelagem | O próprio documento diz que não confirmou. Não usar |
+| 46,5% (renda das mulheres negras sobre a dos homens brancos) | Fundamentação | **Certo:** Ceert, PNAD 2025, via Agência Brasil (05/06/2026). Trocar o link da fonte |
+| R$ 2.645,93 (mulheres negras na Bahia) | Fundamentação | **Não usar com esse rótulo:** é só emprego formal em empresas com 100 ou mais funcionários (MTE) |
+| R$ 2.090,16 (empreendedoras negras no Brasil) | Modelagem | **Certo:** Agência Sebrae, PNAD 4º tri/2025. É 40,6% do que ganha um empresário branco |
+| 79,5% de população negra (Bahia) | Fundamentação | **Trocar por 79,7%** (IBGE, Censo 2022) |
+| 82% de população negra (Salvador) | Modelagem | **Trocar por 83,2%** (IBGE, Censo 2022) |
+| 79% das donas de negócio da Bahia são negras | Fundamentação | **Certo, se disser "das mulheres donas de negócio"** (Sebrae Bahia, 2026) |
+| Jogos em Salvador | Fundamentação e Modelagem | **"7 jogos na Fonte Nova, de 25/06 a 12/07/2027"** (FIFA). Não dizer as datas de cada jogo: o sorteio de 11/12 pode mudar |
+| "90% dos viajantes" | Modelagem | Não usar: não confirmado |
 
 ## Concorrente que a banca pode citar
 
-A **Diaspora.Black** (afroturismo, mais de 800 fornecedores, já traduz com IA). Então o diferencial do Conectaê não é
+A **Diaspora.Black** (afroturismo, mais de 800 fornecedores, já traduz com IA; para empresas, vende treinamento de
+diversidade). Comparação completa com Airbnb, GetYourGuide, Viator e outros em `docs/MERCADO.md`. Então o diferencial do Conectaê não é
 a tradução: é **a história na voz dela**, o cadastro feito por quem nunca se viu como empreendedora e o preço que
 paga o tempo dela.

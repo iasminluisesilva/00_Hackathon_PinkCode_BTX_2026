@@ -13,10 +13,11 @@ Supabase → **SQL Editor** → cole o arquivo inteiro → **Run**, nesta ordem:
 | 3 | `traducoes_exemplo.sql` | Inglês e espanhol das 3 mulheres de exemplo | sim |
 | 4 | `migracao_telas.sql` | Mapa, acessibilidade, passos, pedido rápido e pergunta 6 (telas de 06/12, 22h) | sim (07/12, 6h50) |
 | 5 | `povoamento.sql` | Mais 7 mulheres fictícias, 16 pedidos realizados e 3 conversas (documento "Povoamento do banco") | sim (07/12, pela API) |
-| 6 | `migracao_interpretes.sql` | Intérpretes (Júlia e Rita de exemplo), vagas e valor dividido no pedido (`apps/web/RESERVA_E_INTERPRETES.md`). Testado num Postgres local, duas vezes seguidas | **não** |
-| 7 | `migracao_parceiros.sql` | Parceiro que indicou (link `?p=` do QR) e a comissão dele (5%) no pedido (`docs/PARCEIROS.md`). Não depende do 6. Testado num Postgres local, duas vezes seguidas | **não** |
+| 6 | `migracao_interpretes.sql` | Intérpretes (Júlia e Rita de exemplo), vagas e valor dividido no pedido (`apps/web/RESERVA_E_INTERPRETES.md`). Testado num Postgres local, duas vezes seguidas | sim (07/12) |
+| 7 | `migracao_parceiros.sql` | Parceiro que indicou (link `?p=` do QR) e a comissão dele (5%) no pedido (`docs/PARCEIROS.md`). Não depende do 6. Testado num Postgres local, duas vezes seguidas | sim (07/12) |
 | 8 | `ajuste_entregas.sql` | Pedido da mentoria: o que cada uma das 10 entrega (título, descrição e passos) e história ancestral no lugar da avó. Depende do 5, não do 6 nem do 7 | sim (07/12, pela API) |
-| 9 | `audios_exemplo.sql` | Áudio da história de Dona Cida, Dona Detinha, Dona Iraci e Dona Lia (bucket `historias`, pasta `exemplo/`) e a legenda igual ao que o áudio fala. Depende do 8 | sim (07/12, pela API) |
+| 9 | `audios_exemplo.sql` | Áudio da história de 8 das 10 mulheres, todas menos Tia Bete e Rosinha (bucket `historias`, pasta `exemplo/`) e a legenda igual ao que o áudio fala. Depende do 8 | sim (07/12, pela API) |
+| 10 | `vagas_exemplo.sql` | 11 vagas de intérprete para o mural, a agenda e os ganhos da Júlia e da Rita, com os mesmos ids da demonstração (`vagasDemo` em `apps/web/lib/interpretes.ts`). Os trabalhos já realizados usam pedidos realizados do 5, então o Impacto não muda. Depende do 5 e do 6 | sim (07/12) |
 
 Depois confira em **Table Editor**: `anfitrias` com 10 linhas e `experiencias` com 10. Em **Storage**
 aparece o bucket `historias`.
@@ -151,7 +152,14 @@ db().from("experiencias").select("id").eq("anfitria_id", id).eq("publicada", tru
 - Telefone fictício da Dona Cida em `anfitrias_privado` (não aparece no site; a conversa é só no app).
 - Conversa de exemplo da Sofía (Argentina, espanhol, 6 pessoas) com a Dona Cida: uma mensagem e uma
   resposta em áudio já traduzidas. A T6 abre com ela (`GET /api/chat?turista=demo-sofia`).
-- Áudio da história (07/12, `audios_exemplo.sql`): Dona Cida, Dona Detinha, Dona Iraci e Dona Lia têm
-  gravação de 14 a 18 s, com voz gerada pela equipe (fish.audio), em `historias/exemplo/<nome>.mp3`. A
-  história dessas 4 (`historia_pt/en/es`) é o texto que o áudio fala, porque vira a legenda do player:
-  se trocar um áudio, troque o texto junto. As outras 6 ainda estão sem áudio (a página mostra só o texto).
+- Áudio da história (07/12, `audios_exemplo.sql`): Dona Cida, Mestra Dandara, Neide, Dona Nalva, Dona
+  Lia, Dona Detinha, Dona Iraci e Dona Nice têm gravação de 14 a 21 s, com voz gerada pela equipe
+  (fish.audio), em `historias/exemplo/<nome>.mp3`. A história dessas 8 (`historia_pt/en/es`) é o texto
+  que o áudio fala, porque vira a legenda do player: se trocar um áudio, troque o texto junto. Tia Bete
+  e Rosinha ainda estão sem áudio (a página mostra só o texto).
+- Intérpretes (07/12, `migracao_interpretes.sql` e `vagas_exemplo.sql`): Júlia (inglês e espanhol,
+  `...0001`) e Rita (Libras, `...0002`). No mural, 3 vagas abertas a partir de 12/12: Sarah e Tomás para
+  a Júlia, Patrícia para a Rita. Já aceitas: Valeria em 15/12 (Júlia) e Marina em 17/12 (Rita). Seis
+  pedidos realizados do `povoamento.sql` ganharam intérprete: a Júlia recebeu R$ 360 e a Rita R$ 300.
+  O que a guardiã recebeu (`valor_total`) não mudou. As telas abrem com
+  `/interprete/vagas?interprete=7d1e5a10-0000-4000-8000-000000000001` (troque o final por `002` para a Rita).

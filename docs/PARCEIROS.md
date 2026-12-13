@@ -1,6 +1,6 @@
-# Hotéis, hostels, escolas e Airbnb · plano de parceiros
+# Parceiros e clientes: hotéis, hostels, Airbnb, empresas, escolas e eventos culturais
 
-Versão de 07/12, 11h · Conectaê · responde ao Desafio 4: "conectar empreendedoras à formação, turismo e hotelaria",
+Versão de 07/12, 14h · Conectaê · responde ao Desafio 4: "conectar empreendedoras à formação, turismo e hotelaria",
 "formalização e gestão financeira" e "conexões B2B com turismo esportivo".
 
 ## A ideia em uma frase
@@ -12,7 +12,25 @@ histórias). A divulgação traz turistas; o evento é a renda que se repete.
 **A regra do dinheiro:** quem compra paga 15% de taxa. A guardiã recebe 100% do preço dela. Se a turista veio pelo QR de
 um parceiro, 5% vão para ele e 10% ficam com a plataforma.
 
-## Por que separar os dois
+## Quem compra: pessoa (CPF) ou empresa (CNPJ)
+
+A turista é uma cliente, não a única. Quem quer viver a cultura afro-baiana pode ser uma pessoa ou uma empresa, e as
+duas compram os mesmos dois produtos:
+
+| | **Experiência** (na vitrine) | **Evento** (sob pedido) |
+| --- | --- | --- |
+| O que é | Ela recebe ou leva um grupo pequeno: oficina, aula, roda | Ela vai até o espaço de quem contrata, para um público maior |
+| Preço | Por pessoa | Por evento, até X pessoas |
+| Pessoa (CPF) compra | Turista estrangeira ou brasileira, morador de Salvador, família, grupo de amigos | Aniversário, casamento, chá, festa de família |
+| Empresa (CNPJ) compra | Agência de receptivo, hotel que compra para um hóspede | Hotel, hostel, empresa, escola, produtora de evento cultural, festival, centro cultural |
+| Como pede | Reserva na vitrine (já está no site) | Pedido de orçamento: data, lugar, número de pessoas e idioma do público (depois do Demoday) |
+| Taxa | 15%, paga por quem compra | 15%, paga por quem compra |
+| Documento | Nenhum; recibo só se a pessoa pedir | Nota fiscal ou recibo de cada parte (ver "Nota fiscal", abaixo) |
+
+**Por que isso importa:** a Copa traz o pico, mas o ano inteiro tem eventos de empresa, programação cultural, calendário
+escolar e moradores que querem viver a própria cidade. A Copa é a vitrine, não o negócio inteiro.
+
+## Por que separar divulgar e contratar
 
 Ninguém paga para pendurar um panfleto. No turismo é o contrário: quem vende passeio costuma pagar comissão ao hotel.
 Então o QR é **canal de divulgação**: grátis para o parceiro, que ainda ganha 5% das reservas que trouxer. Quem paga
@@ -33,7 +51,16 @@ Então o QR é **canal de divulgação**: grátis para o parceiro, que ainda gan
   "Este mês, seus hóspedes viveram 6 experiências e geraram R$ 1.940 para 4 mulheres negras de Salvador."
 - O hotel não cadastra nada nem atende ninguém: a conversa e a reserva são com a plataforma.
 
-## 2. Contratar: a guardiã vai até o estabelecimento
+## 2. Contratar: a guardiã vai até o evento
+
+Ideia trazida pela mentora: oficinas e rodas culturais são muito procuradas em eventos. Quatro tipos de evento compram:
+
+| Tipo de evento | Exemplos | Quando compra |
+| --- | --- | --- |
+| **Hotelaria** (hotel, hostel, pousada, gestora de Airbnb) | Programação cultural para hóspedes, boas-vindas a grupos, jantar temático | O ano todo; pico no verão, no Carnaval e na Copa |
+| **Empresarial** | Confraternização, semana de diversidade, 20 de novembro, recepção de clientes, convenção e congresso em Salvador, integração de equipe | Novembro e dezembro; eventos e congressos o ano todo |
+| **Cultural** | Festival, feira, centro cultural, museu, produtora que monta programação | Calendário de festas e editais de cultura |
+| **Escolar** | Oficina, roda de histórias e aula de capoeira para alunos; formação de professores | Ano letivo; pico em novembro (Lei 10.639/2003) |
 
 | Formato | Quem faz (mulheres da demo) | Para quem |
 | --- | --- | --- |
@@ -48,6 +75,10 @@ Então o QR é **canal de divulgação**: grátis para o parceiro, que ainda gan
 - **Hostels:** já fazem eventos para os hóspedes (noite de caipirinha, música). Uma "sexta da Tia Bete" vira atração fixa.
 - **Hotéis:** programação cultural para hóspedes e para eventos corporativos, sem contratar equipe.
 - **Gestoras de imóveis de temporada:** cuidam de dezenas de apartamentos. Um acordo põe o link em todos.
+- **Empresas:** uma aula de samba de roda ou uma oficina de turbante para 40 pessoas no lugar de mais uma palestra, na
+  confraternização, no 20 de novembro ou na recepção de clientes de um congresso. Compram com nota fiscal.
+- **Eventos culturais:** festivais, feiras e centros culturais precisam de oficinas e rodas na programação e muitas vezes
+  pagam com verba de edital de cultura.
 - **Escolas:** a Lei 10.639/2003 obriga o ensino de história e cultura afro-brasileira. Uma guardiã contando a própria
   história é conteúdo para o ano todo, com pico no 20 de novembro (Dia da Consciência Negra, feriado nacional).
 - **Copa 2027:** hotéis que recebem torcedoras, imprensa e delegações compram o pacote "Boas-vindas baianas".
@@ -58,7 +89,7 @@ Então o QR é **canal de divulgação**: grátis para o parceiro, que ainda gan
 **A guardiã recebe 100% do preço dela** (e a intérprete, 100% da hora dela). A taxa de **15%** é paga por quem compra,
 sobre o valor da experiência mais a intérprete. Está em `apps/web/lib/precos.ts` (`TAXA_SERVICO` e `comissaoParceiro`).
 
-| | Turista | Turista que veio pelo QR de um parceiro | Empresa que contrata evento |
+| | Pessoa ou empresa, pela vitrine | Veio pelo QR de um parceiro | Evento (pessoa ou empresa contrata) |
 | --- | --- | --- | --- |
 | Preço | Por pessoa | Por pessoa | Por evento, até X pessoas |
 | Taxa paga por quem compra | 15% | 15% | 15% |
@@ -109,7 +140,17 @@ mês, sem depender da Copa.
 
 ## Nota fiscal: é aqui que entra a formalização
 
-Empresa só paga com nota fiscal ou recibo. Por isso o canal de empresas é o **motivo concreto para ela se formalizar**:
+Empresa só paga com nota fiscal ou recibo. Por isso o canal de empresas é o **motivo concreto para ela se formalizar**.
+
+**Compra de empresa (CNPJ):** cada parte emite o seu documento. A plataforma emite a nota dos 15% (quando tiver CNPJ); a
+guardiã emite o RPA ou a nota do MEI pelo valor dela; a intérprete, o dela. A parte delas é paga **até o dia do evento**:
+elas não podem esperar 30 ou 60 dias. Empresa grande que só paga faturado fica para quando houver um intermediador que
+antecipe o valor a elas. Escola pública e órgão público compram por processo de compra pública: ficam para depois do
+piloto, que começa por escolas particulares.
+
+**Compra de pessoa (CPF):** não precisa de documento. Se ela pedir recibo, a guardiã emite; o app só pede o CPF nesse caso.
+
+**Como ela chega lá:**
 
 1. **Primeiros eventos, ainda sem MEI:** o estabelecimento paga por RPA (recibo de pagamento a autônomo), que qualquer
    contador conhece.
@@ -137,14 +178,15 @@ painel da guardiã e a página `/parceiros` (no rodapé). Os 3 parceiros da demo
 | Guardiã, tela E3 | "Aceito fazer eventos em hotéis e escolas" + preço por evento |
 | Guardiã, pedidos | Pedido de evento com o nome do estabelecimento; checklist do MEI no primeiro |
 | Relatório do parceiro | Leituras, reservas, renda gerada e comissão do mês (`comissaoParceiro` em `lib/precos.ts`) |
-| Banco | Tabela `parceiros` (nome, tipo, bairro, contato) no lugar de `lib/parceiros.ts`; `pedidos.tipo` (turista ou evento); `experiencias.aceita_eventos` e `preco_evento` |
+| Pedido de empresa | Razão social e CNPJ de quem compra, para a nota; na vitrine, nada (o CPF só se a pessoa pedir recibo) |
+| Banco | Tabela `parceiros` (nome, tipo, bairro, contato) no lugar de `lib/parceiros.ts`; `pedidos.tipo` (experiência ou evento); `pedidos.comprador` (pessoa ou empresa) e o documento só quando houver nota; `experiencias.aceita_eventos` e `preco_evento` |
 
 ## Piloto de 90 dias
 
 | Quando | O quê | Meta |
 | --- | --- | --- |
 | Semanas 1 e 2 | Visitar 10 lugares em Rio Vermelho, Barra e Santo Antônio: 5 hostels, 3 hotéis pequenos, 2 gestoras de Airbnb | 5 parceiros com QR |
-| Mês 2 | Um evento fixo por parceiro (ex.: a sexta da Tia Bete) e uma escola particular | 15 eventos realizados |
+| Mês 2 | Um evento fixo por parceiro (ex.: a sexta da Tia Bete), uma escola particular e uma empresa (confraternização ou 20 de novembro) | 15 eventos realizados |
 | Mês 3 | Relatório de impacto e de comissões para cada parceiro | 5 parceiros ativos e 1 escola |
 | Junho de 2027 | Pacote "Boas-vindas baianas" para hotéis da Copa, via associação de hotéis | 10 hotéis |
 
@@ -165,6 +207,9 @@ mulher por canal e quantas se formalizaram para atender empresas.
 
 ## O que mostrar no pitch hoje
 
+- Uma frase: **"Não é só turista: pessoas e empresas contratam."** Hotel, empresa, evento cultural e escola.
+- O QR é **uma** das portas, nunca a única (feedback do mentor): citar junto as redes sociais com vídeos delas, os
+  roteiros de afroturismo, o Google em 3 idiomas, o RH das empresas, as escolas e os eventos culturais.
 - Um slide: **"Divulgar é grátis. Contratar gera renda que se repete."**, com os dois caminhos e o exemplo da Tia Bete.
 - A regra em uma linha: **"15% de quem compra, 5% para o hotel que indicou, 100% para ela."**
 - Um QR impresso na mesa da banca, com o link `/?p=hostel-ladeira`: a avaliadora aponta o celular e a vitrine abre no

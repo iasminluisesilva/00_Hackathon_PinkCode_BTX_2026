@@ -10,7 +10,11 @@ arquivo diz só o que delas já está no site e o que fica para depois. Substitu
 15% quando a guardiã confirma e paga a guardiã (e a intérprete) direto, no dia. Divulgar é grátis para o parceiro;
 quem contrata um evento é cliente e paga os 15%, sem comissão.
 
-| | Turista | Turista que veio pelo QR de um parceiro | Empresa que contrata evento |
+Quem compra pode ser **pessoa (CPF)** ou **empresa (CNPJ)**: turista, morador, hotel, empresa, escola ou evento cultural.
+Hoje o site vende a experiência pela vitrine; o pedido de evento com os dados da empresa para a nota fica para depois
+do Demoday (`docs/PARCEIROS.md`, "Quem compra").
+
+| | Pessoa ou empresa, pela vitrine | Veio pelo QR de um parceiro | Evento (pessoa ou empresa contrata) |
 | --- | --- | --- | --- |
 | Taxa paga por quem compra | 15% | 15% | 15% |
 | Parceiro recebe | — | 5% | — (ele é o cliente) |
@@ -37,7 +41,8 @@ Os parceiros são de exemplo: nunca usar o nome ou a marca de um hotel de verdad
 ## Depois do Demoday
 
 - Cartaz e display com o QR em PT, EN e ES para imprimir (hoje: gerar o QR do link `/?p=hostel-ladeira` à parte)
-- `/empresas`: pedido de orçamento de evento (tipo de lugar, data, pessoas, idioma do público)
+- `/empresas`: pedido de orçamento de evento (tipo de lugar, data, pessoas, idioma do público) para hotel, empresa,
+  escola e evento cultural, com razão social e CNPJ para a nota
 - E3 da guardiã: "Aceito fazer eventos em hotéis e escolas" + preço por evento; pedido de evento no painel dela
 - Relatório mensal do parceiro: leituras, reservas, renda gerada e comissão
 - Tabela `parceiros` no banco no lugar de `lib/parceiros.ts`; `pedidos.tipo` (turista ou evento)

@@ -10,7 +10,8 @@
 
 ## A ideia em uma frase
 
-A mulher conta, a turista escuta, as duas conversam e o saber vira renda.
+A mulher conta, quem chega escuta, as duas conversam e o saber vira renda: um serviço que leva a cultura afro-baiana
+para turistas, moradores, hotéis, empresas, escolas e eventos culturais.
 
 ## O problema
 
@@ -29,11 +30,16 @@ cartão-postal, mas o dinheiro e o reconhecimento não chegam até elas.
    traduzida nos dois sentidos, inclusive áudio. A guardiã responde pelo painel dela.
 4. **Ela acompanha** (`/guardia`): painel com renda, pedidos (aceitar, recusar, marcar como realizado),
    experiências e perfil.
+5. **Empresas contratam** (`/parceiros`): hotéis, hostels e anfitriões de Airbnb divulgam com um QR code e ganham 5%;
+   hotéis, empresas, escolas e eventos culturais contratam a guardiã para um evento no espaço deles.
+
+**Quem compra:** pessoa (CPF), como a turista ou o morador de Salvador, ou empresa (CNPJ), como hotel, empresa, escola e
+produtora de evento cultural. A Copa de 2027 traz o pico; os eventos e o calendário escolar sustentam o ano inteiro.
 
 **Como medimos:** renda gerada para as mulheres, histórias registradas, mulheres ativas e % que passaram a se ver como
 empreendedoras (pergunta 6 do cadastro).
 
-**Modelo de negócio:** grátis para a mulher, que recebe 100% do preço dela. Quem compra (turista ou empresa) paga
+**Modelo de negócio:** grátis para a mulher, que recebe 100% do preço dela. Quem compra (pessoa ou empresa) paga
 **15% de taxa**; se a turista veio pelo QR de um hotel, hostel ou Airbnb parceiro, 5% vão para ele. A taxa é o sinal
 da reserva: a turista paga a guardiã direto no dia. Outras receitas: eventos contratados por hotéis e escolas, licença
 do painel de impacto para o poder público e patrocínio. Regras dos parceiros em `docs/PARCEIROS.md`.
@@ -49,18 +55,19 @@ do painel de impacto para o poder público e patrocínio. Regras dos parceiros e
 
 **Falta para o Demoday** (em ordem)
 - [x] Rodar `database/migracao_telas.sql` no Supabase: liga filtros de acessibilidade, pin no mapa, passos e a % de empreendedoras (feito 07/12, 6h50)
-- [x] Áudio da história no ar para Dona Cida, Dona Detinha, Dona Iraci e Dona Lia (voz gerada pela equipe, de 14 a 18 s, `database/audios_exemplo.sql`, feito 07/12)
+- [x] Áudio da história no ar para 8 das 10 mulheres, todas menos Tia Bete e Rosinha (voz gerada pela equipe, de 14 a 21 s, `database/audios_exemplo.sql`, feito 07/12)
 - [x] Cadastrar mais 5 a 7 mulheres fictícias (documento "Povoamento do banco") e alguns pedidos realizados: 10 mulheres no ar, 16 pedidos simulados, Impacto com R$ 5.620 e 50% (`database/povoamento.sql`, feito 07/12). Na apresentação, dizer que os números são simulados
 - [ ] Decidir sobre a chave da OpenAI: sem ela, o cadastro devolve sempre a Dona Cida de exemplo e o áudio não vira texto
-- [ ] Juntar a branch `feat/animacoes-e-pitch` na `main`
+- [x] Juntar a branch `feat/animacoes-e-pitch` na `main`
 - [x] Conversa só no app, sem WhatsApp (decidido 07/12): a turista conversa em `/conversa`, a guardiã responde pelo painel e o `/pitch` mostra os dois lados
 - [x] Regra do dinheiro e parceiros no site (07/12): a reserva mostra a taxa de 15% como sinal e os 100% dela; o link `/?p=hostel-ladeira` do QR mostra a faixa do parceiro e a parte dele (5%); página `/parceiros` no rodapé (`apps/web/HOTEIS_B2B.md`)
-- [ ] Rodar `database/migracao_parceiros.sql` no Supabase: sem ela, o pedido é gravado sem o parceiro que indicou
+- [x] Rodar `database/migracao_parceiros.sql` no Supabase: o pedido grava o parceiro que indicou e os 5% dele (feito 07/12)
+- [x] Rodar `database/migracao_interpretes.sql` e as vagas de exemplo (`database/vagas_exemplo.sql`): mural, agenda e ganhos da Júlia e da Rita vêm do banco (feito 07/12)
 
 **Pitch**
 - [ ] Definir quem apresenta
 - [ ] Roteiro de 3 minutos
-- [ ] Slides (no máximo 6) enviados até **16h**
+- [ ] Slides enviados até **16h**: 10 de pitch + 5 técnicos (feedback do mentor). Roteiro em `docs/PITCH.md`, dados e concorrentes em `docs/MERCADO.md`, custo e ROI em `docs/FINANCEIRO.md`
 - [ ] Gravar vídeo da demo como plano B
 - [ ] Ensaiar pelo menos 5 vezes com cronômetro
 - [ ] Respostas para a banca divididas (técnica, negócio, impacto)
@@ -91,7 +98,7 @@ apps/bot                 Guia do back (PASSO_A_PASSO.md) e o prompt do cadastro
 database                 schema, seed, traduções e migração do Supabase (ordem em database/README.md)
 data/categorias.json     Saberes e "onde" em PT, EN e ES
 data/regras.json         Checklist de regularização: fora do escopo, guardado para o futuro
-docs                     Fundamentação, requisitos, Canvas, modelagem de negócio, logo e histórico da ideia
+docs                     Roteiro do pitch, mercado e concorrentes, custo e ROI, parceiros, histórico da ideia, PDFs e logo
 ```
 
 ## Equipe PinkCode

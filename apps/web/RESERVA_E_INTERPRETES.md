@@ -12,12 +12,14 @@ vai junto, por uma taxa extra; se não, o encontro é em português. Uma oficina
 
 | Parte | Quanto | Quem paga |
 | --- | --- | --- |
-| Guardiã | **100% do preço dela** × número de pessoas | Turista |
-| Intérprete | **100% da taxa dela** (valor por hora × duração) | Turista |
-| Plataforma | **Taxa de serviço de 15%** somada ao total | Turista |
+| Guardiã | **100% do preço dela** × número de pessoas | Quem compra |
+| Intérprete | **100% da taxa dela** (valor por hora × duração) | Quem compra |
+| Plataforma | **Taxa de serviço de 15%** somada ao total | Quem compra |
 | Parceiro (hotel, hostel, Airbnb) | **5%**, só se a turista veio pelo QR dele; sai dos 15% | — |
 
-Para a guardiã e para a intérprete, a plataforma é gratuita: a comissão é cobrada da turista, como taxa de serviço.
+Quem compra pode ser pessoa (CPF: turista ou morador) ou empresa (CNPJ: hotel, empresa, escola, evento cultural); as
+telas abaixo falam em "turista" porque a reserva pela vitrine é o caso da demo. Para a guardiã e para a intérprete, a
+plataforma é gratuita: a comissão é cobrada de quem compra, como taxa de serviço.
 A taxa de 15% está decidida (regras dos parceiros em `docs/PARCEIROS.md`); a hora de intérprete abaixo é **exemplo para
 a demo** e o valor real é definido no piloto, com elas.
 

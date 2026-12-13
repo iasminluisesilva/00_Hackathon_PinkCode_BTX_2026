@@ -72,11 +72,11 @@ export const VITRINE_DEMO: ItemVitrine[] = [
     saber: "capoeira",
     foto_desc_pt: "Ilustração de uma capoeirista de abadá branco tocando berimbau.",
     historia_pt:
-      "Comecei na roda menina, quando quase não tinha mulher jogando. A capoeira é ancestral: foi resistência do nosso povo antes de ser jogo. Hoje ensino as crianças da comunidade e quem chega de fora, do jeito que os mais velhos me ensinaram.",
+      "A capoeira nasceu da resistência de africanos escravizados, que disfarçavam luta em dança e música. Hoje a roda de capoeira é patrimônio cultural do Brasil. Entre na roda, escute o berimbau e sinta que cada movimento tem uma história.",
     historia_en:
-      "I joined the roda as a girl, when almost no women played. Capoeira is ancestral: it was our people's resistance before it was a game. Today I teach the children in my community and visitors from outside, the way the elders taught me.",
+      "Capoeira was born from the resistance of enslaved Africans, who disguised fighting as dance and music. Today the capoeira roda is part of Brazil's cultural heritage. Step into the roda, listen to the berimbau and feel that every movement has a story.",
     historia_es:
-      "Entré en la rueda de niña, cuando casi no había mujeres jugando. La capoeira es ancestral: fue resistencia de nuestro pueblo antes de ser juego. Hoy enseño a los niños de la comunidad y a quien viene de fuera, como me enseñaron los mayores.",
+      "La capoeira nació de la resistencia de africanos esclavizados, que disfrazaban la lucha de danza y música. Hoy la roda de capoeira es patrimonio cultural de Brasil. Entra en la roda, escucha el berimbau y siente que cada movimiento tiene una historia.",
     resumo_pt: "Mestra de capoeira há 25 anos, dá aula para iniciantes e para as crianças da comunidade.",
     resumo_en: "A capoeira master for 25 years, she teaches beginners and the children of her community.",
     resumo_es: "Maestra de capoeira desde hace 25 años, da clases a principiantes y a los niños de la comunidad.",
@@ -126,11 +126,11 @@ export const VITRINE_DEMO: ItemVitrine[] = [
     saber: "trancas",
     foto_desc_pt: "Ilustração de uma mulher trançando o cabelo de uma menina.",
     historia_pt:
-      "Trança é mapa, é história, é cuidado. Na Liberdade, as mulheres trançam umas às outras na porta de casa desde muito antes de mim, e eu aprendi olhando. Cada desenho tem um nome e um significado que vem dos nossos ancestrais.",
+      "Na África, o penteado dizia de onde você vinha, sua idade e sua família. Aqui, as tranças seguiram contando quem somos e viraram um jeito de resistir e de se orgulhar. Enquanto eu trançar, vou contar de quem aprendi cada desenho.",
     historia_en:
-      "A braid is a map, a story, an act of care. In Liberdade, women have braided each other's hair at their front doors since long before me, and I learned by watching. Every pattern has a name and a meaning that comes from our ancestors.",
+      "In Africa, a hairstyle told where you came from, your age and your family. Here, braids kept telling who we are and became a way to resist and to be proud. While I braid, I'll tell you who I learned each pattern from.",
     historia_es:
-      "La trenza es mapa, es historia, es cuidado. En la Liberdade, las mujeres se trenzan unas a otras en la puerta de casa desde mucho antes que yo, y aprendí mirando. Cada diseño tiene un nombre y un significado que viene de nuestros ancestros.",
+      "En África, el peinado decía de dónde venías, tu edad y tu familia. Aquí, las trenzas siguieron contando quiénes somos y se volvieron una forma de resistir y de sentir orgullo. Mientras trenzo, te voy contando de quién aprendí cada diseño.",
     resumo_pt: "Trançadeira da Liberdade, faz tranças nagô e ensina o significado ancestral de cada desenho.",
     resumo_en: "A braider from Liberdade, she does cornrows and teaches the ancestral meaning of each pattern.",
     resumo_es: "Trenzadora de la Liberdade, hace trenzas nagô y enseña el significado ancestral de cada diseño.",
