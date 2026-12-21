@@ -9,7 +9,7 @@
 **Desafio 4:** Economia Criativa, Turismo Comunitário, Afroturismo, Qualificação e Empreendedorismo Feminino.
 
 ## A ideia em uma frase
-
+ 
 A mulher conta, quem chega escuta, as duas conversam e o saber vira renda: um serviço que leva a cultura afro-baiana
 para turistas, moradores, hotéis, empresas, escolas e eventos culturais.
 
